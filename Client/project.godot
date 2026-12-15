@@ -2,10 +2,10 @@ config_version=5
 
 [application]
 
-config/name="白湾寒潮"
-config/description="宇宙天体模拟器 · 岁灯恒星系"
-config/version="0.16.0"
-run/main_scene="res://Main.tscn"
+config/name="宇宙天体模拟器 · 创世沙盒"
+config/description="类 WorldBox 宇宙上帝沙盒 · 阶段一"
+config/version="0.17.0-sandbox1"
+run/main_scene="res://Sandbox/SandboxMain.tscn"
 config/features=PackedStringArray("4.5", "C#", "GL Compatibility")
 boot_splash/bg_color=Color(0.025, 0.048, 0.089, 1)
 boot_splash/show_image=false

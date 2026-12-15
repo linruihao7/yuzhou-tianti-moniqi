@@ -1,0 +1,2387 @@
+{
+  "status": "PASS",
+  "seed": 6122026,
+  "expected_sprite_count": 74,
+  "decoded_sprite_count": 74,
+  "unit_strip_count": 10,
+  "path_pair_count": 15,
+  "criteria": {
+    "opaque_alpha": 255,
+    "opaque_ratio_range": [
+      0.15,
+      0.9
+    ],
+    "minimum_outline_coverage": 0.65,
+    "outline_test": "Exact path ink on four-connected opaque boundary",
+    "minimum_average_rgb_distance": 50.0,
+    "distance_method": "Mean Euclidean sRGB distance of corresponding opaque non-ink pixels, averaged equally over all six building kinds",
+    "distance_scale": [
+      0,
+      441.673
+    ],
+    "visual_review": "Human readability and artistic quality require visual review"
+  },
+  "sprites": {
+    "conventional_hall": {
+      "file": "sprites/buildings/conventional_hall.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 330,
+      "opaque_ratio": 0.57292,
+      "ink_pixels": 87,
+      "boundary_pixels": 66,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "transparent_pixels": 227,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "conventional_house": {
+      "file": "sprites/buildings/conventional_house.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 220,
+      "opaque_ratio": 0.38194,
+      "ink_pixels": 68,
+      "boundary_pixels": 51,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        4,
+        4,
+        4,
+        2
+      ],
+      "transparent_pixels": 337,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "conventional_barracks": {
+      "file": "sprites/buildings/conventional_barracks.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 327,
+      "opaque_ratio": 0.56771,
+      "ink_pixels": 85,
+      "boundary_pixels": 68,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        4,
+        0,
+        2
+      ],
+      "transparent_pixels": 230,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "conventional_harbor": {
+      "file": "sprites/buildings/conventional_harbor.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 337,
+      "opaque_ratio": 0.58507,
+      "ink_pixels": 112,
+      "boundary_pixels": 75,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        2,
+        1,
+        1
+      ],
+      "transparent_pixels": 233,
+      "shadow_pixels": 6,
+      "lossless_roundtrip": true
+    },
+    "conventional_monolith": {
+      "file": "sprites/buildings/conventional_monolith.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 488,
+      "opaque_ratio": 0.63542,
+      "ink_pixels": 120,
+      "boundary_pixels": 86,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "transparent_pixels": 261,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "conventional_launchpad": {
+      "file": "sprites/buildings/conventional_launchpad.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 422,
+      "opaque_ratio": 0.54948,
+      "ink_pixels": 115,
+      "boundary_pixels": 79,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "transparent_pixels": 327,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ship_conventional": {
+      "file": "sprites/ships/ship_conventional.png",
+      "dimensions": [
+        20,
+        16
+      ],
+      "expected_dimensions": [
+        20,
+        16
+      ],
+      "opaque_pixels": 176,
+      "opaque_ratio": 0.55,
+      "ink_pixels": 45,
+      "boundary_pixels": 43,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "transparent_pixels": 139,
+      "shadow_pixels": 5,
+      "lossless_roundtrip": true
+    },
+    "mechanical_hall": {
+      "file": "sprites/buildings/mechanical_hall.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 339,
+      "opaque_ratio": 0.58854,
+      "ink_pixels": 113,
+      "boundary_pixels": 69,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "transparent_pixels": 218,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "mechanical_house": {
+      "file": "sprites/buildings/mechanical_house.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 272,
+      "opaque_ratio": 0.47222,
+      "ink_pixels": 93,
+      "boundary_pixels": 61,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        3,
+        3,
+        4,
+        2
+      ],
+      "transparent_pixels": 285,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "mechanical_barracks": {
+      "file": "sprites/buildings/mechanical_barracks.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 357,
+      "opaque_ratio": 0.61979,
+      "ink_pixels": 118,
+      "boundary_pixels": 69,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "transparent_pixels": 200,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "mechanical_harbor": {
+      "file": "sprites/buildings/mechanical_harbor.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 370,
+      "opaque_ratio": 0.64236,
+      "ink_pixels": 139,
+      "boundary_pixels": 76,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "transparent_pixels": 200,
+      "shadow_pixels": 6,
+      "lossless_roundtrip": true
+    },
+    "mechanical_monolith": {
+      "file": "sprites/buildings/mechanical_monolith.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 521,
+      "opaque_ratio": 0.67839,
+      "ink_pixels": 144,
+      "boundary_pixels": 83,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "transparent_pixels": 228,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "mechanical_launchpad": {
+      "file": "sprites/buildings/mechanical_launchpad.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 441,
+      "opaque_ratio": 0.57422,
+      "ink_pixels": 97,
+      "boundary_pixels": 79,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "transparent_pixels": 308,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ship_mechanical": {
+      "file": "sprites/ships/ship_mechanical.png",
+      "dimensions": [
+        20,
+        16
+      ],
+      "expected_dimensions": [
+        20,
+        16
+      ],
+      "opaque_pixels": 179,
+      "opaque_ratio": 0.55937,
+      "ink_pixels": 57,
+      "boundary_pixels": 47,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "transparent_pixels": 132,
+      "shadow_pixels": 9,
+      "lossless_roundtrip": true
+    },
+    "psionic_hall": {
+      "file": "sprites/buildings/psionic_hall.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 288,
+      "opaque_ratio": 0.5,
+      "ink_pixels": 87,
+      "boundary_pixels": 64,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        1,
+        1,
+        4
+      ],
+      "transparent_pixels": 269,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "psionic_house": {
+      "file": "sprites/buildings/psionic_house.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 197,
+      "opaque_ratio": 0.34201,
+      "ink_pixels": 55,
+      "boundary_pixels": 49,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "transparent_pixels": 360,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "psionic_barracks": {
+      "file": "sprites/buildings/psionic_barracks.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 268,
+      "opaque_ratio": 0.46528,
+      "ink_pixels": 77,
+      "boundary_pixels": 66,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        2,
+        1,
+        4
+      ],
+      "transparent_pixels": 289,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "psionic_harbor": {
+      "file": "sprites/buildings/psionic_harbor.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 283,
+      "opaque_ratio": 0.49132,
+      "ink_pixels": 89,
+      "boundary_pixels": 77,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        2,
+        1,
+        3
+      ],
+      "transparent_pixels": 274,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "psionic_monolith": {
+      "file": "sprites/buildings/psionic_monolith.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 461,
+      "opaque_ratio": 0.60026,
+      "ink_pixels": 154,
+      "boundary_pixels": 130,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        0,
+        3
+      ],
+      "transparent_pixels": 288,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "psionic_launchpad": {
+      "file": "sprites/buildings/psionic_launchpad.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 425,
+      "opaque_ratio": 0.55339,
+      "ink_pixels": 154,
+      "boundary_pixels": 149,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "transparent_pixels": 324,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ship_psionic": {
+      "file": "sprites/ships/ship_psionic.png",
+      "dimensions": [
+        20,
+        16
+      ],
+      "expected_dimensions": [
+        20,
+        16
+      ],
+      "opaque_pixels": 174,
+      "opaque_ratio": 0.54375,
+      "ink_pixels": 71,
+      "boundary_pixels": 58,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "transparent_pixels": 139,
+      "shadow_pixels": 7,
+      "lossless_roundtrip": true
+    },
+    "genetic_hall": {
+      "file": "sprites/buildings/genetic_hall.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 300,
+      "opaque_ratio": 0.52083,
+      "ink_pixels": 61,
+      "boundary_pixels": 58,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "transparent_pixels": 257,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "genetic_house": {
+      "file": "sprites/buildings/genetic_house.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 224,
+      "opaque_ratio": 0.38889,
+      "ink_pixels": 47,
+      "boundary_pixels": 47,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        4,
+        5,
+        3,
+        1
+      ],
+      "transparent_pixels": 334,
+      "shadow_pixels": 18,
+      "lossless_roundtrip": true
+    },
+    "genetic_barracks": {
+      "file": "sprites/buildings/genetic_barracks.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 322,
+      "opaque_ratio": 0.55903,
+      "ink_pixels": 76,
+      "boundary_pixels": 67,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "transparent_pixels": 235,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "genetic_harbor": {
+      "file": "sprites/buildings/genetic_harbor.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 367,
+      "opaque_ratio": 0.63715,
+      "ink_pixels": 85,
+      "boundary_pixels": 69,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "transparent_pixels": 203,
+      "shadow_pixels": 6,
+      "lossless_roundtrip": true
+    },
+    "genetic_monolith": {
+      "file": "sprites/buildings/genetic_monolith.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 460,
+      "opaque_ratio": 0.59896,
+      "ink_pixels": 160,
+      "boundary_pixels": 106,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "transparent_pixels": 290,
+      "shadow_pixels": 18,
+      "lossless_roundtrip": true
+    },
+    "genetic_launchpad": {
+      "file": "sprites/buildings/genetic_launchpad.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 446,
+      "opaque_ratio": 0.58073,
+      "ink_pixels": 111,
+      "boundary_pixels": 83,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "transparent_pixels": 304,
+      "shadow_pixels": 18,
+      "lossless_roundtrip": true
+    },
+    "ship_genetic": {
+      "file": "sprites/ships/ship_genetic.png",
+      "dimensions": [
+        20,
+        16
+      ],
+      "expected_dimensions": [
+        20,
+        16
+      ],
+      "opaque_pixels": 170,
+      "opaque_ratio": 0.53125,
+      "ink_pixels": 50,
+      "boundary_pixels": 49,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        3,
+        1,
+        1
+      ],
+      "transparent_pixels": 136,
+      "shadow_pixels": 14,
+      "lossless_roundtrip": true
+    },
+    "digital_hall": {
+      "file": "sprites/buildings/digital_hall.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 308,
+      "opaque_ratio": 0.53472,
+      "ink_pixels": 68,
+      "boundary_pixels": 63,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "transparent_pixels": 249,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "digital_house": {
+      "file": "sprites/buildings/digital_house.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 294,
+      "opaque_ratio": 0.51042,
+      "ink_pixels": 71,
+      "boundary_pixels": 66,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "transparent_pixels": 263,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "digital_barracks": {
+      "file": "sprites/buildings/digital_barracks.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 331,
+      "opaque_ratio": 0.57465,
+      "ink_pixels": 84,
+      "boundary_pixels": 75,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "transparent_pixels": 226,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "digital_harbor": {
+      "file": "sprites/buildings/digital_harbor.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 362,
+      "opaque_ratio": 0.62847,
+      "ink_pixels": 92,
+      "boundary_pixels": 76,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "transparent_pixels": 208,
+      "shadow_pixels": 6,
+      "lossless_roundtrip": true
+    },
+    "digital_monolith": {
+      "file": "sprites/buildings/digital_monolith.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 449,
+      "opaque_ratio": 0.58464,
+      "ink_pixels": 175,
+      "boundary_pixels": 132,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "transparent_pixels": 300,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "digital_launchpad": {
+      "file": "sprites/buildings/digital_launchpad.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 430,
+      "opaque_ratio": 0.5599,
+      "ink_pixels": 121,
+      "boundary_pixels": 106,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "transparent_pixels": 319,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ship_digital": {
+      "file": "sprites/ships/ship_digital.png",
+      "dimensions": [
+        20,
+        16
+      ],
+      "expected_dimensions": [
+        20,
+        16
+      ],
+      "opaque_pixels": 157,
+      "opaque_ratio": 0.49062,
+      "ink_pixels": 42,
+      "boundary_pixels": 40,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "transparent_pixels": 157,
+      "shadow_pixels": 6,
+      "lossless_roundtrip": true
+    },
+    "ecological_hall": {
+      "file": "sprites/buildings/ecological_hall.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 319,
+      "opaque_ratio": 0.55382,
+      "ink_pixels": 79,
+      "boundary_pixels": 62,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "transparent_pixels": 238,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ecological_house": {
+      "file": "sprites/buildings/ecological_house.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 260,
+      "opaque_ratio": 0.45139,
+      "ink_pixels": 70,
+      "boundary_pixels": 55,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        3,
+        4,
+        3,
+        2
+      ],
+      "transparent_pixels": 297,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ecological_barracks": {
+      "file": "sprites/buildings/ecological_barracks.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 336,
+      "opaque_ratio": 0.58333,
+      "ink_pixels": 82,
+      "boundary_pixels": 65,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        4,
+        1,
+        2
+      ],
+      "transparent_pixels": 221,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ecological_harbor": {
+      "file": "sprites/buildings/ecological_harbor.png",
+      "dimensions": [
+        24,
+        24
+      ],
+      "expected_dimensions": [
+        24,
+        24
+      ],
+      "opaque_pixels": 357,
+      "opaque_ratio": 0.61979,
+      "ink_pixels": 106,
+      "boundary_pixels": 71,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        3,
+        1,
+        1
+      ],
+      "transparent_pixels": 213,
+      "shadow_pixels": 6,
+      "lossless_roundtrip": true
+    },
+    "ecological_monolith": {
+      "file": "sprites/buildings/ecological_monolith.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 455,
+      "opaque_ratio": 0.59245,
+      "ink_pixels": 94,
+      "boundary_pixels": 92,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "transparent_pixels": 294,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ecological_launchpad": {
+      "file": "sprites/buildings/ecological_launchpad.png",
+      "dimensions": [
+        24,
+        32
+      ],
+      "expected_dimensions": [
+        24,
+        32
+      ],
+      "opaque_pixels": 422,
+      "opaque_ratio": 0.54948,
+      "ink_pixels": 104,
+      "boundary_pixels": 90,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "transparent_pixels": 327,
+      "shadow_pixels": 19,
+      "lossless_roundtrip": true
+    },
+    "ship_ecological": {
+      "file": "sprites/ships/ship_ecological.png",
+      "dimensions": [
+        20,
+        16
+      ],
+      "expected_dimensions": [
+        20,
+        16
+      ],
+      "opaque_pixels": 178,
+      "opaque_ratio": 0.55625,
+      "ink_pixels": 52,
+      "boundary_pixels": 43,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "transparent_pixels": 132,
+      "shadow_pixels": 10,
+      "lossless_roundtrip": true
+    },
+    "civilian_f0": {
+      "file": "sprites/units/civilian_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 113,
+      "opaque_ratio": 0.44141,
+      "ink_pixels": 40,
+      "boundary_pixels": 34,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "transparent_pixels": 132,
+      "shadow_pixels": 11,
+      "lossless_roundtrip": true
+    },
+    "civilian_f1": {
+      "file": "sprites/units/civilian_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 116,
+      "opaque_ratio": 0.45312,
+      "ink_pixels": 41,
+      "boundary_pixels": 37,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "transparent_pixels": 132,
+      "shadow_pixels": 8,
+      "lossless_roundtrip": true
+    },
+    "settler_f0": {
+      "file": "sprites/units/settler_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 162,
+      "opaque_ratio": 0.63281,
+      "ink_pixels": 61,
+      "boundary_pixels": 42,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "transparent_pixels": 84,
+      "shadow_pixels": 10,
+      "lossless_roundtrip": true
+    },
+    "settler_f1": {
+      "file": "sprites/units/settler_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 163,
+      "opaque_ratio": 0.63672,
+      "ink_pixels": 59,
+      "boundary_pixels": 45,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "transparent_pixels": 85,
+      "shadow_pixels": 8,
+      "lossless_roundtrip": true
+    },
+    "warrior_f0": {
+      "file": "sprites/units/warrior_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 148,
+      "opaque_ratio": 0.57812,
+      "ink_pixels": 47,
+      "boundary_pixels": 38,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "transparent_pixels": 97,
+      "shadow_pixels": 11,
+      "lossless_roundtrip": true
+    },
+    "warrior_f1": {
+      "file": "sprites/units/warrior_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 147,
+      "opaque_ratio": 0.57422,
+      "ink_pixels": 47,
+      "boundary_pixels": 40,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "transparent_pixels": 102,
+      "shadow_pixels": 7,
+      "lossless_roundtrip": true
+    },
+    "mech_f0": {
+      "file": "sprites/units/mech_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 152,
+      "opaque_ratio": 0.59375,
+      "ink_pixels": 53,
+      "boundary_pixels": 39,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "transparent_pixels": 96,
+      "shadow_pixels": 8,
+      "lossless_roundtrip": true
+    },
+    "mech_f1": {
+      "file": "sprites/units/mech_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 156,
+      "opaque_ratio": 0.60938,
+      "ink_pixels": 53,
+      "boundary_pixels": 41,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "transparent_pixels": 93,
+      "shadow_pixels": 7,
+      "lossless_roundtrip": true
+    },
+    "psion_f0": {
+      "file": "sprites/units/psion_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 141,
+      "opaque_ratio": 0.55078,
+      "ink_pixels": 45,
+      "boundary_pixels": 38,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "transparent_pixels": 105,
+      "shadow_pixels": 10,
+      "lossless_roundtrip": true
+    },
+    "psion_f1": {
+      "file": "sprites/units/psion_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 141,
+      "opaque_ratio": 0.55078,
+      "ink_pixels": 45,
+      "boundary_pixels": 38,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "transparent_pixels": 104,
+      "shadow_pixels": 11,
+      "lossless_roundtrip": true
+    },
+    "biobeast_f0": {
+      "file": "sprites/units/biobeast_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 148,
+      "opaque_ratio": 0.57812,
+      "ink_pixels": 60,
+      "boundary_pixels": 44,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "transparent_pixels": 101,
+      "shadow_pixels": 7,
+      "lossless_roundtrip": true
+    },
+    "biobeast_f1": {
+      "file": "sprites/units/biobeast_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 128,
+      "opaque_ratio": 0.5,
+      "ink_pixels": 50,
+      "boundary_pixels": 40,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        3,
+        0,
+        2
+      ],
+      "transparent_pixels": 117,
+      "shadow_pixels": 11,
+      "lossless_roundtrip": true
+    },
+    "drone_f0": {
+      "file": "sprites/units/drone_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 123,
+      "opaque_ratio": 0.48047,
+      "ink_pixels": 41,
+      "boundary_pixels": 39,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "transparent_pixels": 122,
+      "shadow_pixels": 11,
+      "lossless_roundtrip": true
+    },
+    "drone_f1": {
+      "file": "sprites/units/drone_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 122,
+      "opaque_ratio": 0.47656,
+      "ink_pixels": 41,
+      "boundary_pixels": 41,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        1,
+        0,
+        3
+      ],
+      "transparent_pixels": 123,
+      "shadow_pixels": 11,
+      "lossless_roundtrip": true
+    },
+    "guardian_f0": {
+      "file": "sprites/units/guardian_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 154,
+      "opaque_ratio": 0.60156,
+      "ink_pixels": 47,
+      "boundary_pixels": 41,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 92,
+      "shadow_pixels": 10,
+      "lossless_roundtrip": true
+    },
+    "guardian_f1": {
+      "file": "sprites/units/guardian_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 157,
+      "opaque_ratio": 0.61328,
+      "ink_pixels": 48,
+      "boundary_pixels": 43,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 91,
+      "shadow_pixels": 8,
+      "lossless_roundtrip": true
+    },
+    "deer_f0": {
+      "file": "sprites/units/deer_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 153,
+      "opaque_ratio": 0.59766,
+      "ink_pixels": 66,
+      "boundary_pixels": 47,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 96,
+      "shadow_pixels": 7,
+      "lossless_roundtrip": true
+    },
+    "deer_f1": {
+      "file": "sprites/units/deer_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 133,
+      "opaque_ratio": 0.51953,
+      "ink_pixels": 56,
+      "boundary_pixels": 40,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "transparent_pixels": 112,
+      "shadow_pixels": 11,
+      "lossless_roundtrip": true
+    },
+    "wolf_f0": {
+      "file": "sprites/units/wolf_f0.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 144,
+      "opaque_ratio": 0.5625,
+      "ink_pixels": 60,
+      "boundary_pixels": 44,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "transparent_pixels": 105,
+      "shadow_pixels": 7,
+      "lossless_roundtrip": true
+    },
+    "wolf_f1": {
+      "file": "sprites/units/wolf_f1.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 124,
+      "opaque_ratio": 0.48438,
+      "ink_pixels": 50,
+      "boundary_pixels": 39,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "transparent_pixels": 121,
+      "shadow_pixels": 11,
+      "lossless_roundtrip": true
+    },
+    "tree_oak": {
+      "file": "sprites/nature/tree_oak.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 177,
+      "opaque_ratio": 0.69141,
+      "ink_pixels": 47,
+      "boundary_pixels": 43,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 76,
+      "shadow_pixels": 3,
+      "lossless_roundtrip": true
+    },
+    "tree_pine": {
+      "file": "sprites/nature/tree_pine.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 130,
+      "opaque_ratio": 0.50781,
+      "ink_pixels": 38,
+      "boundary_pixels": 38,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 123,
+      "shadow_pixels": 3,
+      "lossless_roundtrip": true
+    },
+    "tree_snow": {
+      "file": "sprites/nature/tree_snow.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 134,
+      "opaque_ratio": 0.52344,
+      "ink_pixels": 38,
+      "boundary_pixels": 38,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 119,
+      "shadow_pixels": 3,
+      "lossless_roundtrip": true
+    },
+    "tree_palm": {
+      "file": "sprites/nature/tree_palm.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 154,
+      "opaque_ratio": 0.60156,
+      "ink_pixels": 66,
+      "boundary_pixels": 51,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 99,
+      "shadow_pixels": 3,
+      "lossless_roundtrip": true
+    },
+    "tree_eco": {
+      "file": "sprites/nature/tree_eco.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 177,
+      "opaque_ratio": 0.69141,
+      "ink_pixels": 47,
+      "boundary_pixels": 43,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 76,
+      "shadow_pixels": 3,
+      "lossless_roundtrip": true
+    },
+    "volcano": {
+      "file": "sprites/nature/volcano.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 147,
+      "opaque_ratio": 0.57422,
+      "ink_pixels": 45,
+      "boundary_pixels": 43,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "transparent_pixels": 109,
+      "shadow_pixels": 0,
+      "lossless_roundtrip": true
+    },
+    "ore_stone": {
+      "file": "sprites/nature/ore_stone.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 138,
+      "opaque_ratio": 0.53906,
+      "ink_pixels": 38,
+      "boundary_pixels": 37,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "transparent_pixels": 116,
+      "shadow_pixels": 2,
+      "lossless_roundtrip": true
+    },
+    "ore_iron": {
+      "file": "sprites/nature/ore_iron.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 138,
+      "opaque_ratio": 0.53906,
+      "ink_pixels": 38,
+      "boundary_pixels": 37,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "transparent_pixels": 116,
+      "shadow_pixels": 2,
+      "lossless_roundtrip": true
+    },
+    "ore_gold": {
+      "file": "sprites/nature/ore_gold.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 138,
+      "opaque_ratio": 0.53906,
+      "ink_pixels": 38,
+      "boundary_pixels": 37,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "transparent_pixels": 116,
+      "shadow_pixels": 2,
+      "lossless_roundtrip": true
+    },
+    "ore_crystal": {
+      "file": "sprites/nature/ore_crystal.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 146,
+      "opaque_ratio": 0.57031,
+      "ink_pixels": 40,
+      "boundary_pixels": 39,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "transparent_pixels": 108,
+      "shadow_pixels": 2,
+      "lossless_roundtrip": true
+    },
+    "ruins": {
+      "file": "sprites/nature/ruins.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 154,
+      "opaque_ratio": 0.60156,
+      "ink_pixels": 59,
+      "boundary_pixels": 55,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "transparent_pixels": 102,
+      "shadow_pixels": 0,
+      "lossless_roundtrip": true
+    },
+    "farmland": {
+      "file": "sprites/nature/farmland.png",
+      "dimensions": [
+        16,
+        16
+      ],
+      "expected_dimensions": [
+        16,
+        16
+      ],
+      "opaque_pixels": 204,
+      "opaque_ratio": 0.79688,
+      "ink_pixels": 50,
+      "boundary_pixels": 50,
+      "outline_coverage": 1.0,
+      "opaque_margins_ltrb": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "transparent_pixels": 52,
+      "shadow_pixels": 0,
+      "lossless_roundtrip": true
+    }
+  },
+  "animations": {
+    "civilian": {
+      "changed_pixels": 35,
+      "strip_valid": true
+    },
+    "settler": {
+      "changed_pixels": 22,
+      "strip_valid": true
+    },
+    "warrior": {
+      "changed_pixels": 60,
+      "strip_valid": true
+    },
+    "mech": {
+      "changed_pixels": 50,
+      "strip_valid": true
+    },
+    "psion": {
+      "changed_pixels": 138,
+      "strip_valid": true
+    },
+    "biobeast": {
+      "changed_pixels": 70,
+      "strip_valid": true
+    },
+    "drone": {
+      "changed_pixels": 57,
+      "strip_valid": true
+    },
+    "guardian": {
+      "changed_pixels": 51,
+      "strip_valid": true
+    },
+    "deer": {
+      "changed_pixels": 66,
+      "strip_valid": true
+    },
+    "wolf": {
+      "changed_pixels": 63,
+      "strip_valid": true
+    }
+  },
+  "path_mean_rgb": {
+    "conventional": [
+      194.94,
+      147.18,
+      109.28
+    ],
+    "mechanical": [
+      147.42,
+      124.47,
+      94.6
+    ],
+    "psionic": [
+      219.93,
+      181.25,
+      200.98
+    ],
+    "genetic": [
+      100.78,
+      90.04,
+      105.13
+    ],
+    "digital": [
+      45.17,
+      121.62,
+      157.9
+    ],
+    "ecological": [
+      103.43,
+      132.77,
+      77.04
+    ]
+  },
+  "building_path_pairs": [
+    {
+      "paths": [
+        "conventional",
+        "mechanical"
+      ],
+      "average_rgb_distance": 131.592,
+      "pooled_mean_rgb_distance": 54.675,
+      "per_kind_distance": {
+        "hall": 124.809,
+        "house": 129.25,
+        "barracks": 141.526,
+        "harbor": 121.111,
+        "monolith": 133.172,
+        "launchpad": 139.688
+      },
+      "joint_material_pixels": {
+        "hall": 186,
+        "house": 130,
+        "barracks": 195,
+        "harbor": 170,
+        "monolith": 306,
+        "launchpad": 280
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "conventional",
+        "psionic"
+      ],
+      "average_rgb_distance": 157.44,
+      "pooled_mean_rgb_distance": 100.966,
+      "per_kind_distance": {
+        "hall": 147.746,
+        "house": 162.065,
+        "barracks": 136.426,
+        "harbor": 186.393,
+        "monolith": 156.237,
+        "launchpad": 155.775
+      },
+      "joint_material_pixels": {
+        "hall": 159,
+        "house": 106,
+        "barracks": 156,
+        "harbor": 136,
+        "monolith": 242,
+        "launchpad": 178
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "conventional",
+        "genetic"
+      ],
+      "average_rgb_distance": 162.219,
+      "pooled_mean_rgb_distance": 110.219,
+      "per_kind_distance": {
+        "hall": 176.923,
+        "house": 159.374,
+        "barracks": 162.333,
+        "harbor": 144.072,
+        "monolith": 160.546,
+        "launchpad": 170.067
+      },
+      "joint_material_pixels": {
+        "hall": 197,
+        "house": 139,
+        "barracks": 202,
+        "harbor": 209,
+        "monolith": 238,
+        "launchpad": 250
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "conventional",
+        "digital"
+      ],
+      "average_rgb_distance": 210.529,
+      "pooled_mean_rgb_distance": 159.525,
+      "per_kind_distance": {
+        "hall": 212.428,
+        "house": 214.067,
+        "barracks": 225.389,
+        "harbor": 187.036,
+        "monolith": 212.56,
+        "launchpad": 211.69
+      },
+      "joint_material_pixels": {
+        "hall": 216,
+        "house": 137,
+        "barracks": 200,
+        "harbor": 203,
+        "monolith": 229,
+        "launchpad": 234
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "conventional",
+        "ecological"
+      ],
+      "average_rgb_distance": 152.656,
+      "pooled_mean_rgb_distance": 98.087,
+      "per_kind_distance": {
+        "hall": 163.395,
+        "house": 143.797,
+        "barracks": 169.076,
+        "harbor": 126.075,
+        "monolith": 158.097,
+        "launchpad": 155.497
+      },
+      "joint_material_pixels": {
+        "hall": 195,
+        "house": 147,
+        "barracks": 222,
+        "harbor": 188,
+        "monolith": 245,
+        "launchpad": 228
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "mechanical",
+        "psionic"
+      ],
+      "average_rgb_distance": 190.592,
+      "pooled_mean_rgb_distance": 140.707,
+      "per_kind_distance": {
+        "hall": 190.854,
+        "house": 188.116,
+        "barracks": 189.882,
+        "harbor": 208.041,
+        "monolith": 182.515,
+        "launchpad": 184.146
+      },
+      "joint_material_pixels": {
+        "hall": 129,
+        "house": 106,
+        "barracks": 142,
+        "harbor": 142,
+        "monolith": 232,
+        "launchpad": 195
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "mechanical",
+        "genetic"
+      ],
+      "average_rgb_distance": 134.696,
+      "pooled_mean_rgb_distance": 58.92,
+      "per_kind_distance": {
+        "hall": 147.197,
+        "house": 134.051,
+        "barracks": 150.362,
+        "harbor": 118.067,
+        "monolith": 132.776,
+        "launchpad": 125.722
+      },
+      "joint_material_pixels": {
+        "hall": 168,
+        "house": 142,
+        "barracks": 189,
+        "harbor": 207,
+        "monolith": 245,
+        "launchpad": 280
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "mechanical",
+        "digital"
+      ],
+      "average_rgb_distance": 178.51,
+      "pooled_mean_rgb_distance": 120.292,
+      "per_kind_distance": {
+        "hall": 202.036,
+        "house": 179.253,
+        "barracks": 191.855,
+        "harbor": 154.322,
+        "monolith": 183.711,
+        "launchpad": 159.886
+      },
+      "joint_material_pixels": {
+        "hall": 187,
+        "house": 146,
+        "barracks": 197,
+        "harbor": 193,
+        "monolith": 219,
+        "launchpad": 259
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "mechanical",
+        "ecological"
+      ],
+      "average_rgb_distance": 140.929,
+      "pooled_mean_rgb_distance": 48.087,
+      "per_kind_distance": {
+        "hall": 141.1,
+        "house": 146.213,
+        "barracks": 142.2,
+        "harbor": 122.844,
+        "monolith": 147.328,
+        "launchpad": 145.888
+      },
+      "joint_material_pixels": {
+        "hall": 173,
+        "house": 151,
+        "barracks": 202,
+        "harbor": 188,
+        "monolith": 269,
+        "launchpad": 263
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "psionic",
+        "genetic"
+      ],
+      "average_rgb_distance": 218.847,
+      "pooled_mean_rgb_distance": 178.054,
+      "per_kind_distance": {
+        "hall": 239.909,
+        "house": 223.264,
+        "barracks": 213.583,
+        "harbor": 231.459,
+        "monolith": 203.401,
+        "launchpad": 201.464
+      },
+      "joint_material_pixels": {
+        "hall": 178,
+        "house": 128,
+        "barracks": 178,
+        "harbor": 177,
+        "monolith": 196,
+        "launchpad": 186
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "psionic",
+        "digital"
+      ],
+      "average_rgb_distance": 242.636,
+      "pooled_mean_rgb_distance": 189.612,
+      "per_kind_distance": {
+        "hall": 247.151,
+        "house": 261.427,
+        "barracks": 240.59,
+        "harbor": 266.043,
+        "monolith": 214.341,
+        "launchpad": 226.265
+      },
+      "joint_material_pixels": {
+        "hall": 165,
+        "house": 123,
+        "barracks": 163,
+        "harbor": 175,
+        "monolith": 195,
+        "launchpad": 200
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "psionic",
+        "ecological"
+      ],
+      "average_rgb_distance": 217.138,
+      "pooled_mean_rgb_distance": 176.872,
+      "per_kind_distance": {
+        "hall": 224.608,
+        "house": 232.036,
+        "barracks": 213.061,
+        "harbor": 219.603,
+        "monolith": 221.619,
+        "launchpad": 191.899
+      },
+      "joint_material_pixels": {
+        "hall": 154,
+        "house": 122,
+        "barracks": 169,
+        "harbor": 148,
+        "monolith": 220,
+        "launchpad": 182
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "genetic",
+        "digital"
+      ],
+      "average_rgb_distance": 150.054,
+      "pooled_mean_rgb_distance": 82.912,
+      "per_kind_distance": {
+        "hall": 149.638,
+        "house": 156.813,
+        "barracks": 152.231,
+        "harbor": 127.665,
+        "monolith": 159.53,
+        "launchpad": 154.447
+      },
+      "joint_material_pixels": {
+        "hall": 202,
+        "house": 167,
+        "barracks": 198,
+        "harbor": 245,
+        "monolith": 184,
+        "launchpad": 255
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "genetic",
+        "ecological"
+      ],
+      "average_rgb_distance": 137.498,
+      "pooled_mean_rgb_distance": 51.205,
+      "per_kind_distance": {
+        "hall": 125.839,
+        "house": 131.335,
+        "barracks": 150.229,
+        "harbor": 120.853,
+        "monolith": 131.941,
+        "launchpad": 164.793
+      },
+      "joint_material_pixels": {
+        "hall": 194,
+        "house": 151,
+        "barracks": 214,
+        "harbor": 233,
+        "monolith": 220,
+        "launchpad": 269
+      },
+      "passed": true
+    },
+    {
+      "paths": [
+        "digital",
+        "ecological"
+      ],
+      "average_rgb_distance": 172.823,
+      "pooled_mean_rgb_distance": 100.284,
+      "per_kind_distance": {
+        "hall": 165.036,
+        "house": 155.408,
+        "barracks": 170.312,
+        "harbor": 148.92,
+        "monolith": 193.406,
+        "launchpad": 203.854
+      },
+      "joint_material_pixels": {
+        "hall": 186,
+        "house": 156,
+        "barracks": 208,
+        "harbor": 217,
+        "monolith": 217,
+        "launchpad": 224
+      },
+      "passed": true
+    }
+  ],
+  "auxiliary": {
+    "sheets/buildings_sheet.png": {
+      "size": [
+        144,
+        192
+      ],
+      "passed": true
+    },
+    "sheets/units_sheet.png": {
+      "size": [
+        32,
+        160
+      ],
+      "passed": true
+    },
+    "sheets/ships_nature_sheet.png": {
+      "size": [
+        120,
+        48
+      ],
+      "passed": true
+    },
+    "review/01_buildings_6paths_comparison.png": {
+      "size": [
+        1120,
+        1000
+      ],
+      "passed": true
+    },
+    "review/02_units_and_ships_comparison.png": {
+      "size": [
+        1160,
+        866
+      ],
+      "passed": true
+    },
+    "review/03_worldbox_diorama_mockup.png": {
+      "size": [
+        960,
+        540
+      ],
+      "passed": true
+    },
+    "aseprite/buildings_6paths.aseprite": {
+      "header_valid": true,
+      "frames": 1,
+      "bytes": 12507
+    },
+    "aseprite/units_animated.aseprite": {
+      "header_valid": true,
+      "frames": 2,
+      "bytes": 4228
+    },
+    "aseprite/ships_and_nature.aseprite": {
+      "header_valid": true,
+      "frames": 1,
+      "bytes": 4163
+    }
+  },
+  "errors": []
+}

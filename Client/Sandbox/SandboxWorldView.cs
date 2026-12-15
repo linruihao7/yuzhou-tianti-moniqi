@@ -46,15 +46,35 @@ public sealed partial class SandboxWorldView : Node2D
         public float Life, MaxLife;
     }
 
+    private struct NatureProp
+    {
+        public Vector2 Pos;
+        public SandboxSpriteBank.NatureSpriteKind Kind;
+        public float Scale;
+        public bool FlipH;
+    }
+
     private readonly List<Particle> _particles = new(512);
     private readonly List<LightningBolt> _bolts = new(16);
     private readonly List<ShockRing> _rings = new(24);
     private readonly List<FloatPop> _pops = new(24);
     private readonly List<FloatPopView> _popViews = new(24);
+    private readonly List<NatureProp> _natureProps = new(512);
+    private readonly List<SandboxBuilding> _sortedBuildings = new(256);
+    private readonly List<SandboxUnit> _sortedUnits = new(512);
+    private readonly HashSet<int> _occupiedPropTiles = new(512);
     private readonly Dictionary<ushort, SandboxKingdom> _kingdomMap = new();
     private readonly Dictionary<ushort, SandboxSettlement> _cityMap = new();
     private SandboxWorld? _world;
     private float _clock;
+    private float _propRefreshTimer = 99f;
+
+    public override void _Ready()
+    {
+        // Keep all 74 WorldBox-grade pixel art sprites razor-crisp with nearest-neighbor filtering!
+        TextureFilter = TextureFilterEnum.Nearest;
+        SandboxSpriteBank.Instance.EnsureLoaded();
+    }
 
     public IReadOnlyList<FloatPopView> ActivePops => _popViews;
     public Font? LabelFont { get; set; }
@@ -69,7 +89,11 @@ public sealed partial class SandboxWorldView : Node2D
     public float ShakeIntensity { get; private set; }
     public Action<string, Color>? OnGlobalAnnouncement { get; set; }
 
-    public void Bind(SandboxWorld world) => _world = world;
+    public void Bind(SandboxWorld world)
+    {
+        _world = world;
+        _propRefreshTimer = 99f;
+    }
 
     public void AddShake(float amount) => ShakeIntensity = Math.Min(18f, ShakeIntensity + amount);
 
@@ -253,6 +277,7 @@ public sealed partial class SandboxWorldView : Node2D
     public void TickVisuals(float dt)
     {
         _clock += dt;
+        _propRefreshTimer += dt;
         ShakeIntensity = Math.Max(0f, ShakeIntensity - dt * 28f);
 
         for (int i = _particles.Count - 1; i >= 0; i--)
@@ -372,6 +397,12 @@ public sealed partial class SandboxWorldView : Node2D
             if (c.Alive) _cityMap[c.Id] = c;
 
         DrawMapFrame();
+        if (_propRefreshTimer >= 0.45f)
+        {
+            _propRefreshTimer = 0f;
+            RebuildNatureProps();
+        }
+        DrawNatureProps();
         DrawVolcanoes();
         DrawShips();
         DrawBuildings();
@@ -385,6 +416,119 @@ public sealed partial class SandboxWorldView : Node2D
         DrawBrushCursor();
     }
 
+    private void DrawPixelSprite(Texture2D tex, Vector2 anchorBottomCenter, float worldW, float worldH, bool flipH = false, Color? modulate = null)
+    {
+        var col = modulate ?? Colors.White;
+        float x = flipH ? anchorBottomCenter.X + worldW * 0.5f : anchorBottomCenter.X - worldW * 0.5f;
+        float w = flipH ? -worldW : worldW;
+        DrawTextureRect(tex, new Rect2(x, anchorBottomCenter.Y - worldH, w, worldH), false, col);
+    }
+
+    private void RebuildNatureProps()
+    {
+        _natureProps.Clear();
+        if (_world == null) return;
+
+        // Avoid placing nature props on top of buildings or volcanoes
+        _occupiedPropTiles.Clear();
+        foreach (var b in _world.Buildings)
+        {
+            if (!b.Alive) continue;
+            for (int dy = -2; dy <= 2; dy++)
+            for (int dx = -2; dx <= 2; dx++)
+                _occupiedPropTiles.Add(((b.TileY + dy) << 10) | (b.TileX + dx));
+        }
+        foreach (var v in _world.Volcanoes)
+        {
+            if (!v.Active) continue;
+            for (int dy = -2; dy <= 2; dy++)
+            for (int dx = -2; dx <= 2; dx++)
+                _occupiedPropTiles.Add(((v.TileY + dy) << 10) | (v.TileX + dx));
+        }
+
+        int w = _world.Width, h = _world.Height;
+        for (int ty = 2; ty < h - 2; ty += 2)
+        {
+            for (int tx = 2; tx < w - 2; tx += 2)
+            {
+                // Deterministic jitter within the 2x2 cell for natural organic clustering
+                uint hash = (uint)(tx * 73856093 ^ ty * 19349663 ^ 0x5bd1e995);
+                hash ^= hash >> 13;
+                hash *= 0x5bd1e995u;
+                int x = tx + (int)(hash & 1u);
+                int y = ty + (int)((hash >> 1) & 1u);
+                if (_occupiedPropTiles.Contains((y << 10) | x)) continue;
+
+                ref readonly var tile = ref _world.GetTile(x, y);
+                if (tile.IsWater || tile.Fire > 0 || tile.LavaHeat > 20 || tile.Terrain == TerrainKind.Lava || tile.Terrain == TerrainKind.Road)
+                    continue;
+
+                var pos = new Vector2((x + 0.5f) * S, (y + 0.85f) * S);
+                bool flip = ((hash >> 2) & 1u) != 0;
+
+                // 1) Sparkling ore outcrops
+                if (tile.Ore != OreKind.None && ((hash >> 4) & 3u) == 0)
+                {
+                    var oreKind = tile.Ore switch
+                    {
+                        OreKind.Iron => SandboxSpriteBank.NatureSpriteKind.OreIron,
+                        OreKind.Gold => SandboxSpriteBank.NatureSpriteKind.OreGold,
+                        OreKind.Crystal => SandboxSpriteBank.NatureSpriteKind.OreCrystal,
+                        _ => SandboxSpriteBank.NatureSpriteKind.OreStone
+                    };
+                    _natureProps.Add(new NatureProp { Pos = pos, Kind = oreKind, Scale = 0.44f, FlipH = flip });
+                    continue;
+                }
+
+                // 2) Hero biome trees (oak, pine, palm, snow-pine, or glowing ecological tree!)
+                if (tile.TreeDensity > 55 && ((hash >> 4) % 7u) == 0)
+                {
+                    bool ecoKingdom = false;
+                    if (tile.SettlementId != 0 && _cityMap.TryGetValue(tile.SettlementId, out var c)
+                        && _kingdomMap.TryGetValue(c.KingdomId, out var k) && k.Path == AscensionPath.Ecological)
+                        ecoKingdom = true;
+
+                    SandboxSpriteBank.NatureSpriteKind treeKind;
+                    if (ecoKingdom)
+                        treeKind = SandboxSpriteBank.NatureSpriteKind.TreeEco;
+                    else if (tile.Freeze > 70 || tile.Temperature < 4 || tile.Terrain == TerrainKind.Tundra || tile.Terrain == TerrainKind.SnowPeak)
+                        treeKind = SandboxSpriteBank.NatureSpriteKind.TreeSnow;
+                    else if (tile.Terrain is TerrainKind.Sand or TerrainKind.Desert || tile.Temperature > 27)
+                        treeKind = SandboxSpriteBank.NatureSpriteKind.TreePalm;
+                    else if (tile.Terrain == TerrainKind.Hills || tile.Temperature < 12)
+                        treeKind = SandboxSpriteBank.NatureSpriteKind.TreePine;
+                    else
+                        treeKind = SandboxSpriteBank.NatureSpriteKind.TreeOak;
+
+                    float sc = 0.46f + (((hash >> 8) & 3u) * 0.04f);
+                    _natureProps.Add(new NatureProp { Pos = pos, Kind = treeKind, Scale = sc, FlipH = flip });
+                    continue;
+                }
+
+                // 3) Rare ancient pixel ruins on unowned land for exploration charm
+                if (tile.SettlementId == 0 && tile.Terrain is TerrainKind.Plains or TerrainKind.Desert or TerrainKind.Hills
+                    && ((hash >> 6) % 211u) == 0)
+                {
+                    _natureProps.Add(new NatureProp { Pos = pos, Kind = SandboxSpriteBank.NatureSpriteKind.Ruins, Scale = 0.54f, FlipH = flip });
+                }
+            }
+        }
+    }
+
+    private void DrawNatureProps()
+    {
+        var bank = SandboxSpriteBank.Instance;
+        if (!bank.Ready) return;
+        foreach (var pr in _natureProps)
+        {
+            var tex = bank.Nature(pr.Kind);
+            if (tex == null) continue;
+            float sz = 16f * pr.Scale;
+            DrawRect(new Rect2(pr.Pos.X - sz * 0.36f, pr.Pos.Y - 1.2f, sz * 0.72f, 2.0f), new Color(0.05f, 0.04f, 0.03f, 0.24f));
+            DrawPixelSprite(tex, pr.Pos, sz, sz, pr.FlipH);
+        }
+    }
+
     private void DrawMapFrame()
     {
         float mw = _world!.Width * S, mh = _world.Height * S;
@@ -395,18 +539,28 @@ public sealed partial class SandboxWorldView : Node2D
 
     private void DrawVolcanoes()
     {
+        var vTex = SandboxSpriteBank.Instance.Nature(SandboxSpriteBank.NatureSpriteKind.Volcano);
         foreach (var v in _world!.Volcanoes)
         {
             if (!v.Active) continue;
             var p = new Vector2((v.TileX + 0.5f) * S, (v.TileY + 0.5f) * S);
             float pulse = 0.5f + 0.5f * MathF.Sin(_clock * 5.2f + v.Id);
-            DrawColoredPolygon([p + new Vector2(-8, 4), p + new Vector2(-3, -6), p + new Vector2(3, -6), p + new Vector2(8, 4)], new Color("473632"));
-            DrawColoredPolygon([p + new Vector2(-6, 3), p + new Vector2(-2, -5), p + new Vector2(1, -5), p + new Vector2(-1, 3)], new Color("634d46"));
-            DrawRect(new Rect2(p.X - 2.5f, p.Y - 6.2f, 5f, 2.2f), new Color("ff5c1a").Lerp(new Color("ffe963"), pulse));
+            if (vTex != null)
+            {
+                DrawRect(new Rect2(p.X - 7.5f, p.Y + 1.5f, 15f, 3.2f), new Color(0.06f, 0.03f, 0.02f, 0.40f));
+                DrawPixelSprite(vTex, p + new Vector2(0, 4.5f), 16f, 16f);
+                DrawCircle(p + new Vector2(0, -8.5f), 1.8f + pulse * 0.8f, new Color(1f, 0.48f, 0.12f, 0.55f));
+            }
+            else
+            {
+                DrawColoredPolygon([p + new Vector2(-8, 4), p + new Vector2(-3, -6), p + new Vector2(3, -6), p + new Vector2(8, 4)], new Color("473632"));
+                DrawColoredPolygon([p + new Vector2(-6, 3), p + new Vector2(-2, -5), p + new Vector2(1, -5), p + new Vector2(-1, 3)], new Color("634d46"));
+                DrawRect(new Rect2(p.X - 2.5f, p.Y - 6.2f, 5f, 2.2f), new Color("ff5c1a").Lerp(new Color("ffe963"), pulse));
+            }
             for (int i = 0; i < 3; i++)
             {
                 float k = (_clock * 0.55f + i * 0.33f + v.Id * 0.17f) % 1f;
-                var sp = p + new Vector2(MathF.Sin(k * 5f + v.Id) * 3f + k * 4f, -7f - k * 14f);
+                var sp = p + new Vector2(MathF.Sin(k * 5f + v.Id) * 3f + k * 4f, -9f - k * 14f);
                 DrawCircle(sp, 1.8f + k * 2.4f, new Color(0.28f, 0.25f, 0.27f, (1f - k) * 0.55f));
             }
         }
@@ -414,44 +568,38 @@ public sealed partial class SandboxWorldView : Node2D
 
     private void DrawShips()
     {
+        var bank = SandboxSpriteBank.Instance;
         foreach (var ship in _world!.Ships)
         {
             if (!ship.Alive) continue;
             var p = new Vector2(ship.X * S, ship.Y * S);
             var col = _kingdomMap.TryGetValue(ship.KingdomId, out var k) ? FromRgba(k.ColorRgba) : new Color("f0ba42");
+            var path = k != null ? k.Path : ship.Path;
             float bob = MathF.Sin(_clock * 4.5f + ship.Id) * 0.8f;
             var bp = p + new Vector2(0, bob);
 
             // Animated water wake trail
             var dir = new Vector2(ship.TargetX - ship.X, ship.TargetY - ship.Y);
+            bool flipH = dir.X < -0.05f;
             if (dir.LengthSquared() > 0.01f)
             {
                 var back = -dir.Normalized();
                 var perp = new Vector2(-back.Y, back.X);
-                DrawLine(p, p + back * 7f + perp * 2.8f, new Color(0.85f, 0.96f, 1f, 0.45f), 1.2f);
-                DrawLine(p, p + back * 7f - perp * 2.8f, new Color(0.85f, 0.96f, 1f, 0.45f), 1.2f);
+                DrawLine(p, p + back * 7.5f + perp * 2.8f, new Color(0.85f, 0.96f, 1f, 0.48f), 1.2f);
+                DrawLine(p, p + back * 7.5f - perp * 2.8f, new Color(0.85f, 0.96f, 1f, 0.48f), 1.2f);
             }
 
-            if (ship.Era >= 6)
+            var sTex = bank.Ship(path);
+            if (sTex != null)
             {
-                // Sleek sci-fi hover cruiser!
-                var glow = PathGlow(ship.Path);
-                DrawColoredPolygon([bp + new Vector2(-6, 1), bp + new Vector2(6, 0), bp + new Vector2(2, -3.5f), bp + new Vector2(-5, -2.5f)], new Color("222c3d"));
-                DrawRect(new Rect2(bp.X - 3.5f, bp.Y - 2f, 7f, 2f), col);
-                DrawLine(bp + new Vector2(-5, 1.5f), bp + new Vector2(5, 1.5f), glow, 1.3f);
-            }
-            else if (ship.Era >= 4)
-            {
-                // Industrial ironclad / warship
-                DrawRect(new Rect2(bp.X - 5.5f, bp.Y - 1.5f, 11f, 3.5f), new Color("3d4552"));
-                DrawRect(new Rect2(bp.X - 4.5f, bp.Y - 2.5f, 9f, 1.5f), col);
-                DrawRect(new Rect2(bp.X - 1f, bp.Y - 5f, 2.2f, 3f), new Color("5a6270"));
-                if (ship.Kind == ShipKind.Warship)
-                    DrawRect(new Rect2(bp.X + 2.5f, bp.Y - 3.2f, 3.5f, 1.2f), new Color("d6dde8"));
+                // Soft ocean reflection shadow + crisp WorldBox path ship sprite + kingdom pennant pip
+                DrawRect(new Rect2(p.X - 5.5f, p.Y + 0.8f, 11f, 2.2f), new Color(0.03f, 0.08f, 0.16f, 0.34f));
+                DrawPixelSprite(sTex, bp + new Vector2(0, 3.2f), 13.5f, 10.8f, flipH);
+                DrawRect(new Rect2(bp.X - 2.2f, bp.Y - 8.2f, 4.4f, 1.8f), col);
+                DrawRect(new Rect2(bp.X - 2.2f, bp.Y - 8.2f, 4.4f, 1.8f), new Color(0.12f, 0.08f, 0.05f, 0.75f), false, 0.7f);
             }
             else
             {
-                // Classic WorldBox wooden sailboat / warship with billowing kingdom sail!
                 DrawColoredPolygon([bp + new Vector2(-5.5f, 0), bp + new Vector2(5.5f, 0), bp + new Vector2(3.5f, 2.6f), bp + new Vector2(-3.5f, 2.6f)], new Color("7d4c27"));
                 DrawLine(bp + new Vector2(0, 0), bp + new Vector2(0, -7.5f), new Color("d9b882"), 1.1f);
                 DrawColoredPolygon([bp + new Vector2(0, -7f), bp + new Vector2(4.6f, -3.5f), bp + new Vector2(0, -1.5f)], new Color("fff6e0"));
@@ -459,16 +607,22 @@ public sealed partial class SandboxWorldView : Node2D
             }
 
             if (ship.Passengers > 0)
-                DrawCircle(bp + new Vector2(-3.5f, -3.5f), 1.6f, ship.CarryingSettlers ? new Color("96ff78") : new Color("ff5c4d"));
+                DrawCircle(bp + new Vector2(-4.5f, -4.5f), 1.6f, ship.CarryingSettlers ? new Color("96ff78") : new Color("ff5c4d"));
         }
     }
 
     private void DrawBuildings()
     {
+        var bank = SandboxSpriteBank.Instance;
         var darkInk = new Color("26170d");
+
+        _sortedBuildings.Clear();
         foreach (var b in _world!.Buildings)
+            if (b.Alive) _sortedBuildings.Add(b);
+        _sortedBuildings.Sort((a, b) => a.TileY.CompareTo(b.TileY));
+
+        foreach (var b in _sortedBuildings)
         {
-            if (!b.Alive) continue;
             var p = new Vector2((b.TileX + 0.5f) * S, (b.TileY + 0.5f) * S);
 
             Color tribeCol = new("f0a943");
@@ -486,29 +640,35 @@ public sealed partial class SandboxWorldView : Node2D
                 }
             }
 
-            Color wallCol = WallColorFor(era, path);
             Color glowCol = PathGlow(path);
 
             // Ground shadow
-            DrawRect(new Rect2(p.X - 4.4f, p.Y + 0.8f, 9f, 2.6f), new Color(0.06f, 0.04f, 0.03f, 0.36f));
+            DrawRect(new Rect2(p.X - 5.2f, p.Y + 0.6f, 10.4f, 2.8f), new Color(0.06f, 0.04f, 0.03f, 0.34f));
 
             if (b.BuildProgress < 0.99f)
             {
-                DrawRect(new Rect2(p.X - 3.5f, p.Y - 3.5f, 7f, 5f), new Color("8c5e36"));
-                DrawRect(new Rect2(p.X - 2.5f, p.Y - 2.5f, 5f * b.BuildProgress, 3f), new Color("d9aa64"));
+                DrawRect(new Rect2(p.X - 3.8f, p.Y - 3.8f, 7.6f, 5.2f), new Color("8c5e36"));
+                DrawRect(new Rect2(p.X - 2.8f, p.Y - 2.8f, 5.6f * b.BuildProgress, 3.2f), new Color("d9aa64"));
                 continue;
             }
+
+            Vector2 foot = p + new Vector2(0, 2.4f);
+            float wave = MathF.Sin(_clock * 6f + b.Id) * 0.7f;
+            float pulse = 0.5f + 0.5f * MathF.Sin(_clock * 4.5f + b.Id);
 
             switch (b.Kind)
             {
                 case BuildingKind.Campfire:
-                    if (era >= 5)
+                {
+                    var hallTex = (era >= 2 || path != AscensionPath.Conventional)
+                        ? bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.Hall)
+                        : null;
+                    if (hallTex != null)
                     {
-                        // Futuristic central plaza beacon!
-                        DrawCircle(p, 4.2f, new Color("2a3242"));
-                        DrawCircle(p, 2.4f, glowCol);
-                        DrawLine(p + new Vector2(4.2f, 1), p + new Vector2(4.2f, -8.5f), new Color("dce6f2"), 1.1f);
-                        DrawRect(new Rect2(p.X + 4.2f, p.Y - 8.5f, 5f, 3f), tribeCol);
+                        DrawPixelSprite(hallTex, foot, 13.8f, 13.8f);
+                        // Crisp kingdom banner beside Town Hall so same-path kingdoms stay distinct!
+                        DrawLine(p + new Vector2(5.8f, 1.5f), p + new Vector2(5.8f, -10.5f), new Color("ebd2a4"), 1.0f);
+                        DrawRect(new Rect2(p.X + 5.8f, p.Y - 10.5f + wave * 0.3f, 4.8f, 2.8f), tribeCol);
                     }
                     else
                     {
@@ -521,15 +681,16 @@ public sealed partial class SandboxWorldView : Node2D
                         DrawRect(new Rect2(p.X + 4, p.Y - 7.5f, 4.8f, 2.8f), tribeCol);
                     }
                     break;
+                }
 
                 case BuildingKind.Tent:
-                    if (era >= 4)
+                {
+                    var hTex = (era >= 2 || path != AscensionPath.Conventional)
+                        ? bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.House)
+                        : null;
+                    if (hTex != null)
                     {
-                        // Modern/sci-fi residential pod
-                        DrawRect(new Rect2(p.X - 3.8f, p.Y - 5.2f, 7.6f, 7.2f), darkInk);
-                        DrawRect(new Rect2(p.X - 3f, p.Y - 4.4f, 6f, 5.6f), wallCol);
-                        DrawRect(new Rect2(p.X - 3f, p.Y - 4.8f, 6f, 1.5f), tribeCol);
-                        DrawRect(new Rect2(p.X - 1.5f, p.Y - 2.6f, 3f, 1.4f), glowCol);
+                        DrawPixelSprite(hTex, foot, 9.6f, 9.6f);
                     }
                     else
                     {
@@ -538,114 +699,97 @@ public sealed partial class SandboxWorldView : Node2D
                         DrawRect(new Rect2(p.X - 1f, p.Y - 1.2f, 2f, 2.7f), tribeCol);
                     }
                     break;
+                }
 
                 case BuildingKind.Hut:
-                    if (era >= 5)
-                    {
-                        // High-rise futuristic / ascension tower!
-                        float h = era >= 6 ? 10.5f : 8.2f;
-                        DrawRect(new Rect2(p.X - 4f, p.Y - h, 8f, h + 2f), darkInk);
-                        DrawRect(new Rect2(p.X - 3.2f, p.Y - h + 0.8f, 6.4f, h + 0.4f), wallCol);
-                        DrawRect(new Rect2(p.X - 3.4f, p.Y - h, 6.8f, 1.8f), path == AscensionPath.Conventional ? tribeCol : glowCol);
-                        // Glowing skyscraper windows
-                        for (float wy = p.Y - h + 2.8f; wy < p.Y - 0.5f; wy += 2.2f)
-                        {
-                            DrawRect(new Rect2(p.X - 2.2f, wy, 1.6f, 1.2f), glowCol);
-                            DrawRect(new Rect2(p.X + 0.6f, wy, 1.6f, 1.2f), glowCol);
-                        }
-                    }
-                    else
-                    {
-                        DrawRect(new Rect2(p.X - 4.2f, p.Y - 4.2f, 8.4f, 6.2f), darkInk);
-                        DrawRect(new Rect2(p.X - 3.4f, p.Y - 2.2f, 6.8f, 3.6f), wallCol);
-                        DrawColoredPolygon([p + new Vector2(-4.6f, -2f), p + new Vector2(0, -6.2f), p + new Vector2(4.6f, -2f)], tribeCol);
-                        DrawRect(new Rect2(p.X - 1f, p.Y - 1f, 2f, 2.4f), new Color("6b3e1f"));
-                        DrawRect(new Rect2(p.X + 1.5f, p.Y - 1.5f, 1.3f, 1.3f), new Color("ffe278"));
-                    }
+                {
+                    var hTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.House);
+                    if (hTex != null) DrawPixelSprite(hTex, foot, 11.2f, 11.2f);
                     break;
+                }
 
                 case BuildingKind.Farmhouse:
-                    DrawRect(new Rect2(p.X - 5f, p.Y - 3.5f, 10f, 5.5f), darkInk);
-                    DrawRect(new Rect2(p.X - 4.2f, p.Y - 2.4f, 8.4f, 3.8f), wallCol);
-                    Color farmRoof = path == AscensionPath.Ecological ? new Color("34c759") : path == AscensionPath.Genetic ? new Color("9e42b8") : new Color("c95736");
-                    DrawColoredPolygon([p + new Vector2(-5.4f, -2.2f), p + new Vector2(-3f, -5.8f), p + new Vector2(3f, -5.8f), p + new Vector2(5.4f, -2.2f)], farmRoof);
-                    DrawRect(new Rect2(p.X - 1.2f, p.Y - 0.8f, 2.4f, 2.2f), new Color("693b1d"));
+                {
+                    var cropTex = bank.Nature(SandboxSpriteBank.NatureSpriteKind.Farmland);
+                    if (cropTex != null) DrawPixelSprite(cropTex, foot + new Vector2(-3.2f, 0.8f), 8.5f, 8.5f);
+                    var hTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.House);
+                    if (hTex != null) DrawPixelSprite(hTex, foot + new Vector2(2.2f, 0f), 9.8f, 9.8f);
                     break;
+                }
 
                 case BuildingKind.Granary:
-                    DrawRect(new Rect2(p.X - 3.8f, p.Y - 5.2f, 7.6f, 7.2f), darkInk);
-                    DrawRect(new Rect2(p.X - 3f, p.Y - 4.2f, 6f, 5.6f), wallCol);
-                    DrawColoredPolygon([p + new Vector2(-4.2f, -4.2f), p + new Vector2(0, -7.4f), p + new Vector2(4.2f, -4.2f)], tribeCol.Lightened(0.1f));
+                {
+                    var hTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.House);
+                    if (hTex != null) DrawPixelSprite(hTex, foot, 10.6f, 10.6f);
                     break;
+                }
 
                 case BuildingKind.Watchtower:
-                    DrawRect(new Rect2(p.X - 3.2f, p.Y - 8.6f, 6.4f, 10.6f), darkInk);
-                    DrawRect(new Rect2(p.X - 2.4f, p.Y - 7.8f, 4.8f, 9.2f), era >= 3 ? new Color("adb5c4") : new Color("b8aa98"));
-                    DrawRect(new Rect2(p.X - 3.4f, p.Y - 9.6f, 6.8f, 2.4f), era >= 5 ? glowCol : new Color("8c5e36"));
-                    float wave = MathF.Sin(_clock * 6f + b.Id) * 0.8f;
-                    DrawLine(p + new Vector2(0, -9.6f), p + new Vector2(0, -13.8f), new Color("e8d2a6"), 1f);
-                    DrawRect(new Rect2(p.X, p.Y - 13.8f + wave * 0.3f, 4.8f, 2.4f), tribeCol);
+                {
+                    var bTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.Barracks);
+                    if (bTex != null) DrawPixelSprite(bTex, foot, 10.8f, 10.8f);
+                    DrawLine(p + new Vector2(0, -8.5f), p + new Vector2(0, -14.0f), new Color("e8d2a6"), 1.0f);
+                    DrawRect(new Rect2(p.X, p.Y - 14.0f + wave * 0.35f, 5.0f, 2.6f), tribeCol);
                     break;
+                }
 
                 case BuildingKind.Workshop:
-                    DrawRect(new Rect2(p.X - 5.2f, p.Y - 4.5f, 10.4f, 6.5f), darkInk);
-                    DrawRect(new Rect2(p.X - 4.4f, p.Y - 3.2f, 8.8f, 4.6f), wallCol);
-                    DrawRect(new Rect2(p.X - 5f, p.Y - 5.2f, 10f, 2.2f), tribeCol.Darkened(0.12f));
-                    DrawRect(new Rect2(p.X + 2.2f, p.Y - 8.5f, 2.2f, 3.8f), new Color("5c5350"));
+                {
+                    var bTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.Barracks);
+                    if (bTex != null) DrawPixelSprite(bTex, foot, 11.2f, 11.2f);
                     float sk = (_clock * 0.8f + b.Id * 0.21f) % 1f;
-                    DrawCircle(p + new Vector2(3.2f + sk * 2f, -9.2f - sk * 6f), 1.1f + sk * 1.1f, new Color(0.85f, 0.85f, 0.88f, (1f - sk) * 0.55f));
+                    DrawCircle(p + new Vector2(2.8f + sk * 2f, -9.2f - sk * 6f), 1.1f + sk * 1.1f, new Color(0.85f, 0.85f, 0.88f, (1f - sk) * 0.55f));
                     break;
+                }
 
                 case BuildingKind.Barracks:
-                    // Fortified military keep / mech bay with crossed emblem!
-                    DrawRect(new Rect2(p.X - 5.6f, p.Y - 6.2f, 11.2f, 8.2f), darkInk);
-                    DrawRect(new Rect2(p.X - 4.8f, p.Y - 5.2f, 9.6f, 6.6f), era >= 4 ? new Color("5a6373") : new Color("968c82"));
-                    // Battlements
-                    DrawRect(new Rect2(p.X - 5.4f, p.Y - 7.4f, 2.6f, 2.2f), tribeCol);
-                    DrawRect(new Rect2(p.X - 1.3f, p.Y - 7.4f, 2.6f, 2.2f), tribeCol);
-                    DrawRect(new Rect2(p.X + 2.8f, p.Y - 7.4f, 2.6f, 2.2f), tribeCol);
-                    DrawRect(new Rect2(p.X - 1.6f, p.Y - 2.6f, 3.2f, 4f), new Color("2b190e"));
-                    DrawCircle(p + new Vector2(0, -4f), 1.5f, path != AscensionPath.Conventional ? glowCol : new Color("ffcf4d"));
+                {
+                    var bTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.Barracks);
+                    if (bTex != null)
+                    {
+                        DrawPixelSprite(bTex, foot, 13.0f, 13.0f);
+                        DrawRect(new Rect2(p.X - 4.8f, p.Y + 1.2f, 9.6f, 1.4f), tribeCol);
+                    }
                     break;
+                }
 
                 case BuildingKind.Harbor:
-                    // Wooden / steel coastal pier + warehouse
-                    DrawRect(new Rect2(p.X - 5.5f, p.Y - 1f, 11f, 3.8f), new Color("7d4f2b"));
-                    DrawRect(new Rect2(p.X - 4.8f, p.Y - 0.5f, 9.6f, 1.2f), new Color("b8804c"));
-                    DrawRect(new Rect2(p.X - 4.4f, p.Y - 4.8f, 5.4f, 4.2f), darkInk);
-                    DrawRect(new Rect2(p.X - 3.8f, p.Y - 4.2f, 4.2f, 3.2f), tribeCol);
-                    DrawLine(p + new Vector2(3.5f, 0), p + new Vector2(3.5f, -5.5f), new Color("d9b882"), 1f);
-                    DrawCircle(p + new Vector2(3.5f, -5.8f), 1.3f, new Color("ffe875"));
+                {
+                    var pTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.Harbor);
+                    if (pTex != null) DrawPixelSprite(pTex, foot + new Vector2(0, 0.8f), 13.6f, 13.6f);
                     break;
+                }
 
                 case BuildingKind.Academy:
-                    // Domed observatory / sci-fi research lab
-                    DrawRect(new Rect2(p.X - 5.2f, p.Y - 5.2f, 10.4f, 7.2f), darkInk);
-                    DrawRect(new Rect2(p.X - 4.4f, p.Y - 4.2f, 8.8f, 5.6f), new Color("dce4f2"));
-                    DrawCircle(p + new Vector2(0, -4.8f), 4.2f, path == AscensionPath.Conventional ? new Color("4888d9") : glowCol);
-                    DrawCircle(p + new Vector2(-1f, -5.8f), 1.6f, new Color("ffffff"));
+                {
+                    var aTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.Hall);
+                    if (aTex != null) DrawPixelSprite(aTex, foot, 12.2f, 12.2f);
+                    DrawCircle(p + new Vector2(0, -10.5f), 1.6f + pulse * 0.6f, new Color(glowCol.R, glowCol.G, glowCol.B, 0.72f));
                     break;
+                }
 
                 case BuildingKind.Monolith:
-                    // Dramatic towering Ascension Landmark unique to each of the 6 paths!
-                    DrawAscensionMonolith(p, path, tribeCol, glowCol);
+                {
+                    var mTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.Monolith);
+                    float hover = path == AscensionPath.Psionic ? MathF.Sin(_clock * 3.5f + b.Id) * 1.4f : 0f;
+                    DrawArc(p + new Vector2(0, -7.5f), 7.8f + pulse * 1.0f, 0, Mathf.Tau, 24, new Color(glowCol.R, glowCol.G, glowCol.B, 0.35f), 1.2f, true);
+                    if (mTex != null)
+                        DrawPixelSprite(mTex, foot + new Vector2(0, hover), 16.5f, 22.0f);
+                    else
+                        DrawAscensionMonolith(p, path, tribeCol, glowCol);
                     break;
+                }
 
                 case BuildingKind.Launchpad:
-                    // Era 7 Spaceport Gantry + gleaming white orbital rocket ready for Phase 3!
-                    DrawRect(new Rect2(p.X - 6.5f, p.Y - 1.5f, 13f, 4f), new Color("485261"));
-                    DrawRect(new Rect2(p.X - 5.5f, p.Y - 1f, 11f, 2f), new Color("6e7a8c"));
-                    // Gantry tower
-                    DrawLine(p + new Vector2(-4f, 0), p + new Vector2(-4f, -15f), new Color("d98a2b"), 1.6f);
-                    DrawLine(p + new Vector2(-4f, -11f), p + new Vector2(-0.5f, -11f), new Color("d98a2b"), 1.2f);
-                    // Standing white/gold orbital rocket
-                    DrawRect(new Rect2(p.X - 1.8f, p.Y - 13f, 3.6f, 11.5f), new Color("f0f5ff"));
-                    DrawColoredPolygon([p + new Vector2(-1.8f, -13f), p + new Vector2(0, -17.5f), p + new Vector2(1.8f, -13f)], tribeCol);
-                    DrawColoredPolygon([p + new Vector2(-3.2f, -1.5f), p + new Vector2(-1.8f, -4.5f), p + new Vector2(-1.8f, -1.5f)], tribeCol);
-                    DrawColoredPolygon([p + new Vector2(3.2f, -1.5f), p + new Vector2(1.8f, -4.5f), p + new Vector2(1.8f, -1.5f)], tribeCol);
-                    float rp = 0.5f + 0.5f * MathF.Sin(_clock * 8f + b.Id);
-                    DrawCircle(p + new Vector2(0, -1.2f), 1.6f + rp * 0.8f, new Color("5ce8ff"));
+                {
+                    var lTex = bank.Building(path, SandboxSpriteBank.BuildingSpriteKind.Launchpad);
+                    if (lTex != null)
+                    {
+                        DrawPixelSprite(lTex, foot, 16.5f, 22.0f);
+                        DrawCircle(p + new Vector2(0, -1.8f), 2.0f + pulse * 0.9f, new Color(0.36f, 0.92f, 1f, 0.62f));
+                    }
                     break;
+                }
             }
 
             if (b.Burning)
@@ -727,115 +871,128 @@ public sealed partial class SandboxWorldView : Node2D
 
     private void DrawUnits()
     {
+        var bank = SandboxSpriteBank.Instance;
+
+        _sortedUnits.Clear();
         foreach (var u in _world!.Units)
+            if (u.Alive) _sortedUnits.Add(u);
+        _sortedUnits.Sort((a, b) => a.Y.CompareTo(b.Y));
+
+        foreach (var u in _sortedUnits)
         {
-            if (!u.Alive) continue;
-            float bob = u.Task != UnitTask.Idle ? MathF.Abs(MathF.Sin(u.AnimPhase * 7f)) * 1.1f : 0f;
+            float bob = u.Task != UnitTask.Idle ? MathF.Abs(MathF.Sin(u.AnimPhase * 7f)) * 0.9f : 0f;
             var p = new Vector2(u.X * S, u.Y * S);
             var bp = p + new Vector2(0, -bob);
 
-            DrawRect(new Rect2(p.X - 1.8f, p.Y - 0.2f, 3.6f, 1.3f), new Color(0, 0, 0, 0.36f));
+            DrawRect(new Rect2(p.X - 2.4f, p.Y - 0.3f, 4.8f, 1.5f), new Color(0, 0, 0, 0.34f));
 
             if (u.Id == SelectedUnitId)
-                DrawArc(p, 5.2f, 0, Mathf.Tau, 20, new Color("ffe875"), 1.3f, true);
+                DrawArc(p, 5.6f, 0, Mathf.Tau, 20, new Color("ffe875"), 1.3f, true);
 
             if (u.Enraged)
-                DrawArc(bp + new Vector2(0, -2.5f), 4.2f, 0, Mathf.Tau, 14, new Color("ff2e2e"), 1.1f, true);
+                DrawArc(bp + new Vector2(0, -3.0f), 4.6f, 0, Mathf.Tau, 14, new Color("ff2e2e"), 1.1f, true);
+
+            // 2-frame WorldBox walk / idle hover animation + horizontal facing flip
+            int frame = u.Task != UnitTask.Idle
+                ? ((int)(u.AnimPhase * 4.5f) & 1)
+                : ((int)(_clock * 1.6f + u.Id * 0.37f) & 1);
+            bool flipH = u.Facing < 0;
+
+            SandboxSpriteBank.UnitSpriteKind kind;
+            float spriteSize;
+            float hoverY = 0f;
+            bool isHuman = u.Kind == UnitKind.Human;
 
             if (u.Kind == UnitKind.Deer)
             {
-                DrawRect(new Rect2(bp.X - 2.2f, bp.Y - 2.6f, 4.4f, 2.2f), new Color("bd7d46"));
-                DrawRect(new Rect2(bp.X + (u.Facing > 0 ? 1.2f : -2.6f), bp.Y - 3.8f, 1.6f, 1.8f), new Color("d6965c"));
+                kind = SandboxSpriteBank.UnitSpriteKind.Deer;
+                spriteSize = 7.4f;
             }
             else if (u.Kind == UnitKind.Wolf)
             {
-                DrawRect(new Rect2(bp.X - 2.2f, bp.Y - 2.4f, 4.4f, 2.0f), new Color("7b8494"));
-                DrawRect(new Rect2(bp.X + (u.Facing > 0 ? 1.3f : -2.7f), bp.Y - 3.0f, 1.5f, 1.5f), new Color("9aa3b2"));
+                kind = SandboxSpriteBank.UnitSpriteKind.Wolf;
+                spriteSize = 7.2f;
             }
             else
             {
-                var col = _kingdomMap.TryGetValue(u.KingdomId, out var k)
-                    ? FromRgba(k.ColorRgba)
-                    : (_cityMap.TryGetValue(u.SettlementId, out var c) ? FromRgba(c.ColorRgba) : new Color("55a8f0"));
-
                 switch (u.Role)
                 {
                     case UnitRole.Mech:
-                        // Bulky bipedal steel mech walker with glowing visor!
-                        DrawRect(new Rect2(bp.X - 3.0f, bp.Y - 6.2f, 6.0f, 6.2f), new Color("1f242e"));
-                        DrawRect(new Rect2(bp.X - 2.3f, bp.Y - 5.4f, 4.6f, 4.4f), new Color("7b899c"));
-                        DrawRect(new Rect2(bp.X - 2.3f, bp.Y - 5.4f, 4.6f, 1.5f), col);
-                        DrawRect(new Rect2(bp.X + (u.Facing > 0 ? 0.2f : -1.8f), bp.Y - 3.8f, 1.8f, 1.1f), new Color("ff5c1a"));
+                        kind = SandboxSpriteBank.UnitSpriteKind.Mech;
+                        spriteSize = 9.6f;
                         break;
-
                     case UnitRole.Psion:
-                        // Floating robed psion + orbiting violet orb!
-                        float fl = MathF.Sin(_clock * 6f + u.Id) * 1.2f;
-                        var pp = bp + new Vector2(0, -1.5f + fl);
-                        DrawColoredPolygon([pp + new Vector2(-2.2f, 0), pp + new Vector2(0, -5.2f), pp + new Vector2(2.2f, 0)], col);
-                        DrawCircle(pp + new Vector2(0, -4.4f), 1.4f, new Color("f0dbff"));
-                        DrawCircle(pp + new Vector2(u.Facing * 2.8f, -3.2f), 1.2f, new Color("c46bff"));
+                        kind = SandboxSpriteBank.UnitSpriteKind.Psion;
+                        spriteSize = 8.6f;
+                        hoverY = -1.2f + MathF.Sin(_clock * 5.5f + u.Id) * 0.9f;
                         break;
-
                     case UnitRole.BioBeast:
-                        // Large muscular organic bio-titan!
-                        DrawRect(new Rect2(bp.X - 3.2f, bp.Y - 5.8f, 6.4f, 5.8f), new Color("1a3324"));
-                        DrawRect(new Rect2(bp.X - 2.5f, bp.Y - 5.0f, 5.0f, 4.4f), new Color("47cc6b"));
-                        DrawRect(new Rect2(bp.X - 1.5f, bp.Y - 6.0f, 3.0f, 1.5f), col);
-                        DrawCircle(bp + new Vector2(u.Facing * 1.5f, -3.5f), 1.0f, new Color("ff5ca8"));
+                        kind = SandboxSpriteBank.UnitSpriteKind.BioBeast;
+                        spriteSize = 9.8f;
                         break;
-
                     case UnitRole.Drone:
-                        // Hovering diamond cyber-drone with cyan glow!
-                        float df = MathF.Sin(_clock * 10f + u.Id) * 1.1f;
-                        var dp = bp + new Vector2(0, -3.5f + df);
-                        DrawColoredPolygon([dp + new Vector2(0, -2.6f), dp + new Vector2(3f, 0), dp + new Vector2(0, 2.6f), dp + new Vector2(-3f, 0)], new Color("1b2b42"));
-                        DrawCircle(dp, 1.5f, new Color("4ceeff"));
-                        DrawCircle(dp + new Vector2(0, -1.6f), 0.9f, col);
+                        kind = SandboxSpriteBank.UnitSpriteKind.Drone;
+                        spriteSize = 8.4f;
+                        hoverY = -2.2f + MathF.Sin(_clock * 9.0f + u.Id) * 0.9f;
                         break;
-
                     case UnitRole.Guardian:
-                        // Emerald nature warden with antler crest!
-                        DrawRect(new Rect2(bp.X - 2.4f, bp.Y - 5.8f, 4.8f, 5.8f), new Color("18301d"));
-                        DrawRect(new Rect2(bp.X - 1.8f, bp.Y - 4.8f, 3.6f, 4.2f), new Color("3dc963"));
-                        DrawRect(new Rect2(bp.X - 1.5f, bp.Y - 2.8f, 3.0f, 1.8f), col);
-                        DrawLine(bp + new Vector2(-1.2f, -5.8f), bp + new Vector2(-2.6f, -7.5f), new Color("d9ffb3"), 1f);
-                        DrawLine(bp + new Vector2(1.2f, -5.8f), bp + new Vector2(2.6f, -7.5f), new Color("d9ffb3"), 1f);
+                        kind = SandboxSpriteBank.UnitSpriteKind.Guardian;
+                        spriteSize = 9.2f;
                         break;
-
                     case UnitRole.Warrior:
-                        // Armed soldier with helmet + shining blade/weapon!
-                        DrawRect(new Rect2(bp.X - 2.0f, bp.Y - 4.8f, 4.0f, 4.8f), new Color("24150c"));
-                        DrawRect(new Rect2(bp.X - 1.4f, bp.Y - 2.6f, 2.8f, 2.4f), col);
-                        DrawRect(new Rect2(bp.X - 1.3f, bp.Y - 4.4f, 2.6f, 1.8f), new Color("cfd9e6")); // steel helm
-                        DrawLine(bp + new Vector2(u.Facing * 1.6f, -1.6f), bp + new Vector2(u.Facing * 3.8f, -4.4f), new Color("fff5d4"), 1.2f);
+                        kind = SandboxSpriteBank.UnitSpriteKind.Warrior;
+                        spriteSize = 8.0f;
                         break;
-
                     case UnitRole.Settler:
-                        DrawRect(new Rect2(bp.X - 1.8f, bp.Y - 4.4f, 3.6f, 4.4f), new Color("24150c"));
-                        DrawRect(new Rect2(bp.X - 1.2f, bp.Y - 2.3f, 2.4f, 2.1f), col);
-                        DrawRect(new Rect2(bp.X - 1.1f, bp.Y - 4.0f, 2.2f, 1.7f), new Color("ffd5a6"));
-                        DrawLine(bp + new Vector2(2f, -1f), bp + new Vector2(2f, -6.5f), new Color("e8d2a6"), 1f);
-                        DrawRect(new Rect2(bp.X + 2f, bp.Y - 6.5f, 3f, 2f), col);
+                        kind = SandboxSpriteBank.UnitSpriteKind.Settler;
+                        spriteSize = 7.8f;
                         break;
-
                     default:
-                        DrawRect(new Rect2(bp.X - 1.8f, bp.Y - 4.4f, 3.6f, 4.4f), new Color("24150c"));
-                        DrawRect(new Rect2(bp.X - 1.2f, bp.Y - 2.3f, 2.4f, 2.1f), col);
-                        DrawRect(new Rect2(bp.X - 1.1f, bp.Y - 4.0f, 2.2f, 1.7f), new Color("ffd5a6"));
+                        kind = SandboxSpriteBank.UnitSpriteKind.Civilian;
+                        spriteSize = 7.2f;
                         break;
                 }
+            }
 
+            Color col = Colors.White;
+            if (isHuman)
+            {
+                col = _kingdomMap.TryGetValue(u.KingdomId, out var k)
+                    ? FromRgba(k.ColorRgba)
+                    : (_cityMap.TryGetValue(u.SettlementId, out var c) ? FromRgba(c.ColorRgba) : new Color("55a8f0"));
+                // Subtle kingdom ground banner pip so rival factions read clearly in big battles!
+                DrawRect(new Rect2(p.X - 2.2f, p.Y + 0.3f, 4.4f, 1.3f), col);
+            }
+
+            var uTex = bank.Unit(kind, frame);
+            if (uTex != null)
+            {
+                DrawPixelSprite(uTex, bp + new Vector2(0, 1.0f + hoverY), spriteSize, spriteSize, flipH);
+                if (isHuman && u.Role == UnitRole.Settler)
+                {
+                    DrawLine(bp + new Vector2(2.6f, -1.5f), bp + new Vector2(2.6f, -7.8f), new Color("e8d2a6"), 0.9f);
+                    DrawRect(new Rect2(bp.X + 2.6f, bp.Y - 7.8f, 3.2f, 2.0f), col);
+                }
+            }
+            else if (isHuman)
+            {
+                DrawRect(new Rect2(bp.X - 1.8f, bp.Y - 4.4f, 3.6f, 4.4f), new Color("24150c"));
+                DrawRect(new Rect2(bp.X - 1.2f, bp.Y - 2.3f, 2.4f, 2.1f), col);
+                DrawRect(new Rect2(bp.X - 1.1f, bp.Y - 4.0f, 2.2f, 1.7f), new Color("ffd5a6"));
+            }
+
+            if (isHuman)
+            {
                 if (u.Blessed)
-                    DrawArc(bp + new Vector2(0, -6.0f), 1.8f, 0, Mathf.Tau, 12, new Color("ffe65e"), 0.9f, true);
+                    DrawArc(bp + new Vector2(0, -spriteSize + 0.6f + hoverY), 2.0f, 0, Mathf.Tau, 12, new Color("ffe65e"), 0.9f, true);
                 else if (u.Level >= 3)
-                    DrawCircle(bp + new Vector2(0, -6.2f), 1.1f, new Color("ffd94a"));
+                    DrawCircle(bp + new Vector2(0, -spriteSize + 0.5f + hoverY), 1.1f, new Color("ffd94a"));
             }
 
             if (u.Infected)
-                DrawCircle(bp + new Vector2(1.8f, -5.0f), 1.1f, new Color("b35cff"));
+                DrawCircle(bp + new Vector2(2.2f, -spriteSize * 0.7f), 1.1f, new Color("b35cff"));
             if (u.Burning)
-                DrawCircle(bp + new Vector2(0, -4.0f), 1.6f, new Color("ff7c24"));
+                DrawCircle(bp + new Vector2(0, -spriteSize * 0.5f), 1.7f, new Color("ff7c24"));
         }
     }
 

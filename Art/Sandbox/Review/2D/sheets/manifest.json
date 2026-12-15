@@ -1,0 +1,1750 @@
+{
+  "format_version": 1,
+  "seed": 6122026,
+  "color_mode": "RGBA8",
+  "sampling": "nearest",
+  "coordinate_origin": "top-left",
+  "rect_format": [
+    "x",
+    "y",
+    "width",
+    "height"
+  ],
+  "paths": [
+    "conventional",
+    "mechanical",
+    "psionic",
+    "genetic",
+    "digital",
+    "ecological"
+  ],
+  "building_kinds": [
+    "hall",
+    "house",
+    "barracks",
+    "harbor",
+    "monolith",
+    "launchpad"
+  ],
+  "sheets": [
+    {
+      "file": "sheets/buildings_sheet.png",
+      "size": [
+        144,
+        192
+      ],
+      "grid": [
+        6,
+        6
+      ],
+      "cell": [
+        24,
+        32
+      ],
+      "alignment": "bottom-center",
+      "assets": [
+        "conventional_hall",
+        "conventional_house",
+        "conventional_barracks",
+        "conventional_harbor",
+        "conventional_monolith",
+        "conventional_launchpad",
+        "mechanical_hall",
+        "mechanical_house",
+        "mechanical_barracks",
+        "mechanical_harbor",
+        "mechanical_monolith",
+        "mechanical_launchpad",
+        "psionic_hall",
+        "psionic_house",
+        "psionic_barracks",
+        "psionic_harbor",
+        "psionic_monolith",
+        "psionic_launchpad",
+        "genetic_hall",
+        "genetic_house",
+        "genetic_barracks",
+        "genetic_harbor",
+        "genetic_monolith",
+        "genetic_launchpad",
+        "digital_hall",
+        "digital_house",
+        "digital_barracks",
+        "digital_harbor",
+        "digital_monolith",
+        "digital_launchpad",
+        "ecological_hall",
+        "ecological_house",
+        "ecological_barracks",
+        "ecological_harbor",
+        "ecological_monolith",
+        "ecological_launchpad"
+      ]
+    },
+    {
+      "file": "sheets/units_sheet.png",
+      "size": [
+        32,
+        160
+      ],
+      "grid": [
+        2,
+        10
+      ],
+      "cell": [
+        16,
+        16
+      ],
+      "alignment": "bottom-center",
+      "assets": [
+        "civilian_f0",
+        "civilian_f1",
+        "settler_f0",
+        "settler_f1",
+        "warrior_f0",
+        "warrior_f1",
+        "mech_f0",
+        "mech_f1",
+        "psion_f0",
+        "psion_f1",
+        "biobeast_f0",
+        "biobeast_f1",
+        "drone_f0",
+        "drone_f1",
+        "guardian_f0",
+        "guardian_f1",
+        "deer_f0",
+        "deer_f1",
+        "wolf_f0",
+        "wolf_f1"
+      ]
+    },
+    {
+      "file": "sheets/ships_nature_sheet.png",
+      "size": [
+        120,
+        48
+      ],
+      "grid": [
+        6,
+        3
+      ],
+      "cell": [
+        20,
+        16
+      ],
+      "alignment": "bottom-center",
+      "assets": [
+        "ship_conventional",
+        "ship_mechanical",
+        "ship_psionic",
+        "ship_genetic",
+        "ship_digital",
+        "ship_ecological",
+        "tree_oak",
+        "tree_pine",
+        "tree_snow",
+        "tree_palm",
+        "tree_eco",
+        "volcano",
+        "ore_stone",
+        "ore_iron",
+        "ore_gold",
+        "ore_crystal",
+        "ruins",
+        "farmland"
+      ]
+    }
+  ],
+  "sprites": {
+    "conventional_hall": {
+      "file": "sprites/buildings/conventional_hall.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#26160c",
+      "path": "conventional",
+      "kind": "hall",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        0,
+        8,
+        24,
+        24
+      ]
+    },
+    "conventional_house": {
+      "file": "sprites/buildings/conventional_house.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#26160c",
+      "path": "conventional",
+      "kind": "house",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        24,
+        8,
+        24,
+        24
+      ]
+    },
+    "conventional_barracks": {
+      "file": "sprites/buildings/conventional_barracks.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#26160c",
+      "path": "conventional",
+      "kind": "barracks",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        48,
+        8,
+        24,
+        24
+      ]
+    },
+    "conventional_harbor": {
+      "file": "sprites/buildings/conventional_harbor.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#26160c",
+      "path": "conventional",
+      "kind": "harbor",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        72,
+        8,
+        24,
+        24
+      ]
+    },
+    "conventional_monolith": {
+      "file": "sprites/buildings/conventional_monolith.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#26160c",
+      "path": "conventional",
+      "kind": "monolith",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        96,
+        0,
+        24,
+        32
+      ]
+    },
+    "conventional_launchpad": {
+      "file": "sprites/buildings/conventional_launchpad.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#26160c",
+      "path": "conventional",
+      "kind": "launchpad",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        120,
+        0,
+        24,
+        32
+      ]
+    },
+    "mechanical_hall": {
+      "file": "sprites/buildings/mechanical_hall.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#141923",
+      "path": "mechanical",
+      "kind": "hall",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        0,
+        40,
+        24,
+        24
+      ]
+    },
+    "mechanical_house": {
+      "file": "sprites/buildings/mechanical_house.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#141923",
+      "path": "mechanical",
+      "kind": "house",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        24,
+        40,
+        24,
+        24
+      ]
+    },
+    "mechanical_barracks": {
+      "file": "sprites/buildings/mechanical_barracks.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#141923",
+      "path": "mechanical",
+      "kind": "barracks",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        48,
+        40,
+        24,
+        24
+      ]
+    },
+    "mechanical_harbor": {
+      "file": "sprites/buildings/mechanical_harbor.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#141923",
+      "path": "mechanical",
+      "kind": "harbor",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        72,
+        40,
+        24,
+        24
+      ]
+    },
+    "mechanical_monolith": {
+      "file": "sprites/buildings/mechanical_monolith.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#141923",
+      "path": "mechanical",
+      "kind": "monolith",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        96,
+        32,
+        24,
+        32
+      ]
+    },
+    "mechanical_launchpad": {
+      "file": "sprites/buildings/mechanical_launchpad.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#141923",
+      "path": "mechanical",
+      "kind": "launchpad",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        120,
+        32,
+        24,
+        32
+      ]
+    },
+    "psionic_hall": {
+      "file": "sprites/buildings/psionic_hall.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#200c38",
+      "path": "psionic",
+      "kind": "hall",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        0,
+        72,
+        24,
+        24
+      ]
+    },
+    "psionic_house": {
+      "file": "sprites/buildings/psionic_house.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#200c38",
+      "path": "psionic",
+      "kind": "house",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        24,
+        72,
+        24,
+        24
+      ]
+    },
+    "psionic_barracks": {
+      "file": "sprites/buildings/psionic_barracks.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#200c38",
+      "path": "psionic",
+      "kind": "barracks",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        48,
+        72,
+        24,
+        24
+      ]
+    },
+    "psionic_harbor": {
+      "file": "sprites/buildings/psionic_harbor.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#200c38",
+      "path": "psionic",
+      "kind": "harbor",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        72,
+        72,
+        24,
+        24
+      ]
+    },
+    "psionic_monolith": {
+      "file": "sprites/buildings/psionic_monolith.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#200c38",
+      "path": "psionic",
+      "kind": "monolith",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        96,
+        64,
+        24,
+        32
+      ]
+    },
+    "psionic_launchpad": {
+      "file": "sprites/buildings/psionic_launchpad.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#200c38",
+      "path": "psionic",
+      "kind": "launchpad",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        120,
+        64,
+        24,
+        32
+      ]
+    },
+    "genetic_hall": {
+      "file": "sprites/buildings/genetic_hall.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#0f2418",
+      "path": "genetic",
+      "kind": "hall",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        0,
+        104,
+        24,
+        24
+      ]
+    },
+    "genetic_house": {
+      "file": "sprites/buildings/genetic_house.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#0f2418",
+      "path": "genetic",
+      "kind": "house",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        24,
+        104,
+        24,
+        24
+      ]
+    },
+    "genetic_barracks": {
+      "file": "sprites/buildings/genetic_barracks.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#0f2418",
+      "path": "genetic",
+      "kind": "barracks",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        48,
+        104,
+        24,
+        24
+      ]
+    },
+    "genetic_harbor": {
+      "file": "sprites/buildings/genetic_harbor.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#0f2418",
+      "path": "genetic",
+      "kind": "harbor",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        72,
+        104,
+        24,
+        24
+      ]
+    },
+    "genetic_monolith": {
+      "file": "sprites/buildings/genetic_monolith.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#0f2418",
+      "path": "genetic",
+      "kind": "monolith",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        96,
+        96,
+        24,
+        32
+      ]
+    },
+    "genetic_launchpad": {
+      "file": "sprites/buildings/genetic_launchpad.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#0f2418",
+      "path": "genetic",
+      "kind": "launchpad",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        120,
+        96,
+        24,
+        32
+      ]
+    },
+    "digital_hall": {
+      "file": "sprites/buildings/digital_hall.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#091224",
+      "path": "digital",
+      "kind": "hall",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        0,
+        136,
+        24,
+        24
+      ]
+    },
+    "digital_house": {
+      "file": "sprites/buildings/digital_house.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#091224",
+      "path": "digital",
+      "kind": "house",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        24,
+        136,
+        24,
+        24
+      ]
+    },
+    "digital_barracks": {
+      "file": "sprites/buildings/digital_barracks.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#091224",
+      "path": "digital",
+      "kind": "barracks",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        48,
+        136,
+        24,
+        24
+      ]
+    },
+    "digital_harbor": {
+      "file": "sprites/buildings/digital_harbor.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#091224",
+      "path": "digital",
+      "kind": "harbor",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        72,
+        136,
+        24,
+        24
+      ]
+    },
+    "digital_monolith": {
+      "file": "sprites/buildings/digital_monolith.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#091224",
+      "path": "digital",
+      "kind": "monolith",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        96,
+        128,
+        24,
+        32
+      ]
+    },
+    "digital_launchpad": {
+      "file": "sprites/buildings/digital_launchpad.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#091224",
+      "path": "digital",
+      "kind": "launchpad",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        120,
+        128,
+        24,
+        32
+      ]
+    },
+    "ecological_hall": {
+      "file": "sprites/buildings/ecological_hall.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#132b16",
+      "path": "ecological",
+      "kind": "hall",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        0,
+        168,
+        24,
+        24
+      ]
+    },
+    "ecological_house": {
+      "file": "sprites/buildings/ecological_house.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#132b16",
+      "path": "ecological",
+      "kind": "house",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        24,
+        168,
+        24,
+        24
+      ]
+    },
+    "ecological_barracks": {
+      "file": "sprites/buildings/ecological_barracks.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#132b16",
+      "path": "ecological",
+      "kind": "barracks",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        48,
+        168,
+        24,
+        24
+      ]
+    },
+    "ecological_harbor": {
+      "file": "sprites/buildings/ecological_harbor.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        22
+      ],
+      "outline": "#132b16",
+      "path": "ecological",
+      "kind": "harbor",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        72,
+        168,
+        24,
+        24
+      ]
+    },
+    "ecological_monolith": {
+      "file": "sprites/buildings/ecological_monolith.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#132b16",
+      "path": "ecological",
+      "kind": "monolith",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        96,
+        160,
+        24,
+        32
+      ]
+    },
+    "ecological_launchpad": {
+      "file": "sprites/buildings/ecological_launchpad.png",
+      "group": "buildings",
+      "width": 24,
+      "height": 32,
+      "anchor": [
+        12,
+        30
+      ],
+      "outline": "#132b16",
+      "path": "ecological",
+      "kind": "launchpad",
+      "sheet": "buildings_sheet.png",
+      "rect": [
+        120,
+        160,
+        24,
+        32
+      ]
+    },
+    "civilian_f0": {
+      "file": "sprites/units/civilian_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#26160c",
+      "unit": "civilian",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "civilian_f1": {
+      "file": "sprites/units/civilian_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#26160c",
+      "unit": "civilian",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        0,
+        16,
+        16
+      ]
+    },
+    "settler_f0": {
+      "file": "sprites/units/settler_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#26160c",
+      "unit": "settler",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    "settler_f1": {
+      "file": "sprites/units/settler_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#26160c",
+      "unit": "settler",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "warrior_f0": {
+      "file": "sprites/units/warrior_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#26160c",
+      "unit": "warrior",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        32,
+        16,
+        16
+      ]
+    },
+    "warrior_f1": {
+      "file": "sprites/units/warrior_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#26160c",
+      "unit": "warrior",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        32,
+        16,
+        16
+      ]
+    },
+    "mech_f0": {
+      "file": "sprites/units/mech_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#141923",
+      "unit": "mech",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        48,
+        16,
+        16
+      ]
+    },
+    "mech_f1": {
+      "file": "sprites/units/mech_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#141923",
+      "unit": "mech",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        48,
+        16,
+        16
+      ]
+    },
+    "psion_f0": {
+      "file": "sprites/units/psion_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#200c38",
+      "unit": "psion",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        64,
+        16,
+        16
+      ]
+    },
+    "psion_f1": {
+      "file": "sprites/units/psion_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#200c38",
+      "unit": "psion",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        64,
+        16,
+        16
+      ]
+    },
+    "biobeast_f0": {
+      "file": "sprites/units/biobeast_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#0f2418",
+      "unit": "biobeast",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        80,
+        16,
+        16
+      ]
+    },
+    "biobeast_f1": {
+      "file": "sprites/units/biobeast_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#0f2418",
+      "unit": "biobeast",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        80,
+        16,
+        16
+      ]
+    },
+    "drone_f0": {
+      "file": "sprites/units/drone_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#091224",
+      "unit": "drone",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        96,
+        16,
+        16
+      ]
+    },
+    "drone_f1": {
+      "file": "sprites/units/drone_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#091224",
+      "unit": "drone",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        96,
+        16,
+        16
+      ]
+    },
+    "guardian_f0": {
+      "file": "sprites/units/guardian_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#132b16",
+      "unit": "guardian",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        112,
+        16,
+        16
+      ]
+    },
+    "guardian_f1": {
+      "file": "sprites/units/guardian_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#132b16",
+      "unit": "guardian",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        112,
+        16,
+        16
+      ]
+    },
+    "deer_f0": {
+      "file": "sprites/units/deer_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#132b16",
+      "unit": "deer",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        128,
+        16,
+        16
+      ]
+    },
+    "deer_f1": {
+      "file": "sprites/units/deer_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#132b16",
+      "unit": "deer",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        128,
+        16,
+        16
+      ]
+    },
+    "wolf_f0": {
+      "file": "sprites/units/wolf_f0.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#141923",
+      "unit": "wolf",
+      "frame": 0,
+      "sheet": "units_sheet.png",
+      "rect": [
+        0,
+        144,
+        16,
+        16
+      ]
+    },
+    "wolf_f1": {
+      "file": "sprites/units/wolf_f1.png",
+      "group": "units",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#141923",
+      "unit": "wolf",
+      "frame": 1,
+      "sheet": "units_sheet.png",
+      "rect": [
+        16,
+        144,
+        16,
+        16
+      ]
+    },
+    "ship_conventional": {
+      "file": "sprites/ships/ship_conventional.png",
+      "group": "ships",
+      "width": 20,
+      "height": 16,
+      "anchor": [
+        10,
+        14
+      ],
+      "outline": "#26160c",
+      "path": "conventional",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        0,
+        0,
+        20,
+        16
+      ]
+    },
+    "ship_mechanical": {
+      "file": "sprites/ships/ship_mechanical.png",
+      "group": "ships",
+      "width": 20,
+      "height": 16,
+      "anchor": [
+        10,
+        14
+      ],
+      "outline": "#141923",
+      "path": "mechanical",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        20,
+        0,
+        20,
+        16
+      ]
+    },
+    "ship_psionic": {
+      "file": "sprites/ships/ship_psionic.png",
+      "group": "ships",
+      "width": 20,
+      "height": 16,
+      "anchor": [
+        10,
+        14
+      ],
+      "outline": "#200c38",
+      "path": "psionic",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        40,
+        0,
+        20,
+        16
+      ]
+    },
+    "ship_genetic": {
+      "file": "sprites/ships/ship_genetic.png",
+      "group": "ships",
+      "width": 20,
+      "height": 16,
+      "anchor": [
+        10,
+        14
+      ],
+      "outline": "#0f2418",
+      "path": "genetic",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        60,
+        0,
+        20,
+        16
+      ]
+    },
+    "ship_digital": {
+      "file": "sprites/ships/ship_digital.png",
+      "group": "ships",
+      "width": 20,
+      "height": 16,
+      "anchor": [
+        10,
+        14
+      ],
+      "outline": "#091224",
+      "path": "digital",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        80,
+        0,
+        20,
+        16
+      ]
+    },
+    "ship_ecological": {
+      "file": "sprites/ships/ship_ecological.png",
+      "group": "ships",
+      "width": 20,
+      "height": 16,
+      "anchor": [
+        10,
+        14
+      ],
+      "outline": "#132b16",
+      "path": "ecological",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        100,
+        0,
+        20,
+        16
+      ]
+    },
+    "tree_oak": {
+      "file": "sprites/nature/tree_oak.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#193824",
+      "prop": "tree_oak",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        2,
+        16,
+        16,
+        16
+      ]
+    },
+    "tree_pine": {
+      "file": "sprites/nature/tree_pine.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#193824",
+      "prop": "tree_pine",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        22,
+        16,
+        16,
+        16
+      ]
+    },
+    "tree_snow": {
+      "file": "sprites/nature/tree_snow.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#193824",
+      "prop": "tree_snow",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        42,
+        16,
+        16,
+        16
+      ]
+    },
+    "tree_palm": {
+      "file": "sprites/nature/tree_palm.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#193824",
+      "prop": "tree_palm",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        62,
+        16,
+        16,
+        16
+      ]
+    },
+    "tree_eco": {
+      "file": "sprites/nature/tree_eco.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#193824",
+      "prop": "tree_eco",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        82,
+        16,
+        16,
+        16
+      ]
+    },
+    "volcano": {
+      "file": "sprites/nature/volcano.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#293044",
+      "prop": "volcano",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        102,
+        16,
+        16,
+        16
+      ]
+    },
+    "ore_stone": {
+      "file": "sprites/nature/ore_stone.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#293044",
+      "prop": "ore_stone",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        2,
+        32,
+        16,
+        16
+      ]
+    },
+    "ore_iron": {
+      "file": "sprites/nature/ore_iron.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#293044",
+      "prop": "ore_iron",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        22,
+        32,
+        16,
+        16
+      ]
+    },
+    "ore_gold": {
+      "file": "sprites/nature/ore_gold.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#293044",
+      "prop": "ore_gold",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        42,
+        32,
+        16,
+        16
+      ]
+    },
+    "ore_crystal": {
+      "file": "sprites/nature/ore_crystal.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#293044",
+      "prop": "ore_crystal",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        62,
+        32,
+        16,
+        16
+      ]
+    },
+    "ruins": {
+      "file": "sprites/nature/ruins.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#293044",
+      "prop": "ruins",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        82,
+        32,
+        16,
+        16
+      ]
+    },
+    "farmland": {
+      "file": "sprites/nature/farmland.png",
+      "group": "nature",
+      "width": 16,
+      "height": 16,
+      "anchor": [
+        8,
+        14
+      ],
+      "outline": "#193824",
+      "prop": "farmland",
+      "sheet": "ships_nature_sheet.png",
+      "rect": [
+        102,
+        32,
+        16,
+        16
+      ]
+    }
+  },
+  "animations": {
+    "civilian": {
+      "frames": [
+        "civilian_f0",
+        "civilian_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/civilian_strip.png",
+      "loop": true
+    },
+    "settler": {
+      "frames": [
+        "settler_f0",
+        "settler_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/settler_strip.png",
+      "loop": true
+    },
+    "warrior": {
+      "frames": [
+        "warrior_f0",
+        "warrior_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/warrior_strip.png",
+      "loop": true
+    },
+    "mech": {
+      "frames": [
+        "mech_f0",
+        "mech_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/mech_strip.png",
+      "loop": true
+    },
+    "psion": {
+      "frames": [
+        "psion_f0",
+        "psion_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/psion_strip.png",
+      "loop": true
+    },
+    "biobeast": {
+      "frames": [
+        "biobeast_f0",
+        "biobeast_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/biobeast_strip.png",
+      "loop": true
+    },
+    "drone": {
+      "frames": [
+        "drone_f0",
+        "drone_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/drone_strip.png",
+      "loop": true
+    },
+    "guardian": {
+      "frames": [
+        "guardian_f0",
+        "guardian_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/guardian_strip.png",
+      "loop": true
+    },
+    "deer": {
+      "frames": [
+        "deer_f0",
+        "deer_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/deer_strip.png",
+      "loop": true
+    },
+    "wolf": {
+      "frames": [
+        "wolf_f0",
+        "wolf_f1"
+      ],
+      "duration_ms": [
+        220,
+        220
+      ],
+      "strip": "sprites/units/wolf_strip.png",
+      "loop": true
+    }
+  },
+  "aseprite": [
+    "aseprite/buildings_6paths.aseprite",
+    "aseprite/units_animated.aseprite",
+    "aseprite/ships_and_nature.aseprite"
+  ]
+}

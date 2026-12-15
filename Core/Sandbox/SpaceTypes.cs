@@ -88,7 +88,17 @@ public sealed class CelestialBody
     public uint ColorRgba { get; set; }
     public uint SecondaryColorRgba { get; set; }
     public bool HasRings { get; set; }
-    public bool HasDysonRing { get; set; }
+    private int dysonStage;
+    public int DysonStage
+    {
+        get => dysonStage;
+        set => dysonStage = Math.Clamp(value, 0, 5);
+    }
+    public bool HasDysonRing
+    {
+        get => DysonStage > 0;
+        set => DysonStage = value ? Math.Max(1, DysonStage) : 0;
+    }
 
     public ushort OwnerKingdomId { get; set; }
     public AscensionPath OwnerPath { get; set; }

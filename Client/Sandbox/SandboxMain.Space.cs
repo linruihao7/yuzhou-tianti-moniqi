@@ -441,10 +441,13 @@ public sealed partial class SandboxMain
         {
             SaveShot("01-3D经典恒星系与实时母星.png");
 
-            // Shot 2: Dyson Ring around Central Star + Colonized planets + Blender Space Fleets!
+            // Shot 2: Stage 3 Dyson Ring around Central Star + Colonized planets + SpaceFinish Fleets!
             var star = _space.Bodies.FirstOrDefault(b => b.Alive && b.Kind == CelestialKind.Star);
             if (star != null)
-                _space.ApplyPower(SpacePower.BuildDysonRing, star.X, star.Y, star.Z, surface: _world);
+            {
+                for (int ds = 0; ds < 3; ds++)
+                    _space.ApplyPower(SpacePower.BuildDysonRing, star.X, star.Y, star.Z, surface: _world);
+            }
             foreach (var p in _space.Bodies.Where(b => b.Alive && b.Kind is CelestialKind.RockyPlanet or CelestialKind.IceWorld).Take(2).ToList())
             {
                 _space.ApplyPower(SpacePower.LaunchColonyArk, p.X, p.Y, p.Z, surface: _world);
@@ -512,6 +515,31 @@ public sealed partial class SandboxMain
         if (_shotStep == 17)
         {
             SaveShot("04-轨道轰炸后返回2D母星地表.png");
+
+            // Shot 5: Zoomed-in 2D WorldBox Pixel Art showcase (Ascension cities, animated units, ships, nature props!)
+            var topCity = _world.Settlements
+                .Where(s => s.Alive)
+                .OrderByDescending(s => s.Population)
+                .FirstOrDefault();
+            if (topCity != null)
+            {
+                _world.ApplyBrush(GodPower.SpawnArmy, topCity.CenterX, topCity.CenterY, 5, false);
+                StepShowcaseTicks(12, 0.14f, 0.03f);
+                _camCenter = new Vector2((topCity.CenterX + 2) * S, (topCity.CenterY + 1) * S);
+                _camZoom = _targetZoom = 3.25f;
+                _hud.InspectedSettlement = topCity;
+                _view.SelectedSettlementId = topCity.Id;
+                _hud.Announce("🎨 2D WorldBox 像素重制实装 — 六大飞升建筑、动态兵种与群系微件", new Color("ffe27a"));
+                _terrain.Sync(_world, 11.5f);
+                _view.TickVisuals(0.03f);
+                _hud.Tick(0.05f);
+                ApplyCameraTransform();
+            }
+            return;
+        }
+        if (_shotStep == 21)
+        {
+            SaveShot("05-2D像素飞升城池与动态兵种实装.png");
             GD.Print("SANDBOX_SHOTS_OK");
             GetTree().Quit(0);
         }

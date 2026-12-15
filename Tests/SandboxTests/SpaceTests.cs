@@ -26,6 +26,7 @@ internal static class SpaceTests
         assertions = 0;
         SpacePresetsAndOrbits();
         SpacePowersAll16();
+        DysonFiveStageEvolution();
         SpaceSurfaceBidirectionalBridge();
         SpaceDeterminism();
         SpaceStress2000Ticks();
@@ -301,7 +302,9 @@ internal static class SpaceTests
         Power(s, P.BuildDysonRing, Pos(star));
         Check(star.HasDysonRing && s.GetStats().DysonRings == 1, "Dyson ring");
         Expect(s, E.DysonCompleted);
-        Check(!s.ApplyPower(P.BuildDysonRing, 0, 0, 0).Applied, "duplicate Dyson ring");
+        Power(s, P.BuildDysonRing, Pos(star));
+        Check(star.DysonStage == 2 && s.GetStats().DysonRings == 1, "Dyson upgrade preserves ring count");
+        Expect(s, E.DysonCompleted);
 
         Vector3 velocity = Vel(Home(s));
         var rock = s.Asteroids[0];
@@ -546,6 +549,89 @@ internal static class SpaceTests
         double ms = elapsed * 1000.0 / Stopwatch.Frequency / 2000;
         Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
             "Phase 3 space stress: 2,000 ticks, {0:F3} ms/step", ms));
+    }
+
+    private static void DysonFiveStageEvolution()
+    {
+        string[] labels =
+        [
+            "戴森采集单机落成 (1/5)",
+            "戴森采集弧阵列落成 (2/5)",
+            "戴森采集光环闭合 (3/5)",
+            "戴森多轨蜂群落成 (4/5)",
+            "戴森球壳奇观竣工 (5/5)"
+        ];
+
+        var legacy = new CelestialBody();
+        Check(legacy.DysonStage == 0 && !legacy.HasDysonRing, "Dyson default state");
+        legacy.HasDysonRing = true;
+        Check(legacy.DysonStage == 1 && legacy.HasDysonRing, "legacy Boolean creates stage one");
+        legacy.DysonStage = 4;
+        legacy.HasDysonRing = true;
+        Check(legacy.DysonStage == 4, "legacy Boolean preserves advanced construction");
+        legacy.DysonStage = 99;
+        Check(legacy.DysonStage == 5, "Dyson upper bound");
+        legacy.DysonStage = -7;
+        Check(legacy.DysonStage == 0 && !legacy.HasDysonRing, "Dyson lower bound");
+        legacy.DysonStage = 5;
+        legacy.HasDysonRing = false;
+        Check(legacy.DysonStage == 0 && !legacy.HasDysonRing, "legacy Boolean clears completed shell");
+
+        var w = Surface(1);
+        var kingdom = w.Kingdoms.Single();
+        var capital = w.Settlements.Single();
+        var s = SystemOf();
+        var star = s.Bodies.Single(b => b.Kind == K.Star);
+
+        Check(star.DysonStage == 0 && s.GetStats().DysonRings == 0, "new star has no collectors");
+        Events(s);
+
+        for (int stage = 1; stage <= 5; stage++)
+        {
+            var result = s.ApplyPower(P.BuildDysonRing, star.X, star.Y, star.Z, surface: w);
+            Check(result.Applied && result.SpawnedId == star.Id, $"Dyson construction target {stage}");
+            Check(result.Message == labels[stage - 1], $"Dyson construction message {stage}");
+            Check(star.DysonStage == stage && star.HasDysonRing, $"Dyson stage {stage}");
+            Check(star.OwnerKingdomId == kingdom.Id, $"Dyson owner {stage}");
+            Check(s.GetStats().DysonRings == 1, $"Dyson counts equipped stars at stage {stage}");
+
+            var completed = Events(s).Where(e => e.Kind == E.DysonCompleted).ToArray();
+            Check(completed.Length == 1 && completed[0].Label == labels[stage - 1] &&
+                completed[0].Magnitude > 0f && float.IsFinite(completed[0].Magnitude),
+                $"Dyson completion event {stage}");
+
+            int ore = capital.Ore;
+            int tech = kingdom.TechProgress;
+            Advance(s, 99, w);
+            Check(capital.Ore == ore && kingdom.TechProgress == tech, $"no premature Dyson tribute {stage}");
+            s.Step(Dt, w);
+            Check(capital.Ore == ore + 20 * stage && kingdom.TechProgress == tech + 55 * stage &&
+                capital.TechProgress == kingdom.TechProgress, $"scaled Dyson tribute {stage}");
+            Validate(s);
+            Events(s);
+        }
+
+        var capped = s.ApplyPower(P.BuildDysonRing, star.X, star.Y, star.Z, surface: w);
+        Check(!capped.Applied && capped.SpawnedId == star.Id && star.DysonStage == 5, "sixth Dyson construction rejected");
+        Check(!Events(s).Any(e => e.Kind == E.DysonCompleted), "no duplicate completion event at stage cap");
+
+        Power(s, P.TriggerSupernova, Pos(star), w);
+        Check(star.Kind == K.NebulaRemnant && star.DysonStage == 0 && !star.HasDysonRing && s.GetStats().DysonRings == 0,
+            "supernova removes complete Dyson shell");
+        Expect(s, E.SupernovaBlast);
+
+        var absent = s.ApplyPower(P.BuildDysonRing, 0, 0, 0);
+        Check(!absent.Applied && absent.SpawnedId == 0, "cannot build around a stellar remnant");
+
+        var binary = SystemOf(S.BinaryStars);
+        var stars = binary.Bodies.Where(b => b.Kind == K.Star).ToArray();
+        Check(stars.Length == 2, "binary Dyson fixture");
+        Power(binary, P.BuildDysonRing, Pos(stars[0]));
+        Power(binary, P.BuildDysonRing, Pos(stars[0]));
+        Power(binary, P.BuildDysonRing, Pos(stars[1]));
+        Check(stars[0].DysonStage == 2 && stars[1].DysonStage == 1 && binary.GetStats().DysonRings == 2,
+            "independent binary Dyson stages");
+        Validate(binary);
     }
 }
 #endif

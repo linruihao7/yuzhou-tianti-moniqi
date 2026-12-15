@@ -18,18 +18,19 @@ function Invoke-SandboxHeadless {
     if ($p.ExitCode -ne 0 -or $body -match '(?im)^\s*(?:SCRIPT )?ERROR:|Unhandled exception|^\s*Exception:') { throw "$Name failed ($($p.ExitCode))" }
 }
 
-$OutBuild = Join-Path $Root 'Builds\宇宙沙盒-阶段3'
+$OutBuild = Join-Path $Root 'Builds\宇宙沙盒-美术重制版'
 $Exe = Join-Path $OutBuild '宇宙沙盒.exe'
-$ShotOut = Join-Path $Local 'sandbox-phase3-shots'
+$ShotOut = Join-Path $Local 'sandbox-final-shots'
 
 Push-Location -LiteralPath $Root
 try {
     Write-Host '=== 1. Build Core (Release) ==='
     Invoke-CosmosDotnet build (Join-Path $Root 'Core\Cosmos.Core.csproj') -c Release
 
-    Write-Host '=== 2. Build & Run SandboxTests ==='
+    Write-Host '=== 2. Build & Run SandboxTests + Legacy Tests Build ==='
     Invoke-CosmosDotnet build (Join-Path $Root 'Tests\SandboxTests\SandboxTests.csproj') -c Release
     Invoke-CosmosDotnet (Join-Path $Root 'Tests\SandboxTests\bin\Release\net8.0\SandboxTests.dll')
+    Invoke-CosmosDotnet build (Join-Path $Root 'Tests\Tests.csproj') -c Release
 
     Write-Host '=== 3. Build Client C# & Godot Headless Verify ==='
     Invoke-CosmosDotnet build (Join-Path $Client 'Cosmos.csproj') -c Debug

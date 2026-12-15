@@ -574,10 +574,11 @@ public sealed class SpaceSystem
         foreach (var b in bodies)
         {
             if (!b.Alive) continue;
-            if (b.Kind == K.Star && b.HasDysonRing)
+            if (b.Kind == K.Star && b.DysonStage > 0)
             {
                 if (b.OwnerKingdomId == 0) Own(b, dominant);
-                surface.DeliverSpaceTribute(b.OwnerKingdomId, 20, 55);
+                int stage = b.DysonStage;
+                surface.DeliverSpaceTribute(b.OwnerKingdomId, 20 * stage, 55 * stage);
             }
             if (b.Id == 1 || b.ColonyLevel <= 0) continue;
             b.ColonyPopulation = Math.Min(1000000, b.ColonyPopulation + 4 + 3 * rings);
@@ -994,12 +995,23 @@ public sealed class SpaceSystem
                 return new(true, 0, "引力震荡");
 
             case P.BuildDysonRing:
+            {
                 if (star == null) return new(false, 0, "没有恒星");
-                if (star.HasDysonRing) return new(false, star.Id, "戴森光环已建成");
-                star.HasDysonRing = true;
-                Own(star, owner);
-                Emit(E.DysonCompleted, Pos(star), star.Radius * 1.6f, Gold, "戴森光环落成");
-                return new(true, star.Id, "戴森光环落成");
+                if (star.DysonStage >= 5) return new(false, star.Id, "戴森球壳奇观已竣工 (5/5)");
+                star.DysonStage++;
+                if (star.OwnerKingdomId == 0) Own(star, owner);
+                string label = star.DysonStage switch
+                {
+                    1 => "戴森采集单机落成 (1/5)",
+                    2 => "戴森采集弧阵列落成 (2/5)",
+                    3 => "戴森采集光环闭合 (3/5)",
+                    4 => "戴森多轨蜂群落成 (4/5)",
+                    5 => "戴森球壳奇观竣工 (5/5)",
+                    _ => throw new InvalidOperationException("Invalid Dyson stage.")
+                };
+                Emit(E.DysonCompleted, Pos(star), star.Radius * (1.5f + .15f * star.DysonStage), Gold, label);
+                return new(true, star.Id, label);
+            }
 
             case P.OrbitalSupply:
             {

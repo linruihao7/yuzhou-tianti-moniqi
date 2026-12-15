@@ -187,7 +187,7 @@ public sealed partial class SandboxSpaceHud : Control
             bool isHome = b.Kind == CelestialKind.HomePlanet;
             bool selected = InspectedBody != null && InspectedBody.Id == b.Id;
             string prefix = isHome ? "🌍 " : b.Kind == CelestialKind.Star ? "☀ " : b.Kind == CelestialKind.BlackHole ? "🕳 " : b.ColonyLevel > 0 ? "🚩 " : "";
-            string suffix = isHome ? "（母星·双击降落）" : b.ColonyLevel > 0 ? $" Lv.{b.ColonyLevel}" : b.HasDysonRing ? " [戴森环]" : "";
+            string suffix = isHome ? "（母星·双击降落）" : b.ColonyLevel > 0 ? $" Lv.{b.ColonyLevel}" : b.DysonStage > 0 ? $" [戴森 {b.DysonStage}/5]" : "";
             string label = prefix + b.Name + suffix;
 
             var ts = UiFont!.GetStringSize(label, HorizontalAlignment.Left, -1, isHome ? 13 : 12);
@@ -411,10 +411,11 @@ public sealed partial class SandboxSpaceHud : Control
             {
                 string colLine = b.ColonyLevel > 0
                     ? $"🚩 外星殖民地 Lv.{b.ColonyLevel} · 人口 {b.ColonyPopulation}"
-                    : b.HasDysonRing ? "✦ 已套戴森能量光环（全星系科研加成）" : "无人天体（可发射殖民方舟占领）";
+                    : b.DysonStage > 0 ? $"✦ 戴森巨构阶段 {b.DysonStage}/5（全星系科研加成）" : "无人天体（可发射殖民方舟占领）";
                 DrawTextLeft(colLine, r.Position.X + 14, r.Position.Y + 98, 12, b.ColonyLevel > 0 ? new Color("257335") : InkSoft);
-                if (b.Kind == CelestialKind.Star && !b.HasDysonRing)
-                    DrawGoldCta(new Rect2(r.Position.X + 14, r.Position.Y + 132, cw - 28, 28), "sact:dyson:" + b.Id, "✦ 在此恒星建造戴森光环");
+                if (b.Kind == CelestialKind.Star && b.DysonStage < 5)
+                    DrawGoldCta(new Rect2(r.Position.X + 14, r.Position.Y + 132, cw - 28, 28), "sact:dyson:" + b.Id,
+                        b.DysonStage == 0 ? "✦ 建造戴森工程 (1/5)" : $"✦ 升级戴森工程 ({b.DysonStage + 1}/5)");
                 else
                     DrawGoldCta(new Rect2(r.Position.X + 14, r.Position.Y + 132, cw - 28, 28), "sact:strike:" + b.Id, "⚡ 对此天体发动轨道打击");
                 DrawTextButton(new Rect2(r.Position.X + 14, r.Position.Y + 170, cw - 28, 26), "sact:focusbody:" + b.Id, "镜头锁定跟踪", "镜头持续跟随此天体", false);

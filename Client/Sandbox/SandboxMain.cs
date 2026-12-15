@@ -106,6 +106,22 @@ public sealed partial class SandboxMain : Control
             return;
         }
 
+        int revIdx = Array.IndexOf(args, "--sandbox-3d-review");
+        if (revIdx >= 0 && revIdx + 1 < args.Length)
+        {
+            _automatedMode = true;
+            Start3DReviewShoot(args[revIdx + 1], soloMode: false);
+            return;
+        }
+
+        int soloIdx = Array.IndexOf(args, "--sandbox-3d-solo");
+        if (soloIdx >= 0 && soloIdx + 1 < args.Length)
+        {
+            _automatedMode = true;
+            Start3DReviewShoot(args[soloIdx + 1], soloMode: true);
+            return;
+        }
+
         int shotIdx = Array.IndexOf(args, "--sandbox-shots");
         if (shotIdx >= 0 && shotIdx + 1 < args.Length)
         {
@@ -154,6 +170,12 @@ public sealed partial class SandboxMain : Control
         if (_automatedMode && _demoClip > 0)
         {
             AdvanceDemoClip();
+            return;
+        }
+
+        if (_automatedMode && !string.IsNullOrEmpty(_review3DDir))
+        {
+            Advance3DReviewShoot();
             return;
         }
 
@@ -743,7 +765,14 @@ public sealed partial class SandboxMain : Control
         _spaceView.Sync(0.05f);
         var st = _world.GetStats();
         var sp = _space.GetStats();
-        GD.Print($"SANDBOX_CLIENT_OK kingdoms={st.ActiveKingdoms} soldiers={st.TotalSoldiers} wars={st.ActiveWars} maxEra={st.MaxEra} bodies={sp.Bodies} fleets={sp.Fleets} stations={sp.Stations} dyson={sp.DysonRings}");
+        SandboxSpriteBank.Instance.EnsureLoaded();
+        if (SandboxSpriteBank.Instance.LoadedCount != SandboxSpriteBank.ExpectedCount)
+        {
+            GD.PushError($"Expected {SandboxSpriteBank.ExpectedCount} 2D pixel sprites, loaded {SandboxSpriteBank.Instance.LoadedCount}");
+            GetTree().Quit(2);
+            return;
+        }
+        GD.Print($"SANDBOX_CLIENT_OK sprites={SandboxSpriteBank.Instance.LoadedCount}/{SandboxSpriteBank.ExpectedCount} kingdoms={st.ActiveKingdoms} soldiers={st.TotalSoldiers} wars={st.ActiveWars} maxEra={st.MaxEra} bodies={sp.Bodies} fleets={sp.Fleets} stations={sp.Stations} dyson={sp.DysonRings}");
         GetTree().Quit(0);
     }
 

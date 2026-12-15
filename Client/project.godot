@@ -3,8 +3,8 @@ config_version=5
 [application]
 
 config/name="宇宙天体模拟器 · 创世沙盒"
-config/description="类 WorldBox 宇宙上帝沙盒 · 阶段二（多国战争与六大科幻飞升）"
-config/version="0.18.0-sandbox2"
+config/description="类 WorldBox 宇宙上帝沙盒 · 阶段三（3D 自由星系创世 + 地表太空联动）"
+config/version="0.19.0-sandbox3"
 run/main_scene="res://Sandbox/SandboxMain.tscn"
 config/features=PackedStringArray("4.5", "C#", "GL Compatibility")
 boot_splash/bg_color=Color(0.025, 0.048, 0.089, 1)

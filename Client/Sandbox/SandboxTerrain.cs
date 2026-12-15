@@ -31,6 +31,8 @@ public sealed partial class SandboxTerrain : Node2D
 
     public bool ShowTerritory { get; set; } = true;
     public bool DayNightCycle { get; set; } = false; // Default bright daylight like WorldBox; player can toggle
+    public ImageTexture? TerrainTexture => _terrainTex;
+    public ImageTexture? BorderTexture => _borderTex;
 
     private const string TerrainShaderCode = """
 shader_type canvas_item;

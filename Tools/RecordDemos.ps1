@@ -10,7 +10,8 @@ Invoke-CosmosDotnet build (Join-Path $Client 'Cosmos.csproj') -c Debug
 $clips = @(
     @{ Id = 1; Raw = 'demo1.avi'; Final = '01-创世造陆与火山陨石灾变.mp4' },
     @{ Id = 2; Raw = 'demo2.avi'; Final = '02-多国建城与六大科幻飞升.mp4' },
-    @{ Id = 3; Raw = 'demo3.avi'; Final = '03-海陆大战_叛乱分裂与狂暴混战.mp4' }
+    @{ Id = 3; Raw = 'demo3.avi'; Final = '03-海陆大战_叛乱分裂与狂暴混战.mp4' },
+    @{ Id = 4; Raw = 'demo4.avi'; Final = '04-3D星系创世与地表太空无缝联动.mp4' }
 )
 
 foreach ($c in $clips) {

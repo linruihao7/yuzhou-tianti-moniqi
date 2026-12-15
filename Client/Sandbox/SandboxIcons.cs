@@ -21,6 +21,10 @@ public static class SandboxIcons
         Get("c_" + cat, $"cat_{cat}.png", g => DrawCategory(g, cat));
     public static ImageTexture ForAction(string key) =>
         Get("a_" + key, $"act_{key}.png", g => DrawAction(g, key));
+    public static ImageTexture ForSpacePower(SpacePower power) =>
+        Get("sp_" + (int)power, $"space_{power.ToString().ToLowerInvariant()}.png", g => DrawSpacePower(g, power));
+    public static ImageTexture ForSpaceCategory(int cat) =>
+        Get("sc_" + cat, $"space_cat_{cat}.png", g => DrawSpaceCategory(g, cat));
 
     private static ImageTexture Get(string key, string overrideFile, Action<Px> paint)
     {
@@ -208,6 +212,14 @@ public static class SandboxIcons
                 break;
             case "swords":
                 DrawPower(g, GodPower.TriggerWar);
+                break;
+            case "surface":
+                g.Disc(8f, 8f, 5.4f, 0x2F8EE0FF);
+                g.Rect(5, 5, 4, 3, 0x6AD652FF);
+                g.Rect(8, 8, 4, 3, 0x7EE660FF);
+                g.Rect(4, 9, 2, 2, 0xE8C872FF);
+                g.Set(6, 3, 0xEBF8FFFF);
+                g.Outline(0x18261EFF);
                 break;
             default:
                 g.Disc(8f, 8f, 5f, 0xFFD57AFF);
@@ -568,6 +580,145 @@ public static class SandboxIcons
                 g.Line(8, 8, 5, 6, 0xD4FFB8FF);
                 g.Line(8, 9, 11, 7, 0xD4FFB8FF);
                 g.Outline(0x13331CFF);
+                break;
+        }
+    }
+
+    private static void DrawSpaceCategory(Px g, int cat)
+    {
+        switch (cat)
+        {
+            case 0: DrawSpacePower(g, SpacePower.SpawnGasGiant); break;
+            case 1: DrawSpacePower(g, SpacePower.SpawnSpaceFleet); break;
+            case 2: DrawSpacePower(g, SpacePower.OrbitalStrike); break;
+            default: DrawSpacePower(g, SpacePower.BuildDysonRing); break;
+        }
+    }
+
+    private static void DrawSpacePower(Px g, SpacePower power)
+    {
+        const uint SInk = 0x101829FF;
+        switch (power)
+        {
+            case SpacePower.SpawnStar:
+                g.Disc(8f, 8f, 4.4f, 0xFFAA2BFF);
+                g.Disc(7.5f, 7.5f, 2.8f, 0xFFF28AFF);
+                g.Line(8, 1, 8, 14, 0xFFD952FF);
+                g.Line(1, 8, 14, 8, 0xFFD952FF);
+                g.Disc(8f, 8f, 3.1f, 0xFFF6B0FF);
+                g.Outline(0x3B1D08FF);
+                break;
+            case SpacePower.SpawnRockyPlanet:
+                g.Disc(8f, 8f, 5f, 0xC46F48FF);
+                g.Disc(6.5f, 6.5f, 2.6f, 0xE6956BFF);
+                g.Rect(9, 9, 3, 2, 0x8A472BFF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.SpawnGasGiant:
+                g.Disc(8f, 8f, 4.3f, 0xE0A264FF);
+                g.Rect(4, 6, 8, 1, 0xF5D2A4FF);
+                g.Rect(4, 9, 8, 1, 0xB87240FF);
+                g.Line(1, 11, 14, 5, 0xFFE6A8FF);
+                g.Line(2, 12, 15, 6, 0xD9A96CFF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.SpawnIceWorld:
+                g.Disc(8f, 8f, 5f, 0x7AE4FFFF);
+                g.Disc(6.6f, 6.4f, 2.8f, 0xD4FAFFFF);
+                g.Line(5, 10, 11, 7, 0x4BB6E6FF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.SpawnBlackHole:
+                g.Line(1, 10, 14, 6, 0xB85CFFFF);
+                g.Line(2, 9, 13, 7, 0xFF8C2BFF);
+                g.Disc(8f, 8f, 3.6f, 0xFF7B26FF);
+                g.Disc(8f, 8f, 2.6f, 0x0A0812FF);
+                g.Set(3, 8, 0xFFF29CFF); g.Set(12, 7, 0xFFF29CFF);
+                g.Outline(0x280E3BFF);
+                break;
+            case SpacePower.SpawnAsteroidBelt:
+                g.Disc(5f, 5f, 2.1f, 0x9CA4B2FF);
+                g.Disc(11f, 6f, 1.7f, 0xB8C0CEFF);
+                g.Disc(8f, 11f, 2.3f, 0x808896FF);
+                g.Set(4, 4, 0xDCE4F0FF); g.Set(7, 10, 0xB8C0CEFF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.SpawnSpaceStation:
+                g.Disc(8f, 8f, 5.2f, 0xB8C6D9FF);
+                g.Disc(8f, 8f, 3.1f, 0x00000000);
+                g.Rect(7, 2, 2, 12, 0x90A0B8FF);
+                g.Rect(2, 7, 12, 2, 0x90A0B8FF);
+                g.Disc(8f, 8f, 1.8f, 0x5CE8FFFF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.SpawnSpaceFleet:
+                g.Line(8, 2, 8, 13, 0xDCE6F5FF);
+                g.Rect(6, 5, 4, 6, 0x9EB2CCFF);
+                g.Line(3, 10, 8, 5, 0xC6D4E8FF);
+                g.Line(13, 10, 8, 5, 0xC6D4E8FF);
+                g.Rect(7, 12, 2, 2, 0x5CE8FFFF);
+                g.Set(8, 7, 0xFF5E4DFF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.LaunchColonyArk:
+                g.Rect(6, 3, 4, 8, 0xEFF5FFFF);
+                g.Rect(7, 2, 2, 2, 0x7EF266FF);
+                g.Rect(4, 8, 2, 3, 0x7EF266FF);
+                g.Rect(10, 8, 2, 3, 0x7EF266FF);
+                g.Rect(7, 11, 2, 3, 0xFF9C2BFF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.ThrowAsteroid:
+                g.Line(2, 3, 9, 10, 0xFF7C26FF);
+                g.Line(4, 2, 10, 8, 0xFFE66BFF);
+                g.Disc(10.5f, 10.5f, 3.1f, 0x8F6A5AFF);
+                g.Set(10, 10, 0xC99E8AFF);
+                g.Outline(0x2E140AFF);
+                break;
+            case SpacePower.SolarFlare:
+                g.Disc(5f, 11f, 4.2f, 0xFF9C26FF);
+                g.Disc(4.5f, 11.5f, 2.5f, 0xFFF282FF);
+                g.Line(7, 9, 13, 3, 0xFFE463FF);
+                g.Line(8, 11, 14, 6, 0xFF6B24FF);
+                g.Outline(0x361608FF);
+                break;
+            case SpacePower.OrbitalStrike:
+                g.Rect(6, 1, 4, 9, 0x5CE8FFFF);
+                g.Rect(7, 1, 2, 10, 0xF0FFFFFF);
+                g.Disc(8f, 11.5f, 3.2f, 0xFF7B26FF);
+                g.Disc(8f, 11.5f, 1.8f, 0xFFF49CFF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.TriggerSupernova:
+                g.Disc(8f, 8f, 5.2f, 0x5CE8FFFF);
+                g.Disc(8f, 8f, 3.6f, 0xFF7CE0FF);
+                g.Line(2, 2, 14, 14, 0xFFF49CFF);
+                g.Line(14, 2, 2, 14, 0xFFF49CFF);
+                g.Disc(8f, 8f, 2.1f, 0xFFFFFFFF);
+                g.Outline(0x1F0F38FF);
+                break;
+            case SpacePower.GravityPulse:
+                g.Disc(8f, 8f, 5.6f, 0x6E82FFFF);
+                g.Disc(8f, 8f, 4.1f, 0x1A244DFF);
+                g.Disc(8f, 8f, 2.6f, 0x9EB4FFFF);
+                g.Disc(8f, 8f, 1.2f, 0xFFFFFFFF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.BuildDysonRing:
+                g.Disc(8f, 8f, 3.2f, 0xFFBA38FF);
+                g.Line(1, 10, 14, 6, 0x5CE8FFFF);
+                g.Line(2, 9, 13, 7, 0xFFE15CFF);
+                g.Line(6, 2, 10, 14, 0xFFE15CFF);
+                g.Disc(8f, 8f, 2.0f, 0xFFF4A8FF);
+                g.Outline(SInk);
+                break;
+            case SpacePower.OrbitalSupply:
+                g.Rect(5, 5, 6, 6, 0xFFE15CFF);
+                g.Rect(6, 6, 4, 4, 0x5CE8FFFF);
+                g.Line(8, 1, 8, 5, 0x86F7A8FF);
+                g.Line(5, 3, 8, 5, 0x86F7A8FF);
+                g.Line(11, 3, 8, 5, 0x86F7A8FF);
+                g.Outline(SInk);
                 break;
         }
     }

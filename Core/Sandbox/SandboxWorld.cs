@@ -836,6 +836,21 @@ public sealed partial class SandboxWorld
         }
     }
 
+    public bool DeliverSpaceTribute(ushort kingdomId, int bonusOre, int bonusTech)
+    {
+        if (bonusOre < 0 || bonusTech < 0 || (bonusOre == 0 && bonusTech == 0))
+            return false;
+
+        if (GetKingdom(kingdomId) is not { Alive: true } kingdom ||
+            CapitalOf(kingdom) is not { Alive: true } capital)
+            return false;
+
+        capital.Ore = (int)Math.Min(int.MaxValue, (long)capital.Ore + bonusOre);
+        kingdom.TechProgress = (int)Math.Min(int.MaxValue, (long)kingdom.TechProgress + bonusTech);
+        SyncKingdomCities(kingdom);
+        return true;
+    }
+
     // Rebuild derived counts from the authoritative city and unit lists.
     // This does not advance time, consume RNG or remove historical entries.
     private void RefreshKingdomTotals()

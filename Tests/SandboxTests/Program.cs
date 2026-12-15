@@ -41,6 +41,7 @@ internal static class Program
             Phase2Determinism();
             Stress();
             Phase2WarStress();
+            assertions += SpaceTests.RunAll();
             Console.WriteLine($"PASS {assertions:N0} checks in {total.Elapsed.TotalSeconds:F3}s");
             return 0;
         }

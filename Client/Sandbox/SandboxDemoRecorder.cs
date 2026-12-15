@@ -43,6 +43,9 @@ public sealed partial class SandboxMain
             case 3:
                 SetupDemo3WarfareRebellionAndRage();
                 break;
+            case 4:
+                SetupDemo4SpaceAndSurfaceLink();
+                break;
             default:
                 GetTree().Quit(0);
                 break;
@@ -539,6 +542,164 @@ public sealed partial class SandboxMain
         }
     }
 
+    // =========================================================================
+    // CLIP 4: 3D 自由星系创世 + 戴森光环 + 舰队殖民 + 黑洞 + 轨道轰炸实时联动母星地表 (16s / 480f)
+    // =========================================================================
+    private void SetupDemo4SpaceAndSurfaceLink()
+    {
+        GenerateWorld(20261215, MapTemplate.Continents, showWelcome: false);
+        var p3 = FindLandFarFromCities(64, 118, 22);
+        _world.ApplyBrush(GodPower.SpawnTribe, p3.X, p3.Y, 3, false);
+        var cities = _world.Settlements.Where(s => s.Alive).ToList();
+        GodPower[] seeds = [GodPower.SeedMechanical, GodPower.SeedPsionic, GodPower.SeedGenetic];
+        for (int i = 0; i < cities.Count && i < seeds.Length; i++)
+        {
+            _world.ApplyBrush(seeds[i], cities[i].CenterX, cities[i].CenterY, 8, false);
+            for (int k = 0; k < 8; k++)
+                _world.ApplyBrush(GodPower.InspireSpark, cities[i].CenterX, cities[i].CenterY, 9, false);
+        }
+        for (int i = 0; i < 60; i++) _world.StepSimulation(0.25f);
+        _eventBuf.Clear();
+        _world.DrainEvents(_eventBuf);
+        _terrain.Sync(_world, 1.0f);
+
+        _space.Generate(20261215, StarSystemPreset.SingleStar);
+        _spaceView.Bind(_space, _terrain);
+        SetSpaceMode(false, silent: true);
+
+        var cap = _world.Settlements.FirstOrDefault(s => s.Alive);
+        _demoA = cap != null ? new Vector2I(cap.CenterX, cap.CenterY) : new Vector2I(72, 74);
+        _camCenter = _demoCamTarget = new Vector2(_demoA.X * S, _demoA.Y * S);
+        _camZoom = _targetZoom = 3.1f;
+        DemoSelectPower(GodPower.SeedMechanical, 2);
+        _hud.Toast("太空纪元发射台就绪 → 立刻起飞进入 3D 自由星系！", sciFi: true, duration: 2.2f);
+        ApplyCameraTransform();
+    }
+
+    private void TickDemo4()
+    {
+        int f = _demoFrame;
+        const float dt = 1f / 30f;
+
+        // 0..42: Start close on Era 7 2D Surface Launchpad, then lift off into 3D Star System!
+        if (f < 42)
+        {
+            _targetZoom = Mathf.Lerp(3.1f, 1.35f, f / 42f);
+            DemoStepFrame(simScale: 1.5f, camLerp: 0.08f, zoomLerp: 0.08f);
+            return;
+        }
+        if (f == 42)
+        {
+            SetSpaceMode(true, silent: true);
+            _audio.Play(SandboxSfx.WarpLaunch);
+            _spaceView.CamYaw = 0.45f;
+            _spaceView.CamPitch = 0.56f;
+            _spaceView.CamFocus = _spaceView.TargetFocus = Vector3.Zero;
+            _spaceView.CamDistance = _spaceView.TargetDistance = 96f;
+            _spaceHud.ActiveCategory = 0;
+            _spaceHud.SelectedPower = SpacePower.SpawnGasGiant;
+            _spaceHud.Toast("3D 自由星系：母星实时映射 2D 地表 · 戴森环 · 太空舰队 · 黑洞 · 轨道轰炸！", 3.4f);
+        }
+
+        // 42..365: Action-packed 3D Space Sandbox showcase
+        if (f < 365)
+        {
+            _clock += dt;
+            _world.TimeScale = 2.5f;
+            _world.StepSimulation(dt * 2.5f);
+            _eventBuf.Clear();
+            _world.DrainEvents(_eventBuf);
+
+            _space.Step(dt * 2.8f, _world);
+            _spaceEventBuf.Clear();
+            if (_space.DrainEvents(_spaceEventBuf) > 0)
+                _spaceView.ConsumeEvents(_spaceEventBuf, _audio);
+
+            // Smooth orbital sweep across the star system
+            _spaceView.CamYaw += dt * 0.24f;
+
+            var star = _space.Bodies.FirstOrDefault(b => b.Alive && b.Kind == CelestialKind.Star);
+            var home = _space.HomePlanet;
+
+            // Build Dyson Ring on the central star! (85)
+            if (f == 85 && star != null)
+            {
+                _spaceHud.ActiveCategory = 3;
+                _spaceHud.SelectedPower = SpacePower.BuildDysonRing;
+                _space.ApplyPower(SpacePower.BuildDysonRing, star.X, star.Y, star.Z, surface: _world);
+            }
+            // Deploy Blender 3D Space Station, Warship Fleet & Colony Ark! (125..155)
+            if (f == 125 && home != null)
+            {
+                _spaceHud.ActiveCategory = 1;
+                _spaceHud.SelectedPower = SpacePower.SpawnSpaceStation;
+                _space.ApplyPower(SpacePower.SpawnSpaceStation, home.X + 6f, 0f, home.Z + 4f, surface: _world);
+                _space.ApplyPower(SpacePower.SpawnSpaceFleet, home.X - 6f, 0f, home.Z + 5f, surface: _world);
+            }
+            if (f == 155)
+            {
+                _spaceHud.SelectedPower = SpacePower.LaunchColonyArk;
+                foreach (var p in _space.Bodies.Where(b => b.Alive && b.Kind is CelestialKind.RockyPlanet or CelestialKind.IceWorld).Take(2).ToList())
+                    _space.ApplyPower(SpacePower.LaunchColonyArk, p.X, p.Y, p.Z, surface: _world);
+            }
+            // Spawn Swirling Black Hole near a neighboring outer orbit + Asteroid Belt (dramatic devouring without eating HomePlanet!) (205)
+            if (f == 205 && home != null)
+            {
+                _spaceHud.ActiveCategory = 0;
+                _spaceHud.SelectedPower = SpacePower.SpawnBlackHole;
+                _space.ApplyPower(SpacePower.SpawnBlackHole, -home.X * 0.85f, 0f, -home.Z * 0.85f, surface: _world);
+                _space.ApplyPower(SpacePower.SpawnAsteroidBelt, -home.X * 0.85f, 0f, -home.Z * 0.85f, surface: _world);
+                _spaceView.TargetFocus = new Vector3(-home.X * 0.4f, 0f, -home.Z * 0.4f);
+                _spaceView.TargetDistance = 88f;
+            }
+            // Fire Orbital Strike & Throw Flaming Asteroid directly onto Home Planet! (265..315)
+            if (f == 265 && home != null)
+            {
+                _spaceHud.ActiveCategory = 2;
+                _spaceHud.SelectedPower = SpacePower.OrbitalStrike;
+                _spaceView.TargetFocus = new Vector3(home.X, 0f, home.Z);
+                _spaceView.TargetDistance = 38f;
+                _space.ApplyPower(SpacePower.OrbitalStrike, home.X, home.Y, home.Z, surface: _world);
+                _spaceHud.Toast("⚡ 发动轨道离子轰炸，直击母星地表！", 2.8f);
+            }
+            if (f == 295 && home != null)
+            {
+                _spaceHud.SelectedPower = SpacePower.ThrowAsteroid;
+                _space.ApplyPower(SpacePower.ThrowAsteroid, home.X + 10f, 0f, home.Z + 8f, surface: _world);
+                _space.ApplyPower(SpacePower.OrbitalStrike, home.X, home.Y, home.Z, surface: _world);
+            }
+            if (f == 325 && home != null)
+            {
+                _space.ApplyPower(SpacePower.OrbitalStrike, home.X, home.Y, home.Z, surface: _world);
+            }
+
+            _spaceView.Sync(dt);
+            _spaceHud.Tick(dt);
+            return;
+        }
+
+        // 365..480: Seamlessly land BACK on 2D Surface to witness real Orbital Strike craters & wildfires!
+        if (f == 365)
+        {
+            SetSpaceMode(false, silent: true);
+            _audio.Play(SandboxSfx.MeteorBoom);
+            var crater = FindCraterOrCity();
+            _camCenter = _demoCamTarget = new Vector2(crater.X * S, crater.Y * S);
+            _camZoom = 1.6f;
+            _targetZoom = 2.85f;
+            _hud.Announce("🌍 返回 2D 母星地表：刚才的 3D 轨道轰炸已真实炸出陨石坑与熊熊大火！", new Color("5ceeff"));
+            _hud.Toast("地表 ↔ 太空真正双向实时联动！", sciFi: true, duration: 3.4f);
+        }
+
+        DemoStepFrame(simScale: 1.6f, camLerp: 0.08f, zoomLerp: 0.08f);
+
+        if (_demoFrame >= 480)
+        {
+            GD.Print("SANDBOX_DEMO_OK clip=4");
+            GetTree().Quit(0);
+        }
+    }
+
     private void AdvanceDemoClip()
     {
         _demoFrame++;
@@ -547,6 +708,7 @@ public sealed partial class SandboxMain
             case 1: TickDemo1(); break;
             case 2: TickDemo2(); break;
             case 3: TickDemo3(); break;
+            case 4: TickDemo4(); break;
             default: GetTree().Quit(0); break;
         }
     }

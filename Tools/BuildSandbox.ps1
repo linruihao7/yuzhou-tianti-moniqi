@@ -18,9 +18,9 @@ function Invoke-SandboxHeadless {
     if ($p.ExitCode -ne 0 -or $body -match '(?im)^\s*(?:SCRIPT )?ERROR:|Unhandled exception|^\s*Exception:') { throw "$Name failed ($($p.ExitCode))" }
 }
 
-$OutBuild = Join-Path $Root 'Builds\宇宙沙盒-阶段2'
+$OutBuild = Join-Path $Root 'Builds\宇宙沙盒-阶段3'
 $Exe = Join-Path $OutBuild '宇宙沙盒.exe'
-$ShotOut = Join-Path $Local 'sandbox-phase2-shots'
+$ShotOut = Join-Path $Local 'sandbox-phase3-shots'
 
 Push-Location -LiteralPath $Root
 try {

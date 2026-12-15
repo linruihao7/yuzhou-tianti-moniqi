@@ -85,6 +85,7 @@ public sealed partial class SandboxMain : Control
         _hud.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(_hud);
         _view.OnGlobalAnnouncement = _hud.Announce;
+        InitializeSpaceLayer();
 
         GenerateWorld(_seed, MapTemplate.Continents, showWelcome: true);
         ResetCameraToFit();
@@ -158,17 +159,23 @@ public sealed partial class SandboxMain : Control
 
         if (_automatedMode && !string.IsNullOrEmpty(_shotDir))
         {
-            AdvanceShotShowcase();
+            AdvancePhase3ShotShowcase();
             return;
         }
 
-        HandleKeyboardPan(dt);
-        HandleContinuousBrush();
+        if (!_inSpaceMode)
+        {
+            HandleKeyboardPan(dt);
+            HandleContinuousBrush();
+        }
 
         _world.Step(dt);
         _eventBuf.Clear();
         if (_world.DrainEvents(_eventBuf) > 0)
             _view.ConsumeEvents(_eventBuf, _audio);
+
+        StepSpaceLayer(dt);
+        if (_inSpaceMode) return;
 
         // Follow pinned unit if active
         if (_hud.CameraFollowingUnit && _hud.InspectedUnit is { Alive: true } u)
@@ -342,6 +349,7 @@ public sealed partial class SandboxMain : Control
     public override void _Input(InputEvent @event)
     {
         if (_automatedMode) return;
+        if (_inSpaceMode) { HandleSpaceInput(@event); return; }
 
         if (@event is InputEventMouseMotion mm)
         {
@@ -449,13 +457,26 @@ public sealed partial class SandboxMain : Control
                 _audio.Play(SandboxSfx.UiClick);
                 break;
             case Key.Tab:
-                _hud.HideChrome = !_hud.HideChrome;
+                if (_inSpaceMode) _spaceHud.HideChrome = !_spaceHud.HideChrome;
+                else _hud.HideChrome = !_hud.HideChrome;
                 _audio.Play(SandboxSfx.UiClick);
                 break;
+            case Key.G:
+                SetSpaceMode(!_inSpaceMode);
+                break;
+            case Key.H:
+                if (_inSpaceMode) _spaceView.FocusBody(1, 24f);
+                break;
             case Key.L:
-                HandleHudAction("act:ledger");
+                if (!_inSpaceMode) HandleHudAction("act:ledger");
                 break;
             case Key.Escape:
+                if (_inSpaceMode)
+                {
+                    if (_spaceHud.ShowPresetPopup) _spaceHud.ShowPresetPopup = false;
+                    else HandleSpaceHudAction("sact:inspect");
+                    break;
+                }
                 if (_hud.ShowGeneratorPopup) _hud.ShowGeneratorPopup = false;
                 else if (_hud.ShowKingdomLedger) _hud.ShowKingdomLedger = false;
                 else if (_hud.ShowWelcome) _hud.ShowWelcome = false;
@@ -675,8 +696,7 @@ public sealed partial class SandboxMain : Control
                 }
                 break;
             case "act:space":
-                _hud.Toast("3D 自由星系创世与太空舰队将在阶段三无缝接入！", sciFi: true, duration: 3.4f);
-                _audio.Play(SandboxSfx.Spark);
+                SetSpaceMode(true);
                 break;
         }
     }
@@ -702,8 +722,28 @@ public sealed partial class SandboxMain : Control
             _view.ConsumeEvents(_eventBuf, _audio);
         }
         _terrain.Sync(_world, 3.0f);
+        _space.Generate(20261215, StarSystemPreset.SingleStar);
+        _spaceView.Bind(_space, _terrain);
+        var home = _space.HomePlanet;
+        if (home != null)
+        {
+            _space.ApplyPower(SpacePower.SpawnSpaceStation, home.X + 5f, 0f, home.Z + 5f, surface: _world);
+            _space.ApplyPower(SpacePower.SpawnSpaceFleet, home.X - 5f, 0f, home.Z + 4f, surface: _world);
+            _space.ApplyPower(SpacePower.OrbitalStrike, home.X, home.Y, home.Z, surface: _world);
+        }
+        var star = _space.Bodies.FirstOrDefault(b => b.Alive && b.Kind == CelestialKind.Star);
+        if (star != null) _space.ApplyPower(SpacePower.BuildDysonRing, star.X, star.Y, star.Z, surface: _world);
+        for (int i = 0; i < 40; i++)
+        {
+            _space.Step(0.15f, _world);
+            _spaceEventBuf.Clear();
+            _space.DrainEvents(_spaceEventBuf);
+            _spaceView.ConsumeEvents(_spaceEventBuf, _audio);
+        }
+        _spaceView.Sync(0.05f);
         var st = _world.GetStats();
-        GD.Print($"SANDBOX_CLIENT_OK kingdoms={st.ActiveKingdoms} cities={st.ActiveTribes} humans={st.TotalHumans} soldiers={st.TotalSoldiers} wars={st.ActiveWars} ships={st.ActiveShips} maxEra={st.MaxEra}");
+        var sp = _space.GetStats();
+        GD.Print($"SANDBOX_CLIENT_OK kingdoms={st.ActiveKingdoms} soldiers={st.TotalSoldiers} wars={st.ActiveWars} maxEra={st.MaxEra} bodies={sp.Bodies} fleets={sp.Fleets} stations={sp.Stations} dyson={sp.DysonRings}");
         GetTree().Quit(0);
     }
 

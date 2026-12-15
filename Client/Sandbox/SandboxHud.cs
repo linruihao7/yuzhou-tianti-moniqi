@@ -358,7 +358,7 @@ public sealed partial class SandboxHud : Control
         DrawIconButton(new Rect2(ux + 184, 21, 38, 32), "act:gen", SandboxIcons.ForAction("random"),
             "创建新星球 / 选择地形模板 (R 快速随机)", ShowGeneratorPopup);
         DrawIconButton(new Rect2(ux + 228, 21, 44, 32), "act:space", SandboxIcons.ForAction("space"),
-            "3D 星系视角（阶段三接入自由星系创世与跨星殖民/轨道轰炸）", false, sciFi: true);
+            "飞向 3D 星系视角（快捷键 G）— 自由造星、太空舰队殖民与轨道打击", false, sciFi: true);
     }
 
     private void DrawGlobalAnnouncement(float w)

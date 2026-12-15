@@ -25,7 +25,12 @@ public enum SandboxSfx
     RebellionDrum,
     AscensionFanfare,
     ShipBell,
-    BattleClash
+    BattleClash,
+    OrbitalLaser,
+    SupernovaBoom,
+    WarpLaunch,
+    SpaceImpact,
+    DysonChime
 }
 
 /// <summary>
@@ -100,6 +105,11 @@ public sealed partial class SandboxAudio : Node
             SandboxSfx.AscensionFanfare => 0.68,
             SandboxSfx.ShipBell => 0.34,
             SandboxSfx.BattleClash => 0.14,
+            SandboxSfx.OrbitalLaser => 0.42,
+            SandboxSfx.SupernovaBoom => 0.75,
+            SandboxSfx.WarpLaunch => 0.36,
+            SandboxSfx.SpaceImpact => 0.48,
+            SandboxSfx.DysonChime => 0.50,
             _ => 0.35
         };
 
@@ -183,6 +193,22 @@ public sealed partial class SandboxAudio : Node
                     break;
                 case SandboxSfx.BattleClash:
                     sample = env * (0.26 * NextNoise() + 0.20 * Math.Sin(Math.Tau * (920 - 400 * u) * t));
+                    break;
+                case SandboxSfx.OrbitalLaser:
+                    sample = Math.Pow(1 - u, 0.7) * (0.34 * Math.Sin(Math.Tau * (1120 - 680 * u) * t) + 0.22 * Math.Sin(Math.Tau * (220 + 60 * Math.Sin(t * 48)) * t) + 0.14 * NextNoise());
+                    break;
+                case SandboxSfx.SupernovaBoom:
+                    sample = Math.Pow(1 - u, 1.1) * (0.58 * Math.Sin(Math.Tau * (95 - 62 * u) * t) + 0.44 * NextNoise() + 0.16 * Math.Sin(Math.Tau * (310 - 180 * u) * t));
+                    break;
+                case SandboxSfx.WarpLaunch:
+                    sample = env * (0.30 * Math.Sin(Math.Tau * (240 + 780 * u * u) * t) + 0.16 * Math.Sin(Math.Tau * (480 + 520 * u) * t));
+                    break;
+                case SandboxSfx.SpaceImpact:
+                    sample = Math.Pow(1 - u, 1.35) * (0.54 * Math.Sin(Math.Tau * (115 - 70 * u) * t) + 0.38 * NextNoise());
+                    break;
+                case SandboxSfx.DysonChime:
+                    double dNote = u < 0.35 ? 523.25 : u < 0.7 ? 659.25 : 783.99;
+                    sample = env * (0.26 * Math.Sin(Math.Tau * dNote * t) + 0.20 * Math.Sin(Math.Tau * dNote * 1.5 * t) + 0.14 * Math.Sin(Math.Tau * dNote * 2.0 * t));
                     break;
             }
             buf[i] = Math.Clamp(sample, -0.95, 0.95);

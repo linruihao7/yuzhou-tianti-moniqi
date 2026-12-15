@@ -97,6 +97,14 @@ public sealed partial class SandboxMain : Control
             return;
         }
 
+        int demoIdx = Array.IndexOf(args, "--sandbox-demo");
+        if (demoIdx >= 0 && demoIdx + 1 < args.Length)
+        {
+            _automatedMode = true;
+            StartDemoClip(int.Parse(args[demoIdx + 1]));
+            return;
+        }
+
         int shotIdx = Array.IndexOf(args, "--sandbox-shots");
         if (shotIdx >= 0 && shotIdx + 1 < args.Length)
         {
@@ -141,6 +149,12 @@ public sealed partial class SandboxMain : Control
     {
         float dt = Math.Min((float)delta, 0.05f);
         _clock += dt;
+
+        if (_automatedMode && _demoClip > 0)
+        {
+            AdvanceDemoClip();
+            return;
+        }
 
         if (_automatedMode && !string.IsNullOrEmpty(_shotDir))
         {

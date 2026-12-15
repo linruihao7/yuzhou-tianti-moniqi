@@ -45,7 +45,9 @@ public sealed partial class SandboxAudio : Node
 
     public override void _Ready()
     {
-        bool silentRun = AudioServer.GetDriverName() == "Dummy" || OS.GetCmdlineUserArgs().Length > 0;
+        var uargs = OS.GetCmdlineUserArgs();
+        bool demoMode = Array.IndexOf(uargs, "--sandbox-demo") >= 0;
+        bool silentRun = !demoMode && (AudioServer.GetDriverName() == "Dummy" || uargs.Length > 0);
         Enabled = !silentRun;
 
         for (int i = 0; i < VoiceCount; i++)

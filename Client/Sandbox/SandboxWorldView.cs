@@ -224,7 +224,7 @@ public sealed partial class SandboxWorldView : Node2D
                 case SandboxEventKind.InspirePulse:
                     _rings.Add(new ShockRing { Pos = wp, MaxRadius = 30f, Life = 0.7f, MaxLife = 0.7f, Col = new Color("66e8ff") });
                     SpawnBurst(wp, 18, new Color("66e8ff"), new Color("c996ff"), 26f, 0.8f, -18f);
-                    if (!string.IsNullOrEmpty(ev.Label)) AddPop(wp + new Vector2(0, -10), ev.Label, new Color("96f2ff"), 2.0f);
+                    if (!string.IsNullOrEmpty(ev.Label)) AddPop(wp + new Vector2(0, -10), LocalizeLabel(ev.Label), new Color("96f2ff"), 2.0f);
                     audio.Play(SandboxSfx.Spark, 0.08f, 0.15);
                     break;
 

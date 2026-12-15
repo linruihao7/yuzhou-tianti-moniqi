@@ -9,9 +9,9 @@ using Godot;
 namespace Cosmos.Client.Sandbox;
 
 /// <summary>
-/// Root Godot 4 entry scene for the WorldBox-style Cosmic Sandbox (Phase 1).
+/// Root Godot 4 entry scene for the WorldBox-style Cosmic Sandbox (Phase 2).
 /// Connects the pure C# Cosmos.Core.Sandbox simulation with the dynamic pixel
-/// terrain renderer, entity/VFX view, procedural SFX, and warm pixel Game UI.
+/// terrain renderer, multi-kingdom war/ascension view, procedural SFX, and warm pixel Game UI.
 /// </summary>
 public sealed partial class SandboxMain : Control
 {
@@ -84,6 +84,7 @@ public sealed partial class SandboxMain : Control
         };
         _hud.SetAnchorsPreset(LayoutPreset.FullRect);
         AddChild(_hud);
+        _view.OnGlobalAnnouncement = _hud.Announce;
 
         GenerateWorld(_seed, MapTemplate.Continents, showWelcome: true);
         ResetCameraToFit();
@@ -120,6 +121,7 @@ public sealed partial class SandboxMain : Control
         _hud.CameraFollowingUnit = false;
         _hud.ShowWelcome = showWelcome;
         _hud.ShowGeneratorPopup = false;
+        _hud.ShowKingdomLedger = false;
         _view.SelectedSettlementId = 0;
         _view.SelectedUnitId = 0;
     }
@@ -300,6 +302,26 @@ public sealed partial class SandboxMain : Control
             case GodPower.FertileBloom:
                 _audio.Play(SandboxSfx.UiPop, 0.14f, 0.09);
                 break;
+            case GodPower.SpawnArmy:
+            case GodPower.TriggerWar:
+                _audio.Play(SandboxSfx.WarHorn, 0.10f, 0.22);
+                break;
+            case GodPower.EnforcePeace:
+                _audio.Play(SandboxSfx.PeaceChime, 0.10f, 0.22);
+                break;
+            case GodPower.InciteRebellion:
+                _audio.Play(SandboxSfx.RebellionDrum, 0.10f, 0.22);
+                break;
+            case GodPower.RageCurse:
+                _audio.Play(SandboxSfx.BattleClash, 0.12f, 0.12);
+                break;
+            case GodPower.SeedMechanical:
+            case GodPower.SeedPsionic:
+            case GodPower.SeedGenetic:
+            case GodPower.SeedDigital:
+            case GodPower.SeedEcological:
+                _audio.Play(SandboxSfx.AscensionFanfare, 0.08f, 0.28);
+                break;
         }
     }
 
@@ -416,8 +438,12 @@ public sealed partial class SandboxMain : Control
                 _hud.HideChrome = !_hud.HideChrome;
                 _audio.Play(SandboxSfx.UiClick);
                 break;
+            case Key.L:
+                HandleHudAction("act:ledger");
+                break;
             case Key.Escape:
                 if (_hud.ShowGeneratorPopup) _hud.ShowGeneratorPopup = false;
+                else if (_hud.ShowKingdomLedger) _hud.ShowKingdomLedger = false;
                 else if (_hud.ShowWelcome) _hud.ShowWelcome = false;
                 else HandleHudAction("act:inspect");
                 break;
@@ -513,6 +539,75 @@ public sealed partial class SandboxMain : Control
             _hud.Toast("新星球已诞生！拿起画笔自由改造吧");
             return;
         }
+        if (id.StartsWith("dip:war:"))
+        {
+            ushort kid = ushort.Parse(id[8..]);
+            var k = _world.GetKingdom(kid);
+            var cap = _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == kid && s.IsCapital)
+                ?? _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == kid);
+            SandboxKingdom? target = null;
+            float bestD = float.MaxValue;
+            foreach (var other in _world.Kingdoms)
+            {
+                if (!other.Alive || other.Id == kid || _world.AreAtWar(kid, other.Id)) continue;
+                var oCap = _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == other.Id);
+                float d = cap != null && oCap != null
+                    ? (cap.CenterX - oCap.CenterX) * (cap.CenterX - oCap.CenterX) + (cap.CenterY - oCap.CenterY) * (cap.CenterY - oCap.CenterY)
+                    : other.Id;
+                if (d < bestD) { bestD = d; target = other; }
+            }
+            if (k != null && target != null && _world.DeclareWar(kid, target.Id))
+            {
+                _audio.Play(SandboxSfx.WarHorn);
+                _hud.Toast($"⚔ {k.Name} 已向 {target.Name} 宣战！");
+            }
+            else _hud.Toast("目前没有可宣战的新邻国");
+            return;
+        }
+        if (id.StartsWith("dip:peace:"))
+        {
+            ushort kid = ushort.Parse(id[10..]);
+            var enemies = _world.GetEnemies(kid).ToArray();
+            int ended = 0;
+            foreach (var eid in enemies)
+                if (_world.MakePeace(kid, eid)) ended++;
+            if (ended > 0)
+            {
+                _audio.Play(SandboxSfx.PeaceChime);
+                _hud.Toast($"🕊 已强制终止 {ended} 场战争！");
+            }
+            else _hud.Toast("该王国目前处于和平状态");
+            return;
+        }
+        if (id.StartsWith("dip:rebel:"))
+        {
+            ushort cid = ushort.Parse(id[10..]);
+            if (_world.TriggerCityRebellion(cid))
+            {
+                _audio.Play(SandboxSfx.RebellionDrum);
+                _hud.Toast("🔥 城池独立叛乱爆发，内战打响！");
+            }
+            else _hud.Toast("该城暂无法独立（需人口≥6或所属王国拥有多座城池）");
+            return;
+        }
+        if (id.StartsWith("focusk:"))
+        {
+            ushort kid = ushort.Parse(id[7..]);
+            var city = _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == kid && s.IsCapital)
+                ?? _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == kid);
+            if (city != null)
+            {
+                _camCenter = new Vector2((city.CenterX + 0.5f) * S, (city.CenterY + 0.5f) * S);
+                _targetZoom = Math.Max(_targetZoom, 2.5f);
+                _hud.InspectedSettlement = city;
+                _hud.InspectedUnit = null;
+                _hud.CameraFollowingUnit = false;
+                _view.SelectedSettlementId = city.Id;
+                _view.SelectedUnitId = 0;
+                _hud.ShowKingdomLedger = false;
+            }
+            return;
+        }
 
         switch (id)
         {
@@ -526,6 +621,14 @@ public sealed partial class SandboxMain : Control
                 break;
             case "act:inspect":
                 _hud.InspectMode = !_hud.InspectMode;
+                break;
+            case "act:ledger":
+                _hud.ShowKingdomLedger = !_hud.ShowKingdomLedger;
+                if (_hud.ShowKingdomLedger)
+                {
+                    _hud.ShowWelcome = false;
+                    _hud.ShowGeneratorPopup = false;
+                }
                 break;
             case "act:territory":
                 _hud.ShowTerritory = !_hud.ShowTerritory;
@@ -567,22 +670,38 @@ public sealed partial class SandboxMain : Control
     private void RunHeadlessVerification()
     {
         GenerateWorld(20261215, MapTemplate.Continents, showWelcome: false);
-        _world.ApplyBrush(GodPower.RaiseLand, 128, 80, 8, false);
-        _world.ApplyBrush(GodPower.SpawnTribe, 128, 80, 3, false);
-        _world.ApplyBrush(GodPower.Volcano, 150, 80, 4, false);
-        _world.ApplyBrush(GodPower.Meteor, 100, 80, 5, false);
-        _world.ApplyBrush(GodPower.RainCloud, 120, 75, 6, false);
-        for (int i = 0; i < 60; i++)
+        var p1 = FindLandNear(74, 72);
+        var p2 = FindLandNear(182, 82);
+        _world.ApplyBrush(GodPower.SpawnTribe, p1.X, p1.Y, 3, false);
+        _world.ApplyBrush(GodPower.SpawnTribe, p2.X, p2.Y, 3, false);
+        _world.ApplyBrush(GodPower.SeedMechanical, p1.X, p1.Y, 8, false);
+        _world.ApplyBrush(GodPower.SeedPsionic, p2.X, p2.Y, 8, false);
+        _world.ApplyBrush(GodPower.InspireSpark, p1.X, p1.Y, 8, false);
+        _world.ApplyBrush(GodPower.SpawnArmy, p1.X, p1.Y, 6, false);
+        _world.ApplyBrush(GodPower.SpawnArmy, p2.X, p2.Y, 6, false);
+        _world.ApplyBrush(GodPower.TriggerWar, p1.X, p1.Y, 12, false);
+        for (int i = 0; i < 80; i++)
         {
-            _world.StepSimulation(0.1f);
+            _world.StepSimulation(0.15f);
             _eventBuf.Clear();
             _world.DrainEvents(_eventBuf);
             _view.ConsumeEvents(_eventBuf, _audio);
         }
         _terrain.Sync(_world, 3.0f);
         var st = _world.GetStats();
-        GD.Print($"SANDBOX_CLIENT_OK tribes={st.ActiveTribes} humans={st.TotalHumans} buildings={st.TotalBuildings} volcanoes={st.ActiveVolcanoes} clouds={st.ActiveClouds}");
+        GD.Print($"SANDBOX_CLIENT_OK kingdoms={st.ActiveKingdoms} cities={st.ActiveTribes} humans={st.TotalHumans} soldiers={st.TotalSoldiers} wars={st.ActiveWars} ships={st.ActiveShips} maxEra={st.MaxEra}");
         GetTree().Quit(0);
+    }
+
+    private void StepShowcaseTicks(int count, float simDt = 0.20f, float visDt = 0.03f)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            _world.StepSimulation(simDt);
+            _eventBuf.Clear();
+            if (_world.DrainEvents(_eventBuf) > 0) _view.ConsumeEvents(_eventBuf, _audio);
+            _view.TickVisuals(visDt);
+        }
     }
 
     private void AdvanceShotShowcase()
@@ -590,112 +709,204 @@ public sealed partial class SandboxMain : Control
         _shotStep++;
         if (_shotStep == 1)
         {
-            GenerateWorld(20261215, MapTemplate.Continents, showWelcome: true);
+            // Shot 1: Multi-kingdom world overview + Kingdom Leaderboard + Kingdom Dock
+            GenerateWorld(20261215, MapTemplate.Continents, showWelcome: false);
             ResetCameraToFit();
-            for (int i = 0; i < 30; i++) _world.StepSimulation(0.15f);
-            _terrain.Sync(_world, 1.0f);
-            _view.TickVisuals(0.05f);
+
+            // Seed two more kingdoms for a rich 4-kingdom geopolitical map across both continents
+            var p3 = FindLandFarFromCities(64, 118, 22);
+            var p4 = FindLandFarFromCities(190, 44, 22);
+            _world.ApplyBrush(GodPower.SpawnTribe, p3.X, p3.Y, 3, false);
+            _world.ApplyBrush(GodPower.SpawnTribe, p4.X, p4.Y, 3, false);
+
+            var aliveCities = _world.Settlements.Where(s => s.Alive).ToList();
+            GodPower[] seeds = [GodPower.SeedMechanical, GodPower.SeedPsionic, GodPower.SeedGenetic, GodPower.SeedDigital];
+            for (int i = 0; i < aliveCities.Count && i < seeds.Length; i++)
+            {
+                var c = aliveCities[i];
+                _world.ApplyBrush(GodPower.PlantForest, c.CenterX + 6, c.CenterY + 3, 5, false);
+                _world.ApplyBrush(GodPower.SprinkleOre, c.CenterX - 5, c.CenterY + 2, 4, false);
+                _world.ApplyBrush(seeds[i], c.CenterX, c.CenterY, 8, false);
+                _world.ApplyBrush(GodPower.InspireSpark, c.CenterX, c.CenterY, 8, false);
+                _world.ApplyBrush(GodPower.SpawnSettlers, c.CenterX, c.CenterY, 4, false);
+            }
+
+            StepShowcaseTicks(55, 0.25f, 0.03f);
+            _hud.ShowKingdomLedger = true;
+            _hud.ActiveCategory = 2;
+            _hud.SelectedPower = GodPower.TriggerWar;
+            _hud.BrushSizeIndex = 2;
+            _terrain.Sync(_world, 2.0f);
             _hud.Tick(0.05f);
             ApplyCameraTransform();
             return;
         }
         if (_shotStep == 4)
         {
-            SaveShot("01-开局与新UI.png");
-            // Shot 2: Dismiss welcome, open Disaster tab, sculpt lava + volcano + obsidian reaction
-            _hud.ShowWelcome = false;
-            _hud.ActiveCategory = 4;
-            _hud.SelectedPower = GodPower.Volcano;
-            _hud.BrushSizeIndex = 2;
-            var landPt = FindLandNear(140, 82);
-            _world.ApplyBrush(GodPower.Volcano, landPt.X, landPt.Y, 5, false);
-            _world.ApplyBrush(GodPower.PaintLava, landPt.X + 8, landPt.Y + 4, 4, false);
-            _world.ApplyBrush(GodPower.LowerLand, landPt.X + 12, landPt.Y + 4, 4, false);
-            _world.ApplyBrush(GodPower.PaintLava, landPt.X + 11, landPt.Y + 4, 3, false);
-            for (int i = 0; i < 24; i++)
+            SaveShot("01-多国格局与王国风云榜.png");
+
+            // Shot 2: Zoomed-in Ascended Era 7 Capital (Monolith + Space Launchpad + Mechs) + Miracle Dock
+            _hud.ShowKingdomLedger = false;
+            _hud.ActiveCategory = 5;
+            _hud.SelectedPower = GodPower.SeedMechanical;
+            var mechK = _world.Kingdoms.FirstOrDefault(k => k.Alive && k.Path == AscensionPath.Mechanical)
+                ?? _world.Kingdoms.FirstOrDefault(k => k.Alive);
+            var cap = mechK != null
+                ? _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == mechK.Id && s.IsCapital)
+                  ?? _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == mechK.Id)
+                : _world.Settlements.FirstOrDefault(s => s.Alive);
+
+            if (cap != null)
             {
-                _world.StepSimulation(0.25f);
-                _eventBuf.Clear();
-                if (_world.DrainEvents(_eventBuf) > 0) _view.ConsumeEvents(_eventBuf, _audio);
-                _view.TickVisuals(0.04f);
+                // Push capital all the way to Era 7 so Monolith + Rocket Launchpad + Factories appear
+                for (int k = 0; k < 10; k++)
+                {
+                    _world.ApplyBrush(GodPower.InspireSpark, cap.CenterX, cap.CenterY, 9, false);
+                    _world.ApplyBrush(GodPower.SprinkleOre, cap.CenterX + 4, cap.CenterY - 3, 4, false);
+                    StepShowcaseTicks(12, 0.30f, 0.02f);
+                }
+                _world.ApplyBrush(GodPower.SpawnArmy, cap.CenterX + 3, cap.CenterY + 2, 5, false);
+                StepShowcaseTicks(28, 0.20f, 0.02f);
+
+                _camCenter = new Vector2((cap.CenterX + 2) * S, (cap.CenterY + 1) * S);
+                _camZoom = _targetZoom = 3.35f;
             }
-            _camCenter = new Vector2((landPt.X + 4) * S, landPt.Y * S);
-            _camZoom = _targetZoom = 2.6f;
-            _terrain.Sync(_world, 3.0f);
+            _terrain.Sync(_world, 5.0f);
             _hud.Tick(0.05f);
             ApplyCameraTransform();
             return;
         }
         if (_shotStep == 8)
         {
-            SaveShot("02-火山岩浆与黑曜石.png");
-            // Shot 3: Meteor strike + lightning + drifting raincloud
-            _hud.ActiveCategory = 4;
-            _hud.SelectedPower = GodPower.Meteor;
-            var target = FindLandNear(92, 76);
-            _world.ApplyBrush(GodPower.Meteor, target.X, target.Y, 6, false);
-            for (int i = 0; i < 12; i++)
+            SaveShot("02-六大飞升城池与太空发射台.png");
+
+            // Shot 3: Active Land/Sea War with Mechs vs Psions, Projectiles, Crossed Swords, Announcement Ribbon
+            _hud.ActiveCategory = 2;
+            _hud.SelectedPower = GodPower.SpawnArmy;
+            var kList = _world.Kingdoms.Where(k => k.Alive).ToList();
+            if (kList.Count >= 2)
             {
-                _world.StepSimulation(0.06f);
-                _eventBuf.Clear();
-                if (_world.DrainEvents(_eventBuf) > 0) _view.ConsumeEvents(_eventBuf, _audio);
-                _view.TickVisuals(0.02f);
+                var k1 = kList[0];
+                var k2 = kList[1];
+                var c1 = _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == k1.Id);
+                var c2 = _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == k2.Id);
+                if (c1 != null && c2 != null)
+                {
+                    // Ensure k2 is also ascended Psionic with high tech for dramatic laser vs psionic clash
+                    for (int k = 0; k < 5; k++)
+                    {
+                        _world.ApplyBrush(GodPower.InspireSpark, c2.CenterX, c2.CenterY, 9, false);
+                        StepShowcaseTicks(6, 0.25f, 0.02f);
+                    }
+                    _world.DeclareWar(k1.Id, k2.Id);
+                    // Drop rival armies close to a shared frontier so combat, lasers & violet bolts ignite immediately
+                    int midX = (c1.CenterX + c2.CenterX) / 2;
+                    int midY = (c1.CenterY + c2.CenterY) / 2;
+                    var battleLand = FindLandNear(c2.CenterX - 6, c2.CenterY);
+                    _world.ApplyBrush(GodPower.SpawnArmy, c1.CenterX, c1.CenterY, 6, false);
+                    _world.ApplyBrush(GodPower.SpawnArmy, c2.CenterX, c2.CenterY, 6, false);
+                    // Also trigger a second nearby war between two same-continent kingdoms if available
+                    if (kList.Count >= 3)
+                    {
+                        var k3 = kList[2];
+                        var c3 = _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == k3.Id);
+                        if (c3 != null)
+                        {
+                            _world.DeclareWar(k1.Id, k3.Id);
+                            _world.ApplyBrush(GodPower.SpawnArmy, c3.CenterX, c3.CenterY, 6, false);
+                            battleLand = FindLandNear((c1.CenterX + c3.CenterX) / 2, (c1.CenterY + c3.CenterY) / 2);
+                        }
+                    }
+
+                    // Advance until battle hotspots or projectiles erupt
+                    for (int round = 0; round < 30; round++)
+                    {
+                        StepShowcaseTicks(4, 0.20f, 0.02f);
+                        if (_world.BattleHotspots.Count > 0 && _world.Projectiles.Count > 0) break;
+                    }
+                    _hud.Announce($"⚔ {k1.Name} 与多国爆发海陆大战！", new Color("ff5c47"));
+
+                    Vector2 focusTile;
+                    if (_world.BattleHotspots.Count > 0)
+                    {
+                        var h = _world.BattleHotspots[0];
+                        focusTile = new Vector2(h.X, h.Y);
+                    }
+                    else
+                    {
+                        focusTile = new Vector2(battleLand.X, battleLand.Y);
+                    }
+                    _camCenter = focusTile * S;
+                    _camZoom = _targetZoom = 2.65f;
+                }
             }
-            _world.ApplyBrush(GodPower.Lightning, target.X + 10, target.Y - 4, 3, false);
-            _world.ApplyBrush(GodPower.RainCloud, target.X - 10, target.Y - 6, 7, false);
-            _world.ApplyBrush(GodPower.Meteor, target.X + 16, target.Y + 8, 5, false);
-            _world.StepSimulation(0.18f);
-            _eventBuf.Clear();
-            if (_world.DrainEvents(_eventBuf) > 0) _view.ConsumeEvents(_eventBuf, _audio);
-            _view.TickVisuals(0.02f);
-            _camCenter = new Vector2((target.X + 3) * S, target.Y * S);
-            _camZoom = _targetZoom = 2.45f;
-            _terrain.Sync(_world, 4.5f);
+            _terrain.Sync(_world, 8.5f);
             _hud.Tick(0.05f);
             ApplyCameraTransform();
             return;
         }
         if (_shotStep == 12)
         {
-            SaveShot("03-陨石雷电与雨云.png");
-            // Shot 4: Cozy zoomed-in tribe village + parchment inspect card + Miracle tab
+            SaveShot("03-海陆大战与机甲灵能交锋.png");
+
+            // Shot 4: Rebellion + Upgraded Kingdom Parchment Inspect Card with Diplomacy Actions
             _hud.ActiveCategory = 2;
-            _hud.SelectedPower = GodPower.SpawnTribe;
-            var tribe = _world.Settlements.FirstOrDefault(s => s.Alive);
-            if (tribe == null)
+            _hud.SelectedPower = GodPower.InciteRebellion;
+            var targetCity = _world.Settlements
+                .Where(s => s.Alive)
+                .OrderByDescending(s => s.Population)
+                .FirstOrDefault();
+
+            if (targetCity != null)
             {
-                var pt = FindLandNear(128, 80);
-                _world.ApplyBrush(GodPower.SpawnTribe, pt.X, pt.Y, 3, false);
-                tribe = _world.Settlements.FirstOrDefault(s => s.Alive);
+                _world.ApplyBrush(GodPower.SpawnSettlers, targetCity.CenterX, targetCity.CenterY, 4, false);
+                StepShowcaseTicks(6, 0.15f, 0.02f);
+                _world.TriggerCityRebellion(targetCity.Id);
+                StepShowcaseTicks(14, 0.20f, 0.02f);
+
+                // Select the newly born rebel kingdom's capital (or largest alive city) for the inspect card
+                var newestK = _world.Kingdoms.LastOrDefault(k => k.Alive);
+                var inspect = (newestK != null
+                    ? _world.Settlements.FirstOrDefault(s => s.Alive && s.KingdomId == newestK.Id)
+                    : null) ?? targetCity;
+                _hud.InspectedSettlement = inspect;
+                _hud.InspectedUnit = null;
+                _view.SelectedSettlementId = inspect.Id;
+                _camCenter = new Vector2((inspect.CenterX + 4) * S, (inspect.CenterY + 1) * S);
+                _camZoom = _targetZoom = 3.15f;
             }
-            if (tribe != null)
-            {
-                _world.ApplyBrush(GodPower.InspireSpark, tribe.CenterX, tribe.CenterY, 6, false);
-                _world.ApplyBrush(GodPower.BlessUnit, tribe.CenterX, tribe.CenterY, 8, false);
-                _world.ApplyBrush(GodPower.SpawnHerbivore, tribe.CenterX + 11, tribe.CenterY + 5, 4, false);
-                for (int i = 0; i < 65; i++)
-                {
-                    _world.StepSimulation(0.25f);
-                    _eventBuf.Clear();
-                    if (_world.DrainEvents(_eventBuf) > 0) _view.ConsumeEvents(_eventBuf, _audio);
-                    _view.TickVisuals(0.03f);
-                }
-                _hud.InspectedSettlement = tribe;
-                _view.SelectedSettlementId = tribe.Id;
-                _camCenter = new Vector2((tribe.CenterX + 4) * S, (tribe.CenterY + 1) * S);
-                _camZoom = _targetZoom = 3.6f;
-            }
-            _terrain.Sync(_world, 8.0f);
+            _terrain.Sync(_world, 11.0f);
             _hud.Tick(0.05f);
             ApplyCameraTransform();
             return;
         }
         if (_shotStep == 16)
         {
-            SaveShot("04-部落近景与羊皮纸信息卡.png");
+            SaveShot("04-独立叛乱与王国信息卡.png");
             GD.Print("SANDBOX_SHOTS_OK");
             GetTree().Quit(0);
         }
+    }
+
+    private Vector2I FindLandFarFromCities(int sx, int sy, int minDist)
+    {
+        int minD2 = minDist * minDist;
+        for (int r = 0; r < 70; r++)
+        for (int dy = -r; dy <= r; dy++)
+        for (int dx = -r; dx <= r; dx++)
+        {
+            int x = sx + dx, y = sy + dy;
+            if (!_world.InBounds(x, y) || !_world.GetTile(x, y).IsWalkable) continue;
+            bool ok = true;
+            foreach (var s in _world.Settlements)
+            {
+                if (!s.Alive) continue;
+                int d2 = (s.CenterX - x) * (s.CenterX - x) + (s.CenterY - y) * (s.CenterY - y);
+                if (d2 < minD2) { ok = false; break; }
+            }
+            if (ok) return new Vector2I(x, y);
+        }
+        return FindLandNear(sx, sy);
     }
 
     private Vector2I FindLandNear(int sx, int sy)

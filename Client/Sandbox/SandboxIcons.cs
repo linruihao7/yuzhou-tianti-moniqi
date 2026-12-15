@@ -1,31 +1,57 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Cosmos.Core.Sandbox;
 using Godot;
 
 namespace Cosmos.Client.Sandbox;
 
 /// <summary>
-/// Hand-crafted procedural 16x16 crisp pixel-art icons so every button in the
-/// game UI looks like a colorful, tactile sandbox game rather than CAD wireframes.
+/// Hand-crafted procedural 16x16 crisp pixel-art icons, plus optional external PNG override
+/// support (drop Aseprite-exported PNGs into Art/Sandbox/icons/ to customize any icon).
 /// </summary>
 public static class SandboxIcons
 {
     private const int Sz = 16;
     private static readonly Dictionary<string, ImageTexture> Cache = new();
 
-    public static ImageTexture ForPower(GodPower power) => Get("p_" + (int)power, g => DrawPower(g, power));
-    public static ImageTexture ForCategory(int cat) => Get("c_" + cat, g => DrawCategory(g, cat));
-    public static ImageTexture ForAction(string key) => Get("a_" + key, g => DrawAction(g, key));
+    public static ImageTexture ForPower(GodPower power) =>
+        Get("p_" + (int)power, $"power_{power.ToString().ToLowerInvariant()}.png", g => DrawPower(g, power));
+    public static ImageTexture ForCategory(int cat) =>
+        Get("c_" + cat, $"cat_{cat}.png", g => DrawCategory(g, cat));
+    public static ImageTexture ForAction(string key) =>
+        Get("a_" + key, $"act_{key}.png", g => DrawAction(g, key));
 
-    private static ImageTexture Get(string key, Action<Px> paint)
+    private static ImageTexture Get(string key, string overrideFile, Action<Px> paint)
     {
         if (Cache.TryGetValue(key, out var tex)) return tex;
+        if (TryLoadCustomPng(overrideFile) is { } custom)
+        {
+            Cache[key] = custom;
+            return custom;
+        }
         var px = new Px(Sz, Sz);
         paint(px);
         tex = px.ToTexture();
         Cache[key] = tex;
         return tex;
+    }
+
+    private static ImageTexture? TryLoadCustomPng(string fileName)
+    {
+        string[] candidates =
+        [
+            Path.Combine(OS.GetExecutablePath().GetBaseDir(), "Art", "Sandbox", "icons", fileName),
+            ProjectSettings.GlobalizePath("res://../Art/Sandbox/icons/" + fileName),
+            ProjectSettings.GlobalizePath("res://Sandbox/icons/" + fileName)
+        ];
+        foreach (string path in candidates)
+        {
+            if (!File.Exists(path)) continue;
+            var img = new Image();
+            if (img.Load(path) == Error.Ok) return ImageTexture.CreateFromImage(img);
+        }
+        return null;
     }
 
     private sealed class Px(int w, int h)
@@ -169,6 +195,19 @@ public static class SandboxIcons
                 g.Rect(11, 5, 2, 5, 0xFFCA3DFF);
                 g.Set(4, 10, 0xE84848FF); g.Set(8, 10, 0x57E0FFFF); g.Set(12, 10, 0xE84848FF);
                 g.Outline(Ink);
+                break;
+            case "ledger":
+                // Warm scroll with kingdom flag bars
+                g.Rect(3, 2, 10, 12, 0xF5E3BDFF);
+                g.Rect(2, 2, 12, 2, 0xCFA468FF);
+                g.Rect(2, 12, 12, 2, 0xCFA468FF);
+                g.Rect(5, 5, 2, 2, 0xE8483EFF); g.Rect(8, 5, 4, 1, 0x6E482BFF);
+                g.Rect(5, 8, 2, 2, 0x3B8EF5FF); g.Rect(8, 8, 4, 1, 0x6E482BFF);
+                g.Rect(5, 10, 6, 1, 0x8A623DFF);
+                g.Outline(Ink);
+                break;
+            case "swords":
+                DrawPower(g, GodPower.TriggerWar);
                 break;
             default:
                 g.Disc(8f, 8f, 5f, 0xFFD57AFF);
@@ -422,6 +461,113 @@ public static class SandboxIcons
                 g.Disc(8f, 8f, 3.0f, 0x8CF2FFFF);
                 g.Disc(8f, 8f, 1.5f, 0xFFFFFFFF);
                 g.Outline(0x102238FF);
+                break;
+
+            case GodPower.TriggerWar:
+                // Crossed steel swords with fiery crimson aura
+                g.Line(3, 3, 12, 12, 0xE2EAF2FF);
+                g.Line(4, 3, 12, 11, 0xFFFFFFFF);
+                g.Line(12, 3, 3, 12, 0xC8D4E0FF);
+                g.Line(11, 3, 3, 11, 0xF5FAFFFF);
+                g.Rect(3, 10, 3, 2, 0xE8A838FF);
+                g.Rect(10, 10, 3, 2, 0xE8A838FF);
+                g.Set(2, 13, 0xE8483EFF); g.Set(13, 13, 0xE8483EFF);
+                g.Outline(Ink);
+                break;
+
+            case GodPower.EnforcePeace:
+                // Radiant white peace dove & emerald olive branch
+                g.Disc(7.5f, 8.5f, 3.6f, 0xFFFFFFFF);
+                g.Rect(4, 5, 5, 3, 0xE6F4FFFF);
+                g.Rect(9, 4, 4, 3, 0xFFFFFFFF);
+                g.Set(13, 5, 0xFFB838FF); // beak
+                g.Line(4, 12, 12, 11, 0x4CD964FF);
+                g.Set(6, 11, 0x7CF58EFF); g.Set(10, 10, 0x7CF58EFF);
+                g.Outline(0x1B364FFF);
+                break;
+
+            case GodPower.InciteRebellion:
+                // Burning rebel banner torn in crimson & gold
+                g.Line(4, 2, 4, 14, 0xD9B37AFF);
+                g.Rect(5, 3, 8, 6, 0xE83B3BFF);
+                g.Rect(6, 4, 6, 4, 0xFF6B35FF);
+                g.Set(12, 5, 0x26170DFF); // jagged tear
+                g.Line(7, 4, 9, 7, 0xFFE65EFF); // lightning emblem
+                g.Set(11, 2, 0xFFE65EFF); g.Set(13, 3, 0xFF8C26FF);
+                g.Outline(Ink);
+                break;
+
+            case GodPower.RageCurse:
+                // Furious glowing crimson skull/wrath mask
+                g.Disc(8f, 7.5f, 4.8f, 0xD92B2BFF);
+                g.Rect(5, 10, 6, 3, 0xB81D1DFF);
+                g.Line(5, 6, 7, 7, 0xFFF266FF);
+                g.Line(11, 6, 9, 7, 0xFFF266FF);
+                g.Set(6, 11, 0xFFE6D4FF); g.Set(8, 11, 0xFFE6D4FF); g.Set(10, 11, 0xFFE6D4FF);
+                g.Outline(0x2B0909FF);
+                break;
+
+            case GodPower.SpawnArmy:
+                // Plumed knight helm + shield
+                g.Rect(5, 5, 6, 7, 0xB4C0CEFF);
+                g.Rect(6, 6, 4, 5, 0xDDE6F0FF);
+                g.Rect(6, 8, 4, 1, 0x26170DFF); // visor slit
+                g.Rect(6, 2, 4, 3, 0xE8483EFF); // red crest plume
+                g.Rect(10, 8, 4, 5, 0xF0BA38FF); // gold shield
+                g.Outline(Ink);
+                break;
+
+            case GodPower.SeedMechanical:
+                // Glowing steel & amber cybernetic gear
+                g.Disc(8f, 8f, 5.2f, 0x9AA6B8FF);
+                g.Rect(7, 1, 2, 14, 0xB8C4D4FF);
+                g.Rect(1, 7, 14, 2, 0xB8C4D4FF);
+                g.Disc(8f, 8f, 3.2f, 0x3A4554FF);
+                g.Disc(8f, 8f, 1.8f, 0xFF9C2BFF);
+                g.Set(8, 8, 0xFFF49CFF);
+                g.Outline(0x1B222EFF);
+                break;
+
+            case GodPower.SeedPsionic:
+                // Levitating radiant violet psi-crystal
+                g.Line(8, 2, 8, 13, 0xE6A8FFFF);
+                g.Rect(6, 4, 4, 8, 0xB85CFFFF);
+                g.Rect(5, 6, 6, 4, 0x9938F0FF);
+                g.Rect(7, 5, 2, 6, 0xF8DBFFFF);
+                g.Set(3, 4, 0xD982FFFF); g.Set(13, 11, 0xD982FFFF);
+                g.Outline(0x220D3BFF);
+                break;
+
+            case GodPower.SeedGenetic:
+                // Glowing emerald & magenta DNA double helix
+                g.Line(4, 3, 11, 13, 0x4CE86BFF);
+                g.Line(11, 3, 4, 13, 0xFF5CA8FF);
+                g.Line(5, 5, 10, 5, 0xA8FFB8FF);
+                g.Line(5, 10, 10, 10, 0xFFA8D6FF);
+                g.Set(7, 8, 0xFFFFFFFF); g.Set(8, 8, 0xFFFFFFFF);
+                g.Outline(0x132E1CFF);
+                break;
+
+            case GodPower.SeedDigital:
+                // Neon cyan neural microchip
+                g.Rect(4, 4, 8, 8, 0x1D3654FF);
+                g.Rect(5, 5, 6, 6, 0x3CE0FFFF);
+                g.Rect(6, 6, 4, 4, 0x0E1F38FF);
+                g.Rect(7, 7, 2, 2, 0xF0FFFFFF);
+                g.Line(6, 2, 6, 4, 0x5CE8FFFF); g.Line(10, 2, 10, 4, 0x5CE8FFFF);
+                g.Line(6, 12, 6, 14, 0x5CE8FFFF); g.Line(10, 12, 10, 14, 0x5CE8FFFF);
+                g.Line(2, 6, 4, 6, 0x5CE8FFFF); g.Line(12, 10, 14, 10, 0x5CE8FFFF);
+                g.Outline(0x0B1526FF);
+                break;
+
+            case GodPower.SeedEcological:
+                // Radiant emerald world-tree leaf emblem
+                g.Disc(8f, 7f, 4.6f, 0x34C759FF);
+                g.Disc(7.2f, 6.2f, 2.5f, 0x8CF576FF);
+                g.Line(8, 4, 8, 14, 0xFFF2A6FF);
+                g.Line(8, 8, 5, 6, 0xD4FFB8FF);
+                g.Line(8, 9, 11, 7, 0xD4FFB8FF);
+                g.Outline(0x13331CFF);
                 break;
         }
     }

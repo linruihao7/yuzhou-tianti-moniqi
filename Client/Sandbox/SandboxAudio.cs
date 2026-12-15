@@ -19,7 +19,13 @@ public enum SandboxSfx
     TribeFounded,
     Plague,
     Spark,
-    Quake
+    Quake,
+    WarHorn,
+    PeaceChime,
+    RebellionDrum,
+    AscensionFanfare,
+    ShipBell,
+    BattleClash
 }
 
 /// <summary>
@@ -86,6 +92,12 @@ public sealed partial class SandboxAudio : Node
             SandboxSfx.TribeFounded => 0.52,
             SandboxSfx.Plague => 0.28,
             SandboxSfx.Spark => 0.36,
+            SandboxSfx.WarHorn => 0.62,
+            SandboxSfx.PeaceChime => 0.48,
+            SandboxSfx.RebellionDrum => 0.45,
+            SandboxSfx.AscensionFanfare => 0.68,
+            SandboxSfx.ShipBell => 0.34,
+            SandboxSfx.BattleClash => 0.14,
             _ => 0.35
         };
 
@@ -149,6 +161,26 @@ public sealed partial class SandboxAudio : Node
                     break;
                 case SandboxSfx.Quake:
                     sample = env * (0.48 * Math.Sin(Math.Tau * (110 - 65 * u) * t) + 0.18 * Math.Sin(Math.Tau * 220 * t));
+                    break;
+                case SandboxSfx.WarHorn:
+                    sample = env * (0.36 * Math.Sin(Math.Tau * (196 - 18 * u) * t) + 0.20 * Math.Sin(Math.Tau * 293.66 * t) + 0.10 * Math.Sin(Math.Tau * 392 * t));
+                    break;
+                case SandboxSfx.PeaceChime:
+                    sample = env * (0.24 * Math.Sin(Math.Tau * 587.33 * t) + 0.22 * Math.Sin(Math.Tau * 880 * t) + 0.16 * Math.Sin(Math.Tau * 1174.66 * t));
+                    break;
+                case SandboxSfx.RebellionDrum:
+                    double beat = Math.Sin(Math.Tau * 3 * u) > 0 ? 1.0 : 0.35;
+                    sample = env * beat * (0.44 * Math.Sin(Math.Tau * (135 - 55 * u) * t) + 0.24 * NextNoise());
+                    break;
+                case SandboxSfx.AscensionFanfare:
+                    double chord = u < 0.35 ? 440 : u < 0.7 ? 554.37 : 659.25;
+                    sample = env * (0.28 * Math.Sin(Math.Tau * chord * t) + 0.20 * Math.Sin(Math.Tau * chord * 1.5 * t) + 0.12 * Math.Sin(Math.Tau * chord * 2 * t));
+                    break;
+                case SandboxSfx.ShipBell:
+                    sample = env * (0.28 * Math.Sin(Math.Tau * 784 * t) + 0.18 * Math.Sin(Math.Tau * 1568 * t));
+                    break;
+                case SandboxSfx.BattleClash:
+                    sample = env * (0.26 * NextNoise() + 0.20 * Math.Sin(Math.Tau * (920 - 400 * u) * t));
                     break;
             }
             buf[i] = Math.Clamp(sample, -0.95, 0.95);

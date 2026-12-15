@@ -26,6 +26,8 @@ public sealed partial class SandboxTerrain : Node2D
     private ShaderMaterial _mat = null!;
     private readonly List<(int Cx, int Cy)> _dirtyChunks = [];
     private readonly Dictionary<ushort, uint> _settlementColors = [];
+    private readonly Dictionary<ushort, ushort> _cityKingdoms = [];
+    private readonly Dictionary<ushort, uint> _lastCityColors = [];
 
     public bool ShowTerritory { get; set; } = true;
     public bool DayNightCycle { get; set; } = false; // Default bright daylight like WorldBox; player can toggle
@@ -148,6 +150,7 @@ void fragment() {
 
         _terrainSprite.Texture = _terrainTex;
         _borderSprite.Texture = _borderTex;
+        _lastCityColors.Clear();
         world.MarkAllChunksDirty();
         Sync(world, 0f);
     }
@@ -161,26 +164,61 @@ void fragment() {
         _mat.SetShaderParameter("daylight", day);
         _borderSprite.Visible = ShowTerritory;
 
-        _dirtyChunks.Clear();
-        int count = world.ConsumeDirtyChunks(_dirtyChunks);
-        if (count == 0) return;
-
         _settlementColors.Clear();
+        _cityKingdoms.Clear();
         foreach (var s in world.Settlements)
-            if (s.Alive) _settlementColors[s.Id] = s.ColorRgba;
-
-        foreach (var (cx, cy) in _dirtyChunks)
         {
-            // Expand by 1 tile halo so coastlines, hill shade, and territory borders update seamlessly
-            int x0 = Math.Max(0, cx * SandboxWorld.ChunkSize - 1);
-            int y0 = Math.Max(0, cy * SandboxWorld.ChunkSize - 1);
-            int x1 = Math.Min(_w - 1, (cx + 1) * SandboxWorld.ChunkSize);
-            int y1 = Math.Min(_h - 1, (cy + 1) * SandboxWorld.ChunkSize);
-            RasterizeRect(world, x0, y0, x1, y1);
+            if (!s.Alive) continue;
+            var k = world.GetKingdom(s.KingdomId);
+            _settlementColors[s.Id] = k?.ColorRgba ?? s.ColorRgba;
+            _cityKingdoms[s.Id] = s.KingdomId;
         }
 
-        _terrainImg.SetData(_w * Sub, _h * Sub, false, Image.Format.Rgba8, _terrainBuf);
-        _terrainTex.Update(_terrainImg);
+        bool paletteChanged = _settlementColors.Count != _lastCityColors.Count;
+        if (!paletteChanged)
+        {
+            foreach (var kv in _settlementColors)
+            {
+                if (!_lastCityColors.TryGetValue(kv.Key, out uint prev) || prev != kv.Value)
+                {
+                    paletteChanged = true;
+                    break;
+                }
+            }
+        }
+
+        _dirtyChunks.Clear();
+        int count = world.ConsumeDirtyChunks(_dirtyChunks);
+        if (count == 0 && !paletteChanged) return;
+
+        if (count > 0)
+        {
+            foreach (var (cx, cy) in _dirtyChunks)
+            {
+                // Expand by 1 tile halo so coastlines, hill shade, and territory borders update seamlessly
+                int x0 = Math.Max(0, cx * SandboxWorld.ChunkSize - 1);
+                int y0 = Math.Max(0, cy * SandboxWorld.ChunkSize - 1);
+                int x1 = Math.Min(_w - 1, (cx + 1) * SandboxWorld.ChunkSize);
+                int y1 = Math.Min(_h - 1, (cy + 1) * SandboxWorld.ChunkSize);
+                RasterizeRect(world, x0, y0, x1, y1);
+            }
+            _terrainImg.SetData(_w * Sub, _h * Sub, false, Image.Format.Rgba8, _terrainBuf);
+            _terrainTex.Update(_terrainImg);
+        }
+
+        if (paletteChanged)
+        {
+            for (int ty = 0; ty < _h; ty++)
+            for (int tx = 0; tx < _w; tx++)
+            {
+                ref readonly var tile = ref world.GetTile(tx, ty);
+                PaintBorderPixel(world, tx, ty, in tile);
+            }
+            _lastCityColors.Clear();
+            foreach (var kv in _settlementColors)
+                _lastCityColors[kv.Key] = kv.Value;
+        }
+
         _borderImg.SetData(_w, _h, false, Image.Format.Rgba8, _borderBuf);
         _borderTex.Update(_borderImg);
     }
@@ -197,6 +235,13 @@ void fragment() {
         }
     }
 
+    private ushort KingdomOfTile(SandboxWorld world, int x, int y)
+    {
+        if (x < 0 || x >= _w || y < 0 || y >= _h) return 0;
+        ushort sid = world.GetTile(x, y).SettlementId;
+        return sid != 0 && _cityKingdoms.TryGetValue(sid, out ushort kid) ? kid : (ushort)0;
+    }
+
     private void PaintBorderPixel(SandboxWorld world, int tx, int ty, in Tile tile)
     {
         int off = (ty * _w + tx) * 4;
@@ -206,28 +251,42 @@ void fragment() {
             return;
         }
 
-        bool edge = tx == 0 || tx == _w - 1 || ty == 0 || ty == _h - 1
-            || world.GetTile(tx - 1, ty).SettlementId != tile.SettlementId
+        ushort kid = _cityKingdoms.GetValueOrDefault(tile.SettlementId);
+        bool outerEdge = tx == 0 || tx == _w - 1 || ty == 0 || ty == _h - 1
+            || KingdomOfTile(world, tx - 1, ty) != kid
+            || KingdomOfTile(world, tx + 1, ty) != kid
+            || KingdomOfTile(world, tx, ty - 1) != kid
+            || KingdomOfTile(world, tx, ty + 1) != kid;
+
+        bool innerCityEdge = !outerEdge && (
+            world.GetTile(tx - 1, ty).SettlementId != tile.SettlementId
             || world.GetTile(tx + 1, ty).SettlementId != tile.SettlementId
             || world.GetTile(tx, ty - 1).SettlementId != tile.SettlementId
-            || world.GetTile(tx, ty + 1).SettlementId != tile.SettlementId;
+            || world.GetTile(tx, ty + 1).SettlementId != tile.SettlementId);
 
         byte r = (byte)(rgba >> 24);
         byte g = (byte)(rgba >> 16);
         byte b = (byte)(rgba >> 8);
-        if (edge)
+        if (outerEdge)
         {
-            _borderBuf[off] = (byte)Math.Min(255, r + 40);
-            _borderBuf[off + 1] = (byte)Math.Min(255, g + 40);
-            _borderBuf[off + 2] = (byte)Math.Min(255, b + 40);
-            _borderBuf[off + 3] = 215;
+            _borderBuf[off] = (byte)Math.Min(255, r + 45);
+            _borderBuf[off + 1] = (byte)Math.Min(255, g + 45);
+            _borderBuf[off + 2] = (byte)Math.Min(255, b + 45);
+            _borderBuf[off + 3] = 228;
+        }
+        else if (innerCityEdge)
+        {
+            _borderBuf[off] = (byte)Math.Min(255, r + 20);
+            _borderBuf[off + 1] = (byte)Math.Min(255, g + 20);
+            _borderBuf[off + 2] = (byte)Math.Min(255, b + 20);
+            _borderBuf[off + 3] = ((tx + ty) & 1) == 0 ? (byte)124 : (byte)54;
         }
         else
         {
             _borderBuf[off] = r;
             _borderBuf[off + 1] = g;
             _borderBuf[off + 2] = b;
-            _borderBuf[off + 3] = 52;
+            _borderBuf[off + 3] = 46;
         }
     }
 

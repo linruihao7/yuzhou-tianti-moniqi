@@ -18,6 +18,7 @@ public sealed partial class SandboxWorld
         clouds.Clear();
         volcanoes.Clear();
         events.Clear();
+        ResetPhase2();
         Array.Fill(lastStroke, double.NegativeInfinity);
         var noise = new float[64, 64];
         for (int j = 0; j < 64; j++)

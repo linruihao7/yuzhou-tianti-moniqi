@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Cosmos.Core.csproj" />
+    <None Include="../Reports/M4-存档样本/*.json;../Reports/M4-存档样本/SHA256.txt"
+          Link="M4样本/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Reports/M5-存档样本/*.json;../Reports/M5-存档样本/SHA256.txt"
+          Link="M5样本/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Reports/M6-存档样本/*.json;../Reports/M6-存档样本/SHA256.txt"
+          Link="M6样本/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Reports/M7-存档样本/*.json;../Reports/M7-存档样本/SHA256.txt"
+          Link="M7样本/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

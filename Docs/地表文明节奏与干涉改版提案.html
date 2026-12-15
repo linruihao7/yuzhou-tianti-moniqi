@@ -1,0 +1,485 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白湾寒潮 · 地表文明的节奏与玩家干涉</title><style>*{box-sizing:border-box}html{scroll-padding-top:75px}body{margin:0;color:#1d353a;background:#f8f8f3;font:16px/1.88 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}a{color:#086962;text-underline-offset:4px}a:hover{color:#ad4e2b}
+main,.wrap{margin:auto;width:min(1080px,90vw)}header{background:#133738;color:#eaf6f2}header .wrap{position:relative;overflow:hidden;padding:32px 0 44px}header .wrap:after{content:"";position:absolute;background:radial-gradient(ellipse at center,transparent 0 14%,#4e8582 14% 14.4%,transparent 14.6% 22%,#4e8582 22% 22.4%,transparent 22.5% 30%,#4e8582 30% 30.35%,transparent 30.55% 38%,#4e8582 38% 38.4%,transparent 38.6% 46%,#4e8582 46% 46.4%,transparent 46.6% 55%,#4e8582 55% 55.4%,transparent 55.6% 64%,#4e8582 64% 64.4%,transparent 64.6%);width:560px;height:790px;right:-150px;top:-201px;opacity:.55;transform:rotate(36deg);pointer-events:none}
+header .wrap>*{position:relative;z-index:1}.cap{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:bold;font-size:13px;letter-spacing:2px;color:#fdce8d}.cap a{color:#feebd2;font-weight:400}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.34;margin:27px 0 15px;letter-spacing:2px}header p{color:#d5e9e0;max-width:40em;font-size:17px;margin:0 0 22px}
+header a.read{background:#ffd395;color:#233c39;font-size:15px;font-weight:700;text-decoration:none;border-radius:3px;padding:10px 18px;display:inline-block}
+nav{background:#fffef8;position:sticky;top:0;border-bottom:1px solid #cad9d4;z-index:2}.links{display:flex;overflow:auto;gap:30px;align-items:center;height:57px;justify-content:space-between}.links a{text-decoration:none;font-size:14px;font-weight:bold;white-space:nowrap}.links a:first-child{color:#a24123}
+section{border-top:1px solid #b4c8be;padding:30px 0 38px}section#lab{border:0;padding-top:37px}h2{font-size:clamp(23px,2.4vw,29px);line-height:1.46;margin:0 0 15px;color:#133738;letter-spacing:.6px}h2 em{font:600 .73em/1.2 Consolas,monospace;color:#b9502d;margin-right:16px}
+p{margin:14px 0}h3{font-size:20px;margin:26px 0 10px;color:#08625a}strong{color:#0d4647}code{font:14px/1.6 Consolas,monospace;color:#984424}li+li{margin-top:8px}ol,ul{padding-left:1.45em}li::marker{font-weight:700;color:#aa4d2c}
+.tab{overflow:auto;margin:17px 0 21px;border-bottom:1px solid #b9c9c4}table{border-collapse:collapse;width:100%;min-width:665px;line-height:1.77;font-size:14.5px}
+th,td{vertical-align:top;text-align:left;padding:12px 15px}td{border-bottom:1px solid #dce4df}td:first-child{font-weight:bold;min-width:118px;color:#1b4b49}th{white-space:nowrap;background:#204846;color:#f2faf7}tr:nth-child(even) td{background:#e7efea}#part1 .tab:first-of-type td:nth-child(4){white-space:nowrap}#part2 td:nth-child(2),#part2 td:nth-child(3){min-width:96px}
+.controls,.big,.headline{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.headline{justify-content:space-between;margin:0 0 15px}.headline h2,.headline h3{margin:0}
+label{font-size:14px;color:#476157}select{border:1px solid #adc4b8;background:#fff;color:#163738;border-radius:3px;margin-left:9px;padding:7px 11px;font:inherit;cursor:pointer}
+.big{gap:17px 34px;justify-content:flex-start;padding:10px 0 16px}.big span{color:#834729;font-size:14px;font-weight:bold}.big b{color:#046a64;display:block;font-size:clamp(23px,3vw,34px);font-weight:bold;line-height:1.55;font-variant-numeric:tabular-nums}.big #old{color:#b7562d}.big aside{max-width:365px;color:#44625a;line-height:1.8;font-size:14px;margin-left:auto}
+.track{display:grid;grid-template-columns:96px 1fr 128px 128px;align-items:center;gap:20px;border-bottom:1px solid #e4e8e2;min-height:43px;font-size:14px;font-variant-numeric:tabular-nums}
+.track span,.track b{text-align:right}.track b{color:#046a64}.track span{color:#ac4b25}.track:first-child{border-top:1px solid #d4ded7}.head{font-size:13px;color:#63756e;font-weight:bold}.bands{background:repeating-linear-gradient(to right,#cfddd5 0 1px,transparent 1px 20%);padding:3px 0}.bands i{display:block;height:7px;background:#dc7847;min-width:2px}.bands i+i{margin-top:4px;background:#0d7974;height:9px}
+.note{font-size:14px;color:#5c706a;line-height:1.75;margin:13px 0}.rain{margin-top:36px;border-top:1px solid #b4c8be;padding-top:30px}
+#lab .tab{margin:10px 0}.yield{min-width:108px;position:relative;isolation:isolate}.yield b{padding-left:5px}.yield i{position:absolute;inset:0 auto 0 0;background:#addec8;z-index:-1}.finding{margin:10px 0 0;font-size:15px;background:#e1eee7;font-weight:bold;padding:12px 16px;border-left:3px solid #12776d}
+footer{background:#123536;padding:22px 0;font-size:14px;color:white}footer a{color:#ffcd91;float:right}
+@media(max-width:780px){.track{grid-template-columns:75px 1fr 96px 98px;gap:5px;font-size:13px}.big aside{margin-left:0}.big{gap:5px 24px}header .wrap:after{opacity:.2}.cap{letter-spacing:0}.headline{gap:10px}.controls{gap:8px}section{padding:25px 0 28px}th,td{padding:10px}.links{gap:22px}.wrap,main{width:92vw}header p,body{font-size:15px}}
+@media(max-width:540px){.track{grid-template-columns:1fr 1fr 1fr;gap:3px 6px;padding:5px 0}.bands{grid-column:1/-1;grid-row:2}.head>div{display:none}.head{font-size:12px}.big{justify-content:space-between}.big b{font-size:21px}.cap{font-size:12px}.cap a{white-space:nowrap}header .wrap{padding:22px 0 25px}.controls{flex-wrap:wrap}.controls label{font-size:13px}select{padding:5px;margin-left:3px}.links{height:47px}h1{letter-spacing:0;font-size:27px}.headline h2{font-size:22px}}
+@media print{header{background:white;color:#143538}header p,.cap{color:#153c3b}header .wrap:after,nav,footer,.read,.cap a{display:none!important}body{background:white;font-size:10.5pt}.wrap,main{width:100%}section{break-before:page}.tab{overflow:visible}table{font-size:9pt;min-width:0}th,td{min-width:0!important;padding:5px;white-space:normal!important}tr,.headline,.track{break-inside:avoid}th{color:#204846;background:#dfebe5}h2,h3{break-after:avoid}}</style></head>
+<body id="top"><header><div class="wrap"><div class="cap"><span>白湾寒潮　 /　 试玩诊断　 2026.12.13</span><a href="地表文明节奏与干涉改版提案.md">规划原文 ↗</a></div>
+<h1>地表文明的节奏与玩家干涉</h1>
+<p>从第一批居民建村，到首颗卫星入轨。让你有时间跟随几代人，看一场雨怎样改变一个家庭、一座村庄，甚至一条河的未来。</p>
+<a href="#part2" class="read">查看 2–3 小时改版方案　↓</a></div></header>
+<nav><div class="wrap links"><a href="#lab">实测对照</a><a href="#part1">01　实测诊断</a><a href="#part2">02　七段生活</a><a href="#part3">03　地图干涉</a><a href="#part4">04　衔接太空</a><a href="#part5">05　实施顺序</a><a href="#part6">06　原始数据</a></div></nav>
+<main><section id="lab">
+<div class="headline"><h2>从建村到第一次入轨，要看多久？</h2>
+<div class="controls"><label>部落种子<select id="seed"><option value="0">20261212</option><option value="1">20261213</option><option value="2">8888</option><option value="3">111</option><option value="4">76539</option><option value="5">172518</option><option value="6">317</option><option value="7">39</option><option value="8">245</option><option value="9">426</option><option value="10">56</option><option value="11">999</option></select></label>
+<label>速度<select id="speed"><option value="1">1 倍</option><option value="4">4 倍</option><option value="12">12 倍</option></select></label></div></div>
+<div class="big"><span>旧版中继入轨<b id="old"></b></span><span style="color:#06645a">提案首次入轨<b id="goal"></b></span><aside>橙色来自远航版 0.9.18 模拟年界实测。绿色为提案的调参中心，尚未实装。改变倍速只换算观察时间。</aside></div>
+<div class="track head"><strong>进入阶段</strong><div id="meter"></div><span>旧版累计</span><b>提案累计</b></div><div id="chart" aria-live="polite"></div>
+<div class="note">¹ 旧版在掌握轨道工程时显示「未来都市」。　² 旧版中继站入轨就显示「星际文明」。新规划把首次入轨、跨行星探索和跨恒星发展分别记录。</div>
+<div class="rain"><div class="headline"><h2>同一场雨，下在什么时候有用？</h2><div class="controls">
+<label>地点<select id="map"><option>默认双城</option><option selected>森林</option><option>洪泛平原</option></select></label>
+<label>已过天数<select id="day"><option value="0">开局首日</option><option value="135" selected>135 天</option><option value="270">270 天</option></select></label></div></div>
+<p class="note">旧版实测，种子 20261212。对同一开局分别保持自然天气、降雨 90 天或少雨 90 天。洪险和火险是施加时的评分，其余数据为白湾全年或年末结果。</p>
+<div class="tab" tabindex="0"><table><thead><tr><th>天气</th><th>洪险 / 火险</th><th>全年灾害</th><th>年末水量</th><th>全年收获</th><th>余粮</th><th>人口</th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="finding" class="finding" aria-live="polite"></div>
+<div class="note">试试切回「开局首日」，再看「洪泛平原」已过 270 天后少雨的变化。局地降水目前直接参与灾害判断，普通农田的季度水账单独计算。</div></div>
+</section><section id="part1"><h2><em>01</em>为什么看起来一下子就到了星际</h2><h3>入口跳过了早期生活</h3>
+<p>游戏默认从「双城合作」进入白湾。双方已有粮仓、工坊和 70 份材料，起步就属于工业城市。只有「从部落开始」等原初入口才从早期定居发展。白湾默认种子 20261212 下，双城用 4 个模拟年到现代，6 年到未来，1 倍速分别为 <strong>72 秒和 108 秒</strong>。其他故事和远汐来信各自带有起始条件。</p>
+<h3>换成部落开局，古典和中世纪也很难看清</h3>
+<p>当前常规观察每 18 秒推进一年。下表用部落种子 20261212 从首次定居开始计时。无需玩家加速或启发。用实际年界折算墙钟时间，不含暂停、载入、切镜、跳转或性能波动。</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>进入阶段</th>
+<th align="right">已过年数</th>
+<th align="right">1 倍累计</th>
+<th align="right">该阶段停留</th>
+<th>决定变化的旧条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原始部落</td>
+<td align="right">0</td>
+<td align="right">0:00</td>
+<td align="right">2 分 24 秒</td>
+<td>300 人定居</td>
+</tr>
+<tr>
+<td>农耕村落</td>
+<td align="right">8</td>
+<td align="right">2:24</td>
+<td align="right">1 分 12 秒</td>
+<td>灌溉完成</td>
+</tr>
+<tr>
+<td>古典城邦</td>
+<td align="right">12</td>
+<td align="right">3:36</td>
+<td align="right">54 秒</td>
+<td>工坊进度达到 12 点</td>
+</tr>
+<tr>
+<td>中世纪城镇</td>
+<td align="right">15</td>
+<td align="right">4:30</td>
+<td align="right">36 秒</td>
+<td>同一工坊达到 26 点</td>
+</tr>
+<tr>
+<td>工业城市</td>
+<td align="right">17</td>
+<td align="right">5:06</td>
+<td align="right">3 分钟</td>
+<td>同一工坊达到 40 点</td>
+</tr>
+<tr>
+<td>现代都市</td>
+<td align="right">27</td>
+<td align="right">8:06</td>
+<td align="right">2 分 06 秒</td>
+<td>掌握通信</td>
+</tr>
+<tr>
+<td>未来都市</td>
+<td align="right">34</td>
+<td align="right">10:12</td>
+<td align="right">9 分 36 秒</td>
+<td>掌握轨道工程</td>
+</tr>
+<tr>
+<td>当前显示「星际文明」</td>
+<td align="right">66</td>
+<td align="right">19:48</td>
+<td align="right">之后保持</td>
+<td>参与建造的行星中继站入轨</td>
+</tr>
+</tbody></table></div>
+<p><strong>一座工坊横跨三个时代。</strong> 最初 12 个测试种子全部在已过 8、12、15、17 年时跨过前四道门槛。古典和中世纪加起来只剩 90 秒，在 4 倍下是 22.5 秒，在 12 倍下只有 7.5 秒。古典的市集运转、矿场外运、中世纪的城镇扩建与救灾都没有独立的时代条件。自然年份有可能暂停研究，但不短缺的开局几乎按同一条轨迹前进。</p>
+<p><strong>晚期的时间分配也不均匀。</strong> 默认部落从掌握轨道工程到中继入轨用了 32 年，接近此前整个文明史。住宅样式已按年代和施工天数升级。只增加科技点数，会让建筑早已满级、普通生活长期重复。默认部落在第 17 年末仍只有一个地区，已进入工业。到第 66 年，文明总存粮达到 17,539 份，远高于首年 24 份起始库存。此时一笔默认 30 份赠粮对全局很难产生明显影响，受困的局部聚落仍可能急需救济。</p>
+<h3>名称提前，真正的远航评估又可能没有启动</h3>
+<p>中继站只是近行星设施。旧界面把建站参与方直接标作「星际文明」。跨行星航行、异星定居和跨恒星抵达都没有参与这项判断。</p>
+<p>另取 12 个符合白湾部落起点的种子进行 500 年无干涉推演。12 个都有中继站，<strong>0 个生成航次，7 个至少在某个年界全部满足现行首航评估中的条件</strong>。默认种子第 109 年末，中继在线，所属镇 681 人、存粮 11,049、可用材料 46、可调人手 181、候选地区 2 个，但没有下一次航天事件。对照双城种子 20261213 在第 105 年末也满足条件，已有后续评估，到第 130 年累计 7 个航次，建有异星聚落。</p>
+<p>代码中，原初世界创建时处在地质期，跳过了远航评估的定时安排。首次定居会启动贸易和灾害时钟，遗漏了远航复查，既有规则版本也未切换。<strong>建议先修复定居后的调度，再调整时代条件。</strong> 合格时应获评估机会，是否立项需看居民、物资与目的地。其余 5 个样本不能据此判定本应发射。跨行星建城与跨恒星远航还要独立验收。</p>
+<h3>玩家干涉常在意想不到的地方才生效</h3>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>同一开局的对照</th>
+<th>实测结果</th>
+<th>玩家为什么感受不到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首日降雨、自然、少雨</td>
+<td>默认双城白湾洪险分别为 40、4、0，火险为 0、23、59。三条历史首年末水量都是 42，收获都是 102</td>
+<td>临时降水直接改变灾害风险，季度水账另算。此次未触发灾害，农田用水无直接变化</td>
+</tr>
+<tr>
+<td>入夏前少雨</td>
+<td>同一双城已过 135 天施加少雨，发生火灾，首年收获从 102 降至 54</td>
+<td>同一按钮换个时机作用很大，现有交互没有把窗口讲清楚</td>
+</tr>
+<tr>
+<td>林地和低地</td>
+<td>林地场景已过 135 天降雨，火灾消失，收获 67 → 128。低地场景已过 270 天少雨，洪灾消失，收获 85 → 165</td>
+<td>降雨与少雨有策略价值，玩家需要提前看见风险和受影响地点</td>
+</tr>
+<tr>
+<td>送粮 30 份</td>
+<td>双城白湾第一年末余粮 6 → 32，人口都为 1,010，当地都没有迁出</td>
+<td>赠粮确实入账。开局已有其他维生途径，额外储备未改变该年行动</td>
+</tr>
+<tr>
+<td>启发天文</td>
+<td>一次启发首年进度 10 → 15，两局仍在第二年完成。连续 4 次可在同一时刻补至 20，等年末验收</td>
+<td>一次往往看不出变化，反复点击又能跳过研究过程</td>
+</tr>
+<tr>
+<td>向天空发光</td>
+<td>第十年末，无干涉与首日单次发光的观测记录分别是 8 与 9，白湾人口相同</td>
+<td>目前更适合口述、观测与跨年问答。一次闪光未必立刻带来社会变化</td>
+</tr>
+<tr>
+<td>加光或调轨</td>
+<td>默认双城首日加光 0.05，首年收获 102 → 121。轨道半径增加 0.04，收获降至 74，当地收到 22 份援粮</td>
+<td>效果会通过其他地区的反应传导。若只盯着本地人口，很容易漏掉送粮者的代价</td>
+</tr>
+</tbody></table></div>
+<p>风险是游戏内部评分，不是百分比。以上都是指定场景的对照，不能推成「每场雨都能增产」或「送粮没有用」。还有一个可见性问题，90 个游戏日仅相当于常速 4.44 秒，12 倍时约 0.37 秒。局地降水、堤坝和隔离带还藏在救灾页面，和地表主工具分开。</p>
+</section>
+<section id="part2"><h2><em>02</em>把建村到首次入轨留给七段地表生活</h2><p>建议保留每年 18 秒的季节、居民、物流和作业节奏。以 <strong>500 个模拟年、150 分钟</strong> 为第一轮调参中心，常规开局的参考范围为 400–600 年。下表只用于测量各阶段占用的时间，程序不能根据年份发放技术、建筑或飞船。</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>地表阶段</th>
+<th align="right">建议停留</th>
+<th align="right">累计时间</th>
+<th>玩家能跟随的变化</th>
+<th>文明迈出下一步的依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>部落与定居</td>
+<td align="right">15 分</td>
+<td align="right">15 分</td>
+<td>季节营地、择水迁居、采集与第一次共同过冬</td>
+<td>多次渡过坏季节。有水源和稳定食物，可耕种，也可靠渔猎与储藏</td>
+</tr>
+<tr>
+<td>农耕与村落</td>
+<td align="right">21 分</td>
+<td align="right">36 分</td>
+<td>两个村子争一条水渠，修仓、换种、轮作或赶集</td>
+<td>仓储和分配经受短缺考验，出现能长期脱产的手艺人或商队</td>
+</tr>
+<tr>
+<td>古典城邦</td>
+<td align="right">22.5 分</td>
+<td align="right">58.5 分</td>
+<td>石桥、码头、市集与矿道形成。第一批远行商人带回新技艺</td>
+<td>公共工程真正供人使用，形成稳定交换与技艺传承。岛城可走海运</td>
+</tr>
+<tr>
+<td>中世纪城镇</td>
+<td align="right">25.5 分</td>
+<td align="right">84 分</td>
+<td>工匠收徒、行会分工、救济院、旧城扩建和灾后重建</td>
+<td>机械动力、加工和运输能接续运行，断路时有修复或替代方案</td>
+</tr>
+<tr>
+<td>工业城市</td>
+<td align="right">25.5 分</td>
+<td align="right">109.5 分</td>
+<td>矿车进厂、工人进城、烟尘影响下游，城市争取电力</td>
+<td>稳定能源、批量制造、公共卫生与通信开始覆盖普通生活</td>
+</tr>
+<tr>
+<td>现代都市</td>
+<td align="right">24 分</td>
+<td align="right">133.5 分</td>
+<td>通勤、学校、医院、气象站、跨城协作与停电抢修</td>
+<td>具备跨地区协作、可靠测量、受训人员和可持续的精密生产</td>
+</tr>
+<tr>
+<td>航天准备</td>
+<td align="right">16.5 分</td>
+<td align="right">150 分</td>
+<td>观测台提出需求，工厂造部件，港区运输，发射场装配与试验</td>
+<td>有真实用途和维护能力，首个航天器成功进入稳定轨道后才计时达标</td>
+</tr>
+</tbody></table></div>
+<p>1 倍以 150 分钟为中心，4 倍约 37 分 30 秒，12 倍约 12 分 30 秒。可选「首次重要事件回到 1 倍」和「进入下一时代前暂停」。玩家关闭后按原倍速走。计时以首次建村为零点，排除地质期、暂停、手动跳年和直达故事。某些文明会长期停留、经历复兴，或在过程中消亡，不能强制所有样本按表毕业。</p>
+<h3>让旧玩法决定下一步</h3>
+<ol>
+<li><strong>发现。</strong> 需求、意外和交流提供方向。缺水的村子关注蓄水，盛产木材的海湾可能先造船。同一时代至少容纳两条可行路径。</li>
+<li><strong>试用。</strong> 由实际班组取料、施工、占用工位和运输。试验田连续缺水、桥梁没有来料、学校没有教师，都要留下看得见的原因。</li>
+<li><strong>普及。</strong> 只有设施持续提供服务、经验传给其他居民，才改变当地生活。考察可用天数、实际交付、受益家庭和代际接替。首轮可用最近 5 年中 3 年稳定服务作为样例，小村按户数校正。缺少特定地形必须有替代途径。</li>
+<li><strong>延续与衰退。</strong> 已知知识与当前产能分开。洪水冲毁桥梁会改道，工匠迁走会使本地失去生产能力。历史里仍知道桥如何建，原址留下桥墩。复兴时可返聘、进口或重建，不用从头发明。</li>
+<li><strong>城市各自变化。</strong> 文明拥有共享知识，各镇各自施工。首都通电时，山村可以仍靠水车。沿用现有建筑风格、等级和旧街保护，升级看本地材料、施工队、使用负荷和维护。开办工坊不再触发全城工业化翻建。</li>
+</ol>
+<h3>让两小时里始终有人和地方值得追</h3>
+<ul>
+<li><strong>几十秒内</strong>能看见一次采集、修渠、迁居准备或市场交换。选一条家庭线，空闲时镜头继续跟随日常，不自动抢焦点。</li>
+<li><strong>每隔几分钟</strong>应能找到正在变化的地区，例如首次接通道路、农场改作物、上游蓄水、年轻人离乡或新的工坊开门。平静期可以看到谁在积累、为什么还没行动。信息来自模拟，不按计时器刷灾害。</li>
+<li><strong>每代人</strong>可以接续观察后代、学徒或同一栋房屋。把改变写进地名、旧建筑、家谱和口述。玩家点旧桥即可看到谁建过、何时断过、哪些人因此搬过家。</li>
+<li><strong>长期经济</strong>要重新校准。分清本地仓容、保鲜损耗、运输成本、赈济与可借库存，避免开局余粮永久解决所有灾年。同步检查土地、家庭、劳力、移民和灾后恢复，防止拉长年代后出现人口失控或全村反复灭绝。</li>
+</ul>
+</section>
+<section id="part3"><h2><em>03</em>把干涉做成能直接落在地图上的动作</h2><p>借鉴 WorldBox 中在地图上选择自然力量、改变一小块地方再观察连锁反应的体验。保留白湾的观察定位。<strong>玩家决定雨落在哪里，居民决定挖渠、改种、向邻村买粮还是搬走。</strong> 允许一整局零干涉，也允许玩家反复试验。无需手动安排每个工人的下一项工作。</p>
+<h3>在地表怎么用</h3>
+<ol>
+<li>地表底部常驻一个「改变这里」入口，点开只有「水土」「生灵」「天象」「援助」四组。调光、调轨和星球播种放到星球视角。道路、堤坝、航站调度仍可用，从相关地点直接进入。减少同屏按钮。</li>
+<li>选工具后，点一下作用于地点，拖动可画出范围。滚轮配合修饰键或侧栏切换小、中、大范围，持续时间选一阵、一季或多年。明确显示受影响的田、路、住户、河段和波及范围。首版按真实可结算地块吸附，不能让画面显示只落在一块田，后台却改了整颗星球。</li>
+<li>画完先停在预览。展示「这里会改变什么」「谁可能受益」「谁可能受损」，给出现在的水量和可容纳量。拖动预览不修改存档，Esc 取消。确认时自动保留事前快照，一笔连续操作只提交一次。</li>
+<li>关掉面板就能看见云影和雨线、泥泞的路、改道的车、排队取水的家庭。点击反应中的一位居民跟随。加速跨过短事件时保留可点的记录和发生地点，按偏好降低倍速，不强制打断。</li>
+<li>常驻只追踪最多三条后果。第一条是直接变化，下一条是居民作出的选择，最后一条是经过一季或一代才发生的影响。可从同一快照生成自然发展分支，对齐到相同日期比较。结果相同也说明原因，例如「仓已满，雨水从东渠流走」「没有工人，因此没有开垦」。</li>
+</ol>
+<h3>保留哪些工具，重新做哪些</h3>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>眼前看到什么</th>
+<th>真正进入模拟的变化</th>
+<th>居民可能怎样应对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>降雨、晴干</td>
+<td>云带移动，田畦积水或干裂，浅滩变化</td>
+<td>未结算时段的径流、蓄水、土壤、运输通行和灾害风险</td>
+<td>抢种、暂缓取水、清沟或撤离低地。满库有溢流</td>
+</tr>
+<tr>
+<td>引泉、疏通河道</td>
+<td>新水道沿坡流下，原河道变浅</td>
+<td>标记新增水的来源，分流要从原河道扣除，记录蒸发和外流</td>
+<td>新村靠水兴起，下游可能限水、修堤或谈判</td>
+</tr>
+<tr>
+<td>植树、恢复湿地</td>
+<td>幼苗逐年成林，湿地扩张</td>
+<td>地表蓄水、木材、生境、耕地占用和火险</td>
+<td>林场迁址、养护或砍伐，农户可能换地。新树不能当天出材</td>
+</tr>
+<tr>
+<td>放归鱼群、引入作物</td>
+<td>鱼群恢复，试验田出现新颜色</td>
+<td>容量、繁殖、捕捞、适应性和耗水。环境不合适会失败</td>
+<td>渔村自行限捕，农户试种成功后才推广</td>
+</tr>
+<tr>
+<td>露出矿脉、开通山口</td>
+<td>裸岩出现矿层，山道出现可通行缺口</td>
+<td>矿藏有余量，山口影响寻路。勘测、施工、运输照常发生</td>
+<td>可能建立矿镇或改线。无销路时矿藏保持未开采</td>
+</tr>
+<tr>
+<td>冷暖、霜冻、雷雨</td>
+<td>积雪消融、作物受霜或林缘起火</td>
+<td>作物窗口、火势、道路安全与救灾投入</td>
+<td>转用耐寒品种、救灾、移民。频繁干涉也可能使居民放弃定居</td>
+</tr>
+<tr>
+<td>投放粮食或种粮</td>
+<td>地上出现补给点，搬运者和车辆前往</td>
+<td>箱数、保鲜期、收取量、受困人口和到达时间。旧版即时赠粮保留在实验入口</td>
+<td>议会可能赈济、储备、播种或转赠，断路时先组织抢修</td>
+</tr>
+<tr>
+<td>留下知识线索</td>
+<td>物件被拾取、记载和转交，学徒试制</td>
+<td>产生本地可调查的问题，重复线索不加点。无干涉也能由居民自主发现</td>
+<td>允许普通应用、灵能、机械、基因、局部混合、封存与拒绝</td>
+</tr>
+<tr>
+<td>天空信号</td>
+<td>目击者停步，夜间聚集观测，观测台转向</td>
+<td>从现有目击和口述接到调查、定期复测和跨城分享</td>
+<td>不同时代可能保留节庆、建立历法或发出问讯。没有目击者就没有集体记忆</td>
+</tr>
+<tr>
+<td>调整恒星与轨道、播种生命</td>
+<td>星球光照、冰线或生态覆盖变化</td>
+<td>保留旧有天体和生命规则，增加多聚落影响预览</td>
+<td>玩家先了解受益与受损地区。播种生命与向已居住地区投放物种分开</td>
+</tr>
+</tbody></table></div>
+<p><strong>首版只先打通水、粮、居民反应和后果追踪。</strong> 河流改道、地形编辑、物种与知识分期接入。涉及创造物质的自然力量必须记为外部输入，不能算成居民自己的产出。成片改造会占用空间、改变道路和地基，已有建筑需要避让、停工、修复或搬迁，不能直接被贴图盖住。</p>
+<h3>第一份可以验收的样段《白湾的三场雨》</h3>
+<p>从同一份旱季前存档开始，选中河边一家人、下游磨坊和通往邻村的路。玩家能一键回到第一次干涉之前。下面是预期验证的可能结果，正式结果交给模拟。</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th>玩家动作</th>
+<th>观察重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自然对照</td>
+<td>保持天气</td>
+<td>家人会向井边取水、求助、交易还是外迁？原本的缺水程度是多少？</td>
+</tr>
+<tr>
+<td>雨在田里</td>
+<td>对缺水地块降短雨</td>
+<td>一部分水被土壤吸收，水车和农户调整工作。救下一季收成能否让原本打算迁居的家庭留下？</td>
+</tr>
+<tr>
+<td>雨在上游</td>
+<td>把同一总水量放到山谷</td>
+<td>水先进入河道与水库，随后才抵达居民区。地形和蓄水设施能否改变下游结果？</td>
+</tr>
+<tr>
+<td>雨下过头</td>
+<td>对接近饱和的上游持续降雨</td>
+<td>看见漫堤与绕行，磨坊停工，邻村可能运粮。数年后居民会加固、重建还是搬到高地？</td>
+</tr>
+</tbody></table></div>
+<p><strong>落地约束。</strong> 每笔水都要在土壤、蓄水、河道、蒸发、消耗或出境中找到去向。按时间切开当前季，历史收获、已经送到的货与已发生的灾害不能被改写。重做从当前时刻往后的供水和路径预测。历史有「直接造成」「共同影响」「同期发生」三种说明，只有证据足够才能写「这场雨让他们留下」。</p>
+<p><strong>验收重点。</strong> 相同降水在缺水田与饱和低地要产生可辨差异。相同地块不同落雨时机可以得到不同结果。水量有变化但收成不变时能指出限制是作物、劳力还是库容。要在真实道路上看见至少一次改道、配送或抢修，能从一户人家的行动查回原因。关闭全部统计面板仍看得出哪里下过雨。</p>
+<h3>科技方向与飞升的增补</h3>
+<p>详见<a href="%E6%96%87%E6%98%8E%E7%A7%91%E6%8A%80%E5%88%86%E5%8C%96%E4%B8%8E%E9%A3%9E%E5%8D%87%E8%B7%AF%E7%BA%BF.html">文明科技分化与飞升路线</a>及<a href="%E6%96%87%E6%98%8E%E7%A7%91%E6%8A%80%E5%88%86%E5%8C%96%E4%B8%8E%E9%A3%9E%E5%8D%87%E8%B7%AF%E7%BA%BF.md">增补原文</a>。以「同一座断桥，三种文明怎样过河」检验选择有没有改变生活。各路线从早期传统逐渐分化，允许常规发展。居民、建筑、职业、生产链、文化、治理以及三维航天设施都须随实际采用情况改变。发现线索、学会制造、地方普及和选择飞升是四件独立的事。常速 2–3 小时首次入轨的目标保留。</p>
+</section>
+<section id="part4"><h2><em>04</em>让地表发展自然接到太空</h2><div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>认定依据</th>
+<th>能亲眼看见的证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>航天准备</td>
+<td>有立项与生产能力</td>
+<td>实验、装配与发射场施工。失败的发射保留痕迹</td>
+</tr>
+<tr>
+<td>首次入轨</td>
+<td>首件人造物独立稳定绕行</td>
+<td>现版可用中继入轨作对照。后续以最先成功入轨的卫星等实体为准，后续阶段另记时刻</td>
+</tr>
+<tr>
+<td>轨道社会</td>
+<td>有可持续服务、补给与检修</td>
+<td>运行中的卫星、可跟随货船、持续使用的空间站</td>
+</tr>
+<tr>
+<td>行星际探索</td>
+<td>自主探测器或飞船抵近另一颗行星</td>
+<td>在目的地可追到原任务。保留抵达与母星收到报告的时间差</td>
+</tr>
+<tr>
+<td>多行星社会</td>
+<td>异星居民点可持续运转</td>
+<td>常住人口、生产、补给、家庭往来与独立决定</td>
+</tr>
+<tr>
+<td>星际远航</td>
+<td>航天器实际出发前往另一恒星系</td>
+<td>可跟随在途任务，不能提前授予抵达记录</td>
+</tr>
+<tr>
+<td>星际文明</td>
+<td>另一恒星系已有持续生存且自主运转的据点</td>
+<td>据点独立维持、居民或生产持续，跨系历史能接续。只发信、只见探测器都不够</td>
+</tr>
+</tbody></table></div>
+<p>地表建筑水平、文明曾经达到的里程碑、当前正在提供的太空服务分开显示。一次中继离线不拆除所有高层建筑。原来的第八套城市美术保留，逐区用于成熟航天城区。遵守<a href="%E6%98%9F%E9%99%85%E6%96%87%E6%98%8E%E6%BC%94%E5%8C%96%E6%9B%B4%E6%96%B0%E8%A7%84%E5%88%92.md">星际文明演化提案</a>的全三维要求，地表和轨道看见同一个航天器。未来 S007–S016 的首星主线也使用新的自然发展条件。为便于试玩可另设临近发射的故事档。</p>
+<p><strong>建议入口。</strong> 保留开场的三维行星和点击降落。首次自由游玩优先进入部落，继续游戏恢复原世界。双城合作、白湾寒潮、远汐来信、临近发射等明确标出起始时代，作为独立故事供快速体验。自由世界另提供「保持在本时代」选项，居民继续生活、生产、迁徙，技术仍可积累。解除后要经过现实生产和普及环节，不能在同一秒连续升代。</p>
+</section>
+<section id="part5"><h2><em>05</em>建议的实施次序与验收</h2><p>以下工作均待确认。先交一小段能亲手验证的体验，再铺开全部时期。原有星际提案及其 90 项任务原表不改动。</p>
+<div class="tab" tabindex="0"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>交付工作</th>
+<th>通过依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1　先校正入口和里程碑</td>
+<td>区分自由与故事、地表与航天。补上原初首次定居后的远航评估，记录未立项原因</td>
+<td>原初定居、灭亡后再定居、载入和规则切换各验证一次。符合条件能评估，不重复排队。中继上线不能跳到星际</td>
+</tr>
+<tr>
+<td>2　完成最小体验</td>
+<td>部落、农耕、城邦前三段，加上《白湾的三场雨》、投粮取货、跟随与同档对照</td>
+<td>玩家能跟一户人、一笔水和一车粮。至少一场干涉改变真实行动，另有条件不满足而不生效的对照。无干涉也能自然前进</td>
+</tr>
+<tr>
+<td>3　接通七段地表生活</td>
+<td>工业、现代和航天分别需要自主决策、供应、维护和普及。建筑逐区翻建，旧区与村落可留存</td>
+<td>首次入轨落在合理时间分布。无单个工坊横跨三个时代。至少一条走贸易替代本地采矿，留一条停滞后复兴的历史</td>
+</tr>
+<tr>
+<td>4　扩展地图工具</td>
+<td>增加地形、水系、生境、气候、技艺与天空信号，接回现有救灾、运输、天文和星球工具</td>
+<td>同一工具在不同地点、季节、时期有因果差异。改变交通或地形后没有悬空房屋、穿山车辆、重复收货</td>
+</tr>
+<tr>
+<td>5　接入星际规划</td>
+<td>用正常发展的首颗卫星贯通地表需求、三维发射、过境和回传。故事快照独立保留</td>
+<td>从渔港看到预警改变出航。断链后不能提前获得数据。首次入轨、行星际和星际分别有证据</td>
+</tr>
+</tbody></table></div>
+<h3>量化复测办法</h3>
+<ul>
+<li><strong>节奏。</strong> 固定 12 个白湾部落起点，另留跨地形新种子。记录每一段首次达标、停工和恢复年份。首轮建议 12 个常规起点中至少 9 个在已过 400–600 年首次入轨。早发、晚发和 800 年仍未发射的全部列出原因，不能只统计成功样本。再单独检查贫瘠、富饶、封闭、孤岛等长期分化。</li>
+<li><strong>观察价值。</strong> 给七段各留一份阶段初、中、末快照。同机位关界面验收生活和设施变化，每段至少两种不同的生产或社会选择能从实际行动中识别。检查有能力但迟迟不行动的情况，不能把延时当成内容。</li>
+<li><strong>干涉。</strong> 同源自然分支、单次、重复、跨季、年界前后、暂停与撤销，分别核对水、粮、人口、施工和消息。局部效果不无故越界，下游影响必须有传播路径。验证开启与关闭跟随、1／4／12 倍均在同一模拟秒得到一致历史。</li>
+<li><strong>兼容与性能。</strong> 建议新规则独立版本。原 0.9.18 存档按旧规则重演，用户主动另建分支才升级。保留已发生的里程碑，不在迁移时凭空获得飞船或清空城市。重测原生 4K、高刷、两档字号及高倍速密集城镇，保持后台静音。已取消的 24 小时长跑不重启，最终体验由用户试玩。</li>
+</ul>
+</section>
+<section id="part6"><h2><em>06</em>实测附件与边界</h2><p>使用本地远航版 0.9.18 的 Release 模拟核心，在隔离进程新建世界，未读取个人存档。按年推进或在干涉边界推进到指定模拟日，未启动游戏窗口。结果验证数值和调度，无法代替实机视觉与长时试玩。500 年推演是模拟时间，设计的 150 分钟尚未实装或实测。</p>
+<ul>
+<li><a href="../Reports/%E5%9C%B0%E8%A1%A8%E8%8A%82%E5%A5%8F%E8%AF%8A%E6%96%AD-0.9.18/%E5%AE%9E%E6%B5%8B%E8%8A%82%E5%A5%8F.csv">两种入口的 130 年对照</a>与<a href="../Reports/%E5%9C%B0%E8%A1%A8%E8%8A%82%E5%A5%8F%E8%AF%8A%E6%96%AD-0.9.18/%E9%BB%98%E8%AE%A4%E9%80%90%E5%B9%B4.csv">默认种子逐年记录</a>。两种入口沿用<a href="../Reports/%E8%BF%9C%E8%88%AA%E7%89%88-%E5%AF%B9%E8%B4%A6/%E8%87%AA%E7%94%B1%E5%8F%91%E5%B1%95.csv">远航版自由发展基准</a>的 12 个种子。双城的 12 个中继年份和有无异星建城与旧报告全部一致。部落核心测试中的 245、56 落在其他地区，不能直接按白湾入口的选种条件复现。</li>
+<li><a href="../Reports/%E5%9C%B0%E8%A1%A8%E8%8A%82%E5%A5%8F%E8%AF%8A%E6%96%AD-0.9.18/%E9%95%BF%E6%9C%9F%E8%A7%82%E5%AF%9F.csv">500 年发展快照</a>与<a href="../Reports/%E5%9C%B0%E8%A1%A8%E8%8A%82%E5%A5%8F%E8%AF%8A%E6%96%AD-0.9.18/%E8%BF%9C%E8%88%AA%E8%AF%84%E4%BC%B0.csv">逐年检查的远航条件摘录</a>。白湾部落组将上述两颗种子替换为 20261211、20261214。这组 11 个在第 17 年末进入工业，1 个在第 18 年末进入工业。每年检查一次首航条件，保留首次合格及关键年份。无后续航天事件按内核的 NextFlightEvent 判断，不能用年度抽样排除两次抽样间短暂达标的可能。</li>
+<li><a href="../Reports/%E5%9C%B0%E8%A1%A8%E8%8A%82%E5%A5%8F%E8%AF%8A%E6%96%AD-0.9.18/%E5%B9%B2%E6%B6%89%E5%AF%B9%E7%85%A7.csv">默认双城 11 条干涉分支</a>与<a href="../Reports/%E5%9C%B0%E8%A1%A8%E8%8A%82%E5%A5%8F%E8%AF%8A%E6%96%AD-0.9.18/%E9%99%8D%E9%9B%A8%E6%97%B6%E6%9C%BA.csv">三种场景下的 27 组降水对照</a>。已过 0 天即游戏第一天。降雨或少雨持续 90 天。林地和低地使用独立受控地图，不混入普通开局的灾害发生率。</li>
+<li>关键代码涉及 <code>Client/Main.Vista.cs</code>、<code>Client/Main.VistaInput.cs</code>、<code>Core/CityAges.cs</code>、<code>Core/Development.cs</code>、<code>Core/DevelopmentHistory.cs</code>、<code>Core/Ecology.Seasons.cs</code>、<code>Core/Hazards.Weather.cs</code>、<code>Core/EvolutionClock.cs</code>、<code>Core/Passage.cs</code> 与 <code>Core/Passage.Schedule.cs</code>。模拟核心 SHA-256 为 <code>E548B154D3347799A8B8B1D5DDF1E95D0404E1F81D09FE81014DAB64F04E047D</code>。</li>
+</ul>
+</section></main><footer><div class="wrap"><a href="#top">返回顶部 ↑</a>白湾寒潮　·　待确认提案 1.0　 /　 游戏未改动</div></footer>
+<script>(function engage(rain,pace){
+ const el=id=>document.getElementById(id);
+ function time(s){
+  const v=Math.round(s);
+  return Math.floor(v/60)+" 分 "+String(v%60).padStart(2,"0")+" 秒";
+ }
+ function bars(){
+   const [seed,area,old]=pace[Number(el("seed").value)];
+   const tempo=Number(el("speed").value);
+   const names=["农耕","古典","中世纪","工业","现代","航天准备¹","首次入轨²"];
+   const plan=[50,120,195,280,365,445,500];
+   const stamp=n=>time(18*n/tempo);
+   el("chart").innerHTML=plan.map((v,i)=>`<div class="track"><strong>${names[i]}</strong><div class="bands"><i style="width:${old[i+1]/5}%"></i><i style="width:${v/5}%"></i></div><span>${stamp(old[i+1])}</span><b>${stamp(v)}</b></div>`).join("");
+   el("old").textContent=stamp(old[7]);el("goal").textContent=stamp(500);
+   el("meter").textContent=`种子 ${seed}　·　${area==="0"?"白湾":"地区 "+area+"（内核测试起点）"}　·　${tempo} 倍　·　均按首村建立后累计`;
+ }
+ function weather(){
+   const town=el("map").value,when=el("day").value;
+   const rows=rain.filter(r=>r[0]===town&&r[1]===when);
+   el("results").innerHTML=rows.map(([t,d,k,flood,fire,hazard,water,harvest,stored,pop])=>`<tr><td>${k}</td><td>${flood} / ${fire}</td><td>${hazard?hazard+"灾":"无"}</td><td>${water}</td><td><div class="yield"><i style="width:${100*harvest/180}%"></i><b>${harvest}</b></div></td><td>${stored}</td><td>${pop}</td></tr>`).join("");
+   const [a,b,c]=rows;
+   function change(x){let d=Number(x)-Number(a[7]);return d?(d>0?"多 ":"少 ")+Math.abs(d)+" 份":"不变"}
+   el("finding").textContent=`同自然分支相比，降雨后收获${change(b[7])}，少雨后收获${change(c[7])}。三条历史的年末水量${a[6]===b[6]&&b[6]===c[6]?"均为 "+a[6]+"。":"不同。"}`;
+ }
+ ["seed","speed"].forEach(i=>el(i).addEventListener("change",bars));bars();
+ ["map","day"].forEach(i=>el(i).addEventListener("change",weather));weather();
+})([["默认双城","0","自然","4","23","","42","102","6","1010","0"],["默认双城","0","降雨","40","0","","42","102","6","1010","0"],["默认双城","0","少雨","0","59","","42","102","6","1010","0"],["默认双城","135","自然","0","45","","42","102","6","1010","0"],["默认双城","135","降雨","30","9","","42","102","6","1010","0"],["默认双城","135","少雨","0","81","火","42","54","0","1010","0"],["默认双城","270","自然","5","32","","42","102","6","1010","0"],["默认双城","270","降雨","41","0","","42","102","6","1010","0"],["默认双城","270","少雨","0","68","","42","102","6","1010","0"],["洪泛平原","0","自然","61","27","洪","47","85","0","915","4"],["洪泛平原","0","降雨","97","0","洪","47","126","36","915","0"],["洪泛平原","0","少雨","25","63","洪","47","85","0","915","4"],["洪泛平原","135","自然","51","45","洪","47","85","0","915","4"],["洪泛平原","135","降雨","87","9","洪","47","85","0","915","0"],["洪泛平原","135","少雨","15","81","火","47","85","0","915","0"],["洪泛平原","270","自然","80","27","洪","47","85","0","915","4"],["洪泛平原","270","降雨","116","0","洪","47","85","0","915","4"],["洪泛平原","270","少雨","44","63","","47","165","78","915","0"],["森林","0","自然","8","43","火","32","67","0","915","0"],["森林","0","降雨","44","7","火","32","67","0","915","0"],["森林","0","少雨","0","79","火","32","67","0","915","0"],["森林","135","自然","0","75","火","32","67","0","915","0"],["森林","135","降雨","33","39","","32","128","41","915","0"],["森林","135","少雨","0","111","火","32","67","0","915","0"],["森林","270","自然","9","47","火","32","67","0","915","0"],["森林","270","降雨","45","11","火","32","67","0","915","0"],["森林","270","少雨","0","83","火","32","67","0","915","0"]],[["20261212","0",[0,8,12,15,17,27,34,66]],["20261213","0",[0,8,12,15,17,27,32,64]],["8888","0",[0,8,12,15,17,33,43,92]],["111","0",[0,8,12,15,17,27,35,67]],["76539","0",[0,8,12,15,17,33,43,92]],["172518","0",[0,8,12,15,17,27,35,67]],["317","0",[0,8,12,15,17,34,44,93]],["39","0",[0,8,12,15,17,27,32,64]],["245","2",[0,8,12,15,17,24,29,47]],["426","0",[0,8,12,15,17,27,33,65]],["56","11",[0,8,12,15,17,24,29,42]],["999","0",[0,8,12,15,17,27,34,66]]])</script></body></html>

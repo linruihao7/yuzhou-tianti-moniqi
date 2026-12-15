@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Godot exports with a custom configuration. The plain .NET SDK
+         otherwise ships the simulation with JIT optimization disabled. -->
+    <Optimize Condition="'$(Configuration)' == 'ExportRelease'">true</Optimize>
+  </PropertyGroup>
+</Project>

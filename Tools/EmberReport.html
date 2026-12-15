@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>熄灭后又亮起的码头 · 重光版观察手册</title>
+<style>
+:root{color-scheme:dark;--ink:#edf4f2;--sea:#78dcda;--gold:#ffd590;--fog:#a6bbc7;--rule:#2b404c}*{box-sizing:border-box}
+body{margin:0;background:#06121c;color:var(--ink);font:16px/1.8 "Microsoft YaHei UI",sans-serif}
+main{width:min(1200px,92%);margin:auto;padding:28px 0 56px}header,footer,.years,.tile h3{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer{color:var(--fog);font:14px/2 Consolas,"Microsoft YaHei",sans-serif}header{border-bottom:1px solid var(--rule);padding-bottom:19px}
+nav{display:flex;gap:20px;flex-wrap:wrap}a{color:var(--sea);text-underline-offset:5px}
+h1{font-size:clamp(32px,4vw,58px);line-height:1.35;letter-spacing:.025em;margin:18px 0}h2{font-size:clamp(24px,3vw,36px);margin:8px 0 12px;line-height:1.45}
+h3{font-size:19px;margin:7px 0}p{color:#c2d3dc;margin:8px 0 18px}.kicker{color:var(--gold);font-size:14px;letter-spacing:.12em}
+.hero{display:grid;grid-template-columns:.93fr 1.5fr;align-items:center;gap:30px;padding:47px 0}
+video,img{width:100%;height:auto;display:block;border-radius:9px;background:#01060b;aspect-ratio:16/9}
+section{border-top:1px solid var(--rule);padding:35px 0}.grid,.family,.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tile{background:#0c202f;padding:18px;border:1px solid var(--rule);border-radius:10px}
+.tile h3{color:var(--hue)}.tile small,figcaption,small{color:var(--fog);font-size:14px}figcaption{margin-top:10px}figure{margin:0}
+.tile h3 small{font-weight:400}strong,output{color:var(--gold)}output{font-size:25px;font-variant-numeric:tabular-nums}
+.tiles strong{color:var(--ink)}.years{margin:24px 0 10px}button{cursor:pointer;color:var(--sea);font:inherit;background:#102733;border:1px solid #305568;border-radius:7px;padding:4px 12px}
+button[aria-pressed=true],button:hover{background:var(--gold);color:#14242b}input{width:100%;accent-color:var(--gold);height:24px;cursor:pointer;margin:5px 0 24px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.stat b{font-size:25px;display:block;font-variant-numeric:tabular-nums}
+svg{width:100%;display:block;margin:12px 0 2px}svg path,svg line{vector-effect:non-scaling-stroke}svg line{stroke:#e6ecef;stroke-width:1.4}
+.family{grid-template-columns:repeat(4,minmax(0,1fr));padding-top:10px}.family article{border-top:2px solid #bd9562;padding:16px 6px 2px}.family b{display:block;font-size:24px}
+.photos{grid-template-columns:1fr 1fr}.photos a:focus img,.photos a:hover img{outline:2px solid var(--gold)}.duo{margin-top:36px}
+@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.hero{padding:28px 0}.family{grid-template-columns:1fr 1fr}.photos{grid-template-columns:1fr}nav{gap:10px}.stat{grid-template-columns:repeat(4,1fr)}.tile{padding:12px}}
+@media(max-width:480px){.stat{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<header><span>岁灯星系　/　重光版　0.16.0</span><nav><a href="#timeline">百年对照</a><a href="#family">返乡者</a><a href="#views">实机画面</a><a href="重光版-验证.md">验证报告</a></nav></header>
+<div class="hero"><div><div class="kicker">第七期　·　恒星工程与星际文明</div><h1>熄灭后又亮起的码头</h1>
+<p>第一批建设者把集光板送进恒星轨道。一个多世纪后，离乡家庭的后人又来到这座没有灯的港口。</p>
+<p>开场按 <strong>F8</strong>，再按 <strong>J</strong> 旁听第一次表决。想看整条故事，可以先播放这段一分钟实机。</p>
+<a href="../Docs/重光版-玩法.md">查看玩法与存档说明</a></div>
+<video controls preload="metadata" poster="重光版-重光巡查/1280x720/11-戴森群.png" src="重光版-重光巡查/熄灭后又亮起的码头.mp4"></video></div>
+<section id="timeline"><div class="kicker">01　/　同一个起点</div><h2>如果议会只选一条路</h2>
+<p>拖动年份，比较同一模拟秒的三个受控分支。曲线表示已并网的集光板，纵轴统一为 0 至 288 块。总轨位包括已预订和尚未并网的构件。每条线从同一份表决前的历史出发。</p>
+<div class="years"><label for="year">立项后　<output id="yearLabel" aria-live="polite"></output></label><nav id="markers"><button value="1">第 1 年</button><button value="15">成群</button><button value="28">停修</button><button value="50">落地</button><button value="100">复联后</button></nav></div>
+<input id="year" aria-label="立项后年数" type="range" min="1" max="100" value="50" step="1">
+<div class="grid" id="cards"></div>
+<p id="note"></p><a href="重光版-发行核账/历史复核/逐年重演.csv">核对三条历史的 300 个年界</a>
+</section>
+<section id="family"><div class="kicker">02　/　故港重光</div><h2>四代人，同一座码头</h2>
+<p>追查码头 #DOCK_ID 所在的 137 号家庭。方舟启航时有 <strong>ARK_登船</strong> 人，航途中出生 <strong>ARK_出生</strong> 人、离世 <strong>ARK_死亡</strong> 人，最终交接 <strong>ARK_移交人口</strong> 人。下面选取实际返乡者的直系亲属。</p>
+<div class="family">
+<article><small>第一代 · #IDENT_1</small><b>PERSON_1</b>参与故港建设，离开母星。</article>
+<article><small>第二代 · #IDENT_2</small><b>PERSON_2</b>ORIGIN_2。</article>
+<article><small>第三代 · #IDENT_3</small><b>PERSON_3</b>ORIGIN_3。</article>
+<article><small>第四代 · #IDENT_4</small><b>PERSON_4</b>返航调查，定居在故港旧址。</article></div>
+<div class="photos duo"><figure><a href="重光版-重光巡查/3840x2160/29-熄灯.png"><img alt="失压停运的旧港" src="重光版-重光巡查/1280x720/29-熄灯.png"></a><figcaption>第 114 年，蓄电耗尽。建造档案和船体留在轨道上。</figcaption></figure>
+<figure><a href="重光版-重光巡查/3840x2160/32-重光.png"><img alt="返乡者修好原来的码头" src="重光版-重光巡查/1280x720/32-重光.png"></a><figcaption>第 124 年，返乡者投入 6 份新料修复旧港。过去的建造记录仍在。</figcaption></figure></div>
+<p>可以在调查后选择保护或回收。故事会在调查结束时暂停，决定将在 60 个模拟日后执行。图中是恢复运营的结果。</p>
+<nav><a href="重光版-发行核账/恒星台账/世代名册.csv">世代名册</a><a href="重光版-发行核账/恒星台账/航次.csv">航次</a><a href="重光版-发行核账/恒星台账/遗迹继承.csv">运营权交接</a><a href="重光版-发行核账/历史复核/千年边界.csv">千年重演</a></nav></section>
+<section id="views"><div class="kicker">03　/　原生 4K</div><h2>换一个机位，会看到什么</h2>
+<p>点画面查看原图。飞船、集光板、场站和行星位于三维场景，关闭航路标记后仍可选中实体。</p>
+<div class="photos">EMBER_PICTURES</div></section>
+<footer><span>S7.0　/　格式 21　/　ZIP 指纹前 12 位 EMBER_ID</span><a href="重光版-SHA256.txt">完整指纹</a><a href="../Builds/白湾寒潮-重光版-win64.zip">下载独立包</a></footer></main>
+<script>
+const historyData=EMBER_DATA;
+const slider=document.getElementById('year'),root=document.getElementById('cards');
+const choices=[['采光','只建巨构','#f5cd8a'],['远航','只造方舟','#81d1eb'],['重光','故港重光','#72dfbd']];
+const marks=[...document.querySelectorAll('button')];
+function update(){
+ const n=Number(slider.value);
+ document.getElementById('yearLabel').textContent='第 '+n+' 年';
+ marks.forEach(b=>b.setAttribute('aria-pressed',Number(b.value)===n));
+ root.innerHTML=choices.map(([k,name,color])=>{
+ const series=historyData[k],row=series[n-1];
+ const path=series.map((a,i)=>(i?'L':'M')+(3+3*i)+' '+(83-80*a[1]/288)).join(' ');
+ const values=['并网板','总轨位','在途居民','殖地居民'].map((label,i)=>'<div><small>'+label+'</small><b>'+row[[1,0,2,3][i]]+'</b></div>').join('');
+ const x=3+(n-1)*3;
+ return '<article class="tile" style="--hue:'+color+'"><h3>'+name+'<small>第 '+n+' 年</small></h3><svg viewBox="0 0 303 90" role="img" aria-label="百年并网数量"><path d="M3 3H300 M3 43H300 M3 83H300" fill="none" stroke="#304555"/><path d="'+path+'" stroke="'+color+'" stroke-width="2.3" fill="none"/><line x1="'+x+'" x2="'+x+'" y1="0" y2="88"/><circle cx="'+x+'" cy="'+(83-80*row[1]/288)+'" r="3" fill="#fff"/></svg><div class="stat">'+values+'</div><small>累计出生 '+row[4]+' 人　/　离世 '+row[5]+' 人</small></article>';
+ }).join('');
+ document.getElementById('note').textContent='故港重光　·　'+(n<8?'先遣船先行，等回信和造船条件就绪。':n<28?'方舟已在途中，母港仍在维护集光设施。':n<50?'预约停修已经生效。实物留在轨道上，能发电的板会逐渐减少。':n<99?'殖地与故港断联，在当地生产并作出决定。': '信号恢复后才交换新消息，贸易仍需等待货船。');
+}
+slider.oninput=update;marks.forEach(b=>b.onclick=()=>{slider.value=b.value;update()});update();
+</script></html>

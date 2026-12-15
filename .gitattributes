@@ -1,0 +1,16 @@
+* text=auto
+*.cs text eol=lf
+*.csproj text eol=lf
+*.ps1 text eol=crlf
+*.csv text eol=crlf
+*.png binary
+*.ico binary
+*.mp4 binary
+Docs/宇宙天体模拟器制作规划书.md text eol=crlf
+Docs/制作任务清单.csv text eol=crlf
+Docs/星际文明演化更新规划.md text eol=lf
+Docs/星际文明演化更新清单.csv text eol=crlf
+*.blend binary
+*.glb binary
+*.spa binary
+*.sbf binary

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>远汐冰原的三条历史 · 湖岸版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06111c;color:#ebf4f3;font:16px/1.7 "Microsoft Yahei",sans-serif}main{width:min(1260px,94vw);margin:38px auto 80px}header,.flex,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(28px,4vw,49px);line-height:1.26;margin:9px 0;letter-spacing:.04em}h2{font-size:22px;margin:0}p,small{color:#a7becb}small{font-size:13px;letter-spacing:.055em}b,a{color:#86e2d1}a{text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer;background:#102738;border:1px solid #274352;padding:9px 20px;color:#e9f0ed;border-radius:8px;font:inherit}button[aria-pressed=true]{background:#ffcd79;color:#13212c}.cards,.gallery{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:17px 0}.card,section{overflow:hidden;background:#0b1d2b;border:1px solid #203645;border-radius:15px}.pad,section{padding:20px}img{width:100%;display:block}.card img{aspect-ratio:16/9;object-fit:cover;object-position:center}.num{font-size:32px;font-variant-numeric:tabular-nums}.line{font-size:14px;color:#b6cbd6}.card p{margin:5px 0 0}section{margin:22px 0}input{width:100%;accent-color:#71dbcd}svg{display:block;width:100%;height:auto;overflow:visible}footer{font-size:14px;color:#859aa8;margin-top:24px}#readout{min-height:38px}.gallery img{border-radius:10px;margin-bottom:7px}@media(max-width:780px){.cards,.gallery{grid-template-columns:1fr}.pad,section{padding:13px}}
+</style>
+<main>
+<header><div><small>白湾寒潮　/　0.15.0　/　远汐</small><h1>同一片冰原，三种未来</h1></div><nav><a href="湖岸版-湖岸巡查/冰原上出现的第一片湖.mp4">▶ 看 40 秒实机</a><a href="../Docs/湖岸版-试玩说明.txt">试玩说明 ↗</a></nav></header>
+<p>杨舟秋最初住在旧港。工程持续四年后，融水淹了路。他在 45 天后搬到新港。若工程满十年时断电，他还会回来吗？</p>
+<div class="flex"><h2>同日对照</h2><nav id="tabs"></nav></div><div class="cards" id="views"></div>
+<small>点图片查看 4K 原图。三条历史来自同一个开局，截图时均已暂停在同一模拟秒。</small>
+<section><div class="flex"><h2>一百年的液态水</h2><nav id="keys"></nav></div>
+<svg viewBox="0 0 1000 180" id="graph" role="img" aria-label="三条历史在第 1 到 100 年的液态水量"></svg>
+<input type="range" min="1" max="100" value="10" id="cursor" aria-label="查看各年液态水量">
+<div id="readout"></div>
+<small>拖动查看各年末的水量，单位为游戏内的份。工程和停机两条线在前十年重合。满十年断电后，水量逐年下降。满十三年后第 45 天，杨舟秋沿修好的道路迁回原港。</small></section>
+<h2>沿着工程追到岸上</h2>
+<p>从星图点镜片，再按 Tab 切换视角。看看反射落在哪里、旧路如何中断，以及新港的位置。</p>
+<div class="gallery" id="gallery"></div>
+<footer>固定种子 20261212　·　S6.0　·　存档格式 20　·　发行指纹 SIGNATURE<br>
+<a href="湖岸版-地区台账/三线百年.csv">三线百年数据</a>　<a href="湖岸版-地区台账/迁居.csv">居民去向</a>　<a href="湖岸版-历史复核/逐年重演.csv">逐年复核</a></footer>
+</main>
+<script>
+const values=LAKE_DATA,ids=['自然','维持','停机'],labels=['自然','持续工程','十年停机'],colors=['#b2c7dc','#50d8bc','#ffbf70'],marks=[10,50,100];
+const el=id=>document.getElementById(id),dir='湖岸版-湖岸巡查/';
+function img(name,alt){return '<a href="'+dir+'3840x2160/'+name+'.png"><img src="'+dir+'1280x720/'+name+'.png" alt="'+alt+'"></a>'}
+function choose(y){
+ for(const b of el('tabs').children)b.setAttribute('aria-pressed',b.value==y);
+ el('views').innerHTML=ids.map((id,i)=>{
+ const v=values[id][y-1],title=labels[i],name=y==10?['27-十年自然','22-十年','28-断能'][i]:y+'年-'+title;
+ return '<article class="card">'+img(name,title)+'<div class="pad"><div class="flex"><h2 style="color:'+colors[i]+'">'+title+'</h2><span>满 '+y+' 年</span></div><div><span class="num">'+v[0]+'</span> 份液态水</div><div class="line">积温 '+v[1]+'　岸线范围 '+v[2]+'　植被 '+v[6]+'</div><p>旧港 '+v[3]+' 人　新港 '+v[4]+' 人</p></div></article>'}).join('');
+ el('cursor').value=y;inspect();
+}
+for(const y of marks){const b=document.createElement('button');b.textContent='第 '+y+' 年末';b.value=y;b.onclick=()=>choose(y);el('tabs').append(b)}
+const X=i=>26+949*i/99,Y=n=>151-1.38*n;
+let plot='';
+for(const n of [0,50,100])plot+='<path d="M26 '+Y(n)+'H975" stroke="#304554"/><text x="0" y="'+(Y(n)+4)+'" fill="#a6bdcd" font-size="12">'+n+'</text>';
+ids.forEach((id,i)=>{
+ const pts=values[id].map((v,j)=>X(j)+','+Y(v[0])).join(' ');
+ plot+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+[6,4,2][i]+'" points="'+pts+'" stroke-dasharray="'+(i===2?'6 4':'none')+'"/>';
+ el('keys').innerHTML+='<span style="color:'+colors[i]+'">● '+labels[i]+'</span>';
+});
+for(const n of [1,10,25,50,75,100])plot+='<text x="'+X(n-1)+'" y="174" fill="#99b2c2" text-anchor="middle" font-size="13">'+n+' 年</text>';
+el('graph').innerHTML=plot+'<path id="guide" stroke="#f7fdff" stroke-width="1.4" stroke-dasharray="4 4"/>';
+function inspect(){const y=+el('cursor').value;el('guide').setAttribute('d','M'+X(y-1)+' 7V157');el('readout').innerHTML='满 '+y+' 年　'+ids.map((id,i)=>'<span style="color:'+colors[i]+'">'+labels[i]+' '+values[id][y-1][0]+' 份</span>').join('　')}
+el('cursor').oninput=inspect;choose(10);
+for(const [file,caption] of [['08-镜面','01　轨道反射镜'],['10-落区','02　飞临镜片受光区'],['20-新港','03　迁居后的新港']])el('gallery').innerHTML+='<div>'+img(file,caption)+caption+'</div>';
+</script></html>

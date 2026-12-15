@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <Edition Condition="'$(Edition)'==''">万象版</Edition>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Shipped)'!='true'"><ProjectReference Include="../../Core/Cosmos.Core.csproj" /></ItemGroup>
+  <ItemGroup Condition="'$(Shipped)'=='true'">
+    <Reference Include="Cosmos.Core"><HintPath>../../Builds/白湾寒潮-$(Edition)/data_Cosmos_windows_x86_64/Cosmos.Core.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

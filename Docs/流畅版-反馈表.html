@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>白湾寒潮 · 流畅版试玩反馈</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081420;color:#e6f1f4;font:16px/1.65 "Microsoft YaHei",sans-serif}main{max-width:770px;margin:auto;padding:48px 24px}header{border-bottom:1px solid #345365;padding-bottom:20px;margin-bottom:24px}h1{font-size:32px;margin:6px 0 12px}small{color:#65e3d0;letter-spacing:2px}p{margin:5px 0;color:#acbfce}label{display:block;margin:18px 0}input,select,textarea{display:block;width:100%;padding:12px;margin:6px 0;background:#11293b;color:inherit;border:1px solid #365a71;font:inherit;border-radius:6px}textarea{resize:vertical}button{background:#6adcca;color:#071626;border:0;border-radius:6px;font:inherit;font-weight:bold;padding:11px 20px;cursor:pointer}output{display:block;color:#ffd68f;margin-top:10px}input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #ffcb75}
+</style>
+<main><header><small>白湾寒潮　 /　 流畅版 0.9.11　 /　 M7.2</small><h1>这次旅程中，你遇到了什么？</h1>
+<p>一份表记一件事。表单不会上传内容，也不需要你的姓名。点击保存后可在本机查看文本文件，关页前请确认已下载。</p></header>
+<form><label>开局<select name="开局"><option>双城合作</option><option>白湾寒潮</option><option>远汐来信</option><option>从部落开始</option><option>原初星海</option><option>启动或其他</option></select></label>
+<label>你在观察什么？<select name="观察对象"><option>工人、司机与出勤</option><option>生产、库存与跨年结算</option><option>跟车、封路与恢复通行</option><option>供电、物流与粮价</option><option>巡诊、救援与病休</option><option>研究、星港与城市发展</option><option>建筑、地形或镜头</option><option>存档与回放</option><option>其他</option></select></label>
+<label>影响<select name="影响"><option>建议或体验感受</option><option>一般 · 表现或说明不清楚</option><option>严重 · 错账、历史失真或关键按钮不可达</option><option>阻断 · 崩溃、坏档或无法继续</option></select></label>
+<label>当时的场景<input name="环境" maxlength="220" placeholder="聚落、设施、种子、年份或窗口分辨率"></label>
+<label>相关数字（可选）<textarea name="运行数据" maxlength="1500" rows="2" placeholder="游戏内工号、岗位和出勤天数，或封路前后的场存、车载、送达量、粮价"></textarea></label>
+<label>当时你想做什么？<textarea name="操作" required maxlength="3000" rows="3" placeholder="例如按 B 选农庄，跟车途中封路，跨年后恢复通行。"></textarea></label>
+<label>看到了什么？<textarea name="结果" required maxlength="3000" rows="3" placeholder="你预期会怎样，实际发生了什么？"></textarea></label>
+<label>还有什么想补充的？<textarea name="补充" maxlength="2000" rows="2" placeholder="能否再次遇到、哪一步开始困惑，或者最想保留的体验"></textarea></label>
+<button>保存本地反馈</button><output aria-live="polite"></output></form></main>
+<script>
+const form=document.querySelector('form');
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const date=new Date();
+ const lines=['白湾寒潮  流畅版 0.9.11  M7.2  格式 4',date.toLocaleString('zh-CN')];
+ for(const [field,value] of new FormData(form)) lines.push('',field,value.trim()||'未填');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;link.download='白湾寒潮-流畅版-反馈-'+date.getTime()+'.txt';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+ form.querySelector('output').textContent='已请求保存，请在下载目录确认。页面内容仍可修改。';
+});
+</script></html>

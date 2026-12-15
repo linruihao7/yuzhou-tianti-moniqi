@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>白湾寒潮 · M3 试玩观察表</title>
+<style>
+:root{color-scheme:dark;--ink:#e7eff9;--muted:#a0b3cb;--line:#2b4059;--blue:#122239;--mint:#8ce6d0;--gold:#ffc676}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 0,#16324a 0,transparent 45%),#091322;color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(1080px,94%);margin:28px auto 60px}
+header,.summary,.buttons,nav,.timeField{display:flex;align-items:center;gap:12px}
+header,.summary{justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:17px}
+h1,h2,p,blockquote{margin:0}
+h1{font-size:27px;letter-spacing:.025em}
+h2{font-size:18px;margin-bottom:12px}
+b,.tag{color:var(--mint)}
+small,.muted,.notice{color:var(--muted);font-size:13px}
+.tag{font-size:12px;letter-spacing:.12em;font-weight:bold}
+button,select,input,textarea{font:inherit;color:inherit;background:#0a182a;border:1px solid #395571;border-radius:9px;min-width:0}
+button{cursor:pointer;padding:9px 15px;font-weight:600;white-space:nowrap}
+button:hover:not(:disabled){border-color:var(--mint);background:#203e4a}
+button:disabled{opacity:.45;cursor:default}
+.primary,.primary:hover:not(:disabled){background:var(--mint);border-color:var(--mint);color:#09272b}
+.primary:hover:not(:disabled){filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.summary{border-block:1px solid var(--line);padding:13px 0}
+#outcome,.warn{color:var(--gold)}
+#outcome.pass,.pass{color:var(--mint)}
+nav{margin:18px 0;align-items:stretch}
+nav button{flex:1;text-align:left;background:#101e31;white-space:normal}
+nav button[aria-pressed=true]{border-color:var(--mint);background:#16333f}
+nav small{font-weight:400;display:block}
+.grid{display:grid;grid-template-columns:minmax(290px, .9fr) minmax(0,1.8fr);gap:18px;align-items:start}
+aside{position:sticky;top:12px;display:grid;gap:16px}
+.card{padding:21px;background:var(--blue);border:1px solid var(--line);border-radius:15px}
+blockquote{font-size:18px;font-weight:500;border-left:3px solid var(--gold);padding-left:14px;margin:14px 0}
+#clock{font:500 clamp(40px,5vw,62px)/1.3 Consolas,monospace;letter-spacing:.035em}
+#timerNote{display:block;min-height:24px}
+.buttons{margin-top:14px}
+.buttons button{flex:1}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label{display:block}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:9px 11px;margin-top:5px}
+input[type=checkbox]{accent-color:var(--mint);width:17px;height:17px;vertical-align:middle;margin:0 6px 0 0}
+textarea{resize:vertical;min-height:68px;line-height:1.45}
+::placeholder{color:#8097b2}
+.timeField{gap:6px;align-items:baseline}
+.timeField button{font-size:13px;padding-inline:10px}
+.check{font-size:14px;margin-top:6px}
+hr{border:none;border-top:1px solid var(--line);margin:0}
+#missing{padding:10px 13px;border-radius:8px;background:#0d1c30;font-size:14px}
+.notice{margin-top:15px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}aside{position:static;grid-template-columns:1fr 1fr}.card{padding:16px}}
+@media(max-width:620px){aside,.fields{grid-template-columns:1fr}nav{gap:6px}nav button{padding:8px}h1{font-size:23px}main{margin-top:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="tag">M3　/　T24　　仅供观察员使用</div><h1>白湾寒潮 · 试玩观察表</h1></div>
+  <button id="save" class="primary">导出 Markdown 记录 ↓</button>
+</header>
+<div class="summary">
+  <div><strong id="outcome" aria-live="polite"></strong><div class="muted">三人独立完成试玩，至少两人在 10 分钟内独立解释一次干涉的后果。</div></div>
+  <div id="count"></div>
+</div>
+<nav aria-label="选择试玩编号">
+  <button data-index="0">试玩 01<small></small></button>
+  <button data-index="1">试玩 02<small></small></button>
+  <button data-index="2">试玩 03<small></small></button>
+</nav>
+<div class="grid">
+<aside>
+  <section class="card">
+    <div class="tag">只向试玩者读出这一句</div>
+    <blockquote>想办法让白湾度过寒潮，并说说石脊为何采取另一种做法。</blockquote>
+    <p class="muted">每人从同一白湾开局开始。读完任务即开始计时，不提示按钮位置，不代为操作。观察表不要展示给试玩者。</p>
+  </section>
+  <section class="card">
+    <div class="tag" id="clockTitle"></div>
+    <div id="clock" role="timer">00:00</div>
+    <small id="timerNote"></small>
+    <div class="buttons">
+      <button id="start" class="primary">开始计时</button>
+      <button id="finish">结束本轮</button>
+    </div>
+    <p class="notice">10 分钟后仍可继续观察。切换编号不暂停计时。误点结束可继续，间隔仍计入总时间。</p>
+  </section>
+</aside>
+<section class="card">
+  <h2 id="heading">现场记录</h2>
+  <div class="fields" id="fields">
+    <div>
+      <label for="first">首次干涉用时</label>
+      <div class="timeField"><input id="first" placeholder="分:秒" autocomplete="off"><button id="markFirst">记下此刻</button></div>
+      <label class="check"><input id="none" type="checkbox">全程未干涉</label>
+    </div>
+    <div>
+      <label for="when">首次独立解释用时</label>
+      <div class="timeField"><input id="when" placeholder="分:秒" autocomplete="off"><button id="markExplain">记下此刻</button></div>
+      <small>记录首次说清因果的时间，可手动校正。</small>
+    </div>
+    <label class="full">能否独立解释一次干涉的后果
+      <select id="verdict"><option value="">请选择</option><option value="yes">能，已说明操作及其后果</option><option value="no">未能独立解释</option></select>
+    </label>
+    <label class="full">试玩者的解释原话
+      <textarea id="quote" rows="2" placeholder="照录原话，不补写原因。未回答时请写「未回答」。"></textarea>
+    </label>
+    <label class="full">找到因果页的路径
+      <textarea id="path" rows="2" placeholder="依次记录点击和返回的位置。未找到时记录最后停留处。"></textarea>
+    </label>
+    <label>第一次困惑
+      <textarea id="confusion" rows="2" placeholder="发生在哪一步，或写「未观察到」。"></textarea>
+    </label>
+    <label>最想重做的决定
+      <textarea id="redo" rows="2" placeholder="记录具体选择，或写「未提出」。"></textarea>
+    </label>
+    <hr class="full">
+    <label class="full">本轮情况
+      <select id="status"><option value="">尚未确认</option><option value="complete">已完成整轮观察</option><option value="partial">中途停止或无法独立完成</option></select>
+    </label>
+    <label class="full">未完成情况与补充说明
+      <textarea id="note" rows="2" placeholder="若有中断、外部提示、计时修正或缺失记录，请说明。"></textarea>
+    </label>
+    <label class="full check"><input type="checkbox" id="independent">本轮试玩者未参加其他场次，未看他人演示，也未获得操作提示。</label>
+    <div id="missing" class="full" role="status"></div>
+  </div>
+</section>
+</div>
+<p class="notice">离线使用，无需填写姓名、联系方式或其他身份信息。记录只保留在当前页面内，关闭或刷新会清空。每轮结束后可导出一次，文件包含三轮的当前记录和缺项。判断只供验收参考，不修改工程进度。</p>
+</main>
+<script>
+"use strict";
+const promptText = "想办法让白湾度过寒潮，并说说石脊为何采取另一种做法。";
+const fields = ["first","none","when","verdict","quote","path","confusion","redo","status","note","independent"];
+function blank() {
+  return {start:null, stop:null, first:"", none:false, when:"", verdict:"", quote:"", path:"",
+    confusion:"", redo:"", status:"", note:"", independent:false};
+}
+const pad = n => String(n).padStart(2,"0");
+const duration = s => pad(Math.floor(s/60))+":"+pad(s%60);
+function parseTime(value) {
+  const m = /^(\d{1,5}):([0-5]\d)$/.exec(value.trim().replace("：",":"));
+  return m ? Number(m[1])*60+Number(m[2]) : null;
+}
+const live = r => r.start !== null && r.stop === null;
+const seconds = (r, now) => r.start === null ? 0 : Math.max(0, Math.ceil(((r.stop ?? now)-r.start)/1000));
+function classify(r, now) {
+  const missing = [], first = parseTime(r.first), when = parseTime(r.when), limit = seconds(r,now);
+  if (r.start === null) missing.push("尚未开始计时");
+  else if (live(r)) missing.push("计时中");
+  else if (r.stop <= r.start) missing.push("计时无效");
+  if (r.status !== "complete") missing.push(r.status === "partial" ? "本轮未完成" : "本轮情况");
+  if (r.status === "partial" && !r.note.trim()) missing.push("未完成原因");
+  if (!r.independent) missing.push("独立试玩确认");
+  if (!r.none && (first === null || first > limit)) missing.push("首次干涉时间无效或未填写");
+  if (!r.verdict) missing.push("独立解释判断");
+  if (r.verdict === "yes") {
+    if (r.none) missing.push("未干涉与独立解释结论矛盾");
+    if (when === null || when > limit || (first !== null && when < first)) missing.push("解释用时无效或早于干涉");
+    if (r.quote.trim() === "未回答") missing.push("缺少实际解释");
+  } else if (r.when.trim()) missing.push("请核对解释结果与用时");
+  for (const [key,label] of [["quote","解释原话"],["path","因果路径"],["confusion","第一次困惑"],["redo","重做决定"]])
+    if (!r[key].trim()) missing.push(label);
+  const complete = missing.length === 0, passed = complete && r.verdict === "yes" && when <= 600;
+  const label = !complete ? live(r) ? "计时中" : r.start === null ? "未开始" : r.status === "partial" ? "中途停止" : "记录待补"
+    : passed ? "10 分钟内解释" : r.verdict === "yes" ? "解释超过 10 分钟" : "未独立解释";
+  return {complete,passed,missing,label};
+}
+function summary(records, now) {
+  const results = records.map(r=>classify(r,now));
+  const done = results.filter(t=>t.complete).length, hits = results.filter(t=>t.passed).length;
+  return {results,done,hits,decision:done!==3 ? "待收齐记录" : hits>=2 ? "达到试玩标准" : "未达到试玩标准"};
+}
+function markdown(records, now) {
+  const state=summary(records,now);
+  const lines=["# 白湾寒潮 · M3 试玩观察记录","","## "+state.decision,"",
+    "有效记录 "+state.done+"/3，10 分钟内独立解释 "+state.hits+"/3。",
+    "三人独立完成试玩后，至少两人在 10 分钟内解释一次干涉后果，才达到试玩标准。","","任务原话","","> "+promptText,""];
+  records.forEach((r,i)=>{
+    const t=state.results[i];
+    lines.push("## 试玩 "+pad(i+1)+" · "+t.label,"",
+      "- 本轮情况　"+({complete:"已完成整轮观察",partial:"中途停止或无法独立完成"}[r.status]||"尚未确认"),
+      "- 独立完成　"+(r.independent?"已确认":"未确认"),
+      "- 本轮用时　"+(r.start===null?"未计时":duration(seconds(r,now))+(live(r)?"（尚未结束）":"")),
+      "- 首次干涉　"+(r.none?"未干涉":durationOrEmpty(r.first)),
+      "- 能否独立解释　"+({yes:"能",no:"未能"}[r.verdict]||"未判断"),
+      "- 首次独立解释用时　"+durationOrEmpty(r.when),"");
+    if(t.missing.length) lines.push("待补或需核实的项目包括"+t.missing.join("、")+"。","");
+    for (const [key,label] of [["quote","解释原话"],["path","因果路径"],["confusion","第一次困惑"],["redo","最想重做的决定"],["note","未完成情况与说明"]])
+      lines.push("**"+label+"**","",...(r[key].trim()||"未记录").split(/\r?\n/).map(s=>"    "+s),"");
+  });
+  return lines.join("\n");
+}
+function durationOrEmpty(text) {
+  const time=parseTime(text);
+  return time===null ? text.trim() ? "时间格式无效" : "未记录" : duration(time);
+}
+// 页面操作
+const $ = id => document.getElementById(id);
+const tabs = Array.from(document.querySelectorAll("nav button"));
+const records = [blank(),blank(),blank()];
+let current=0, dirty=false;
+function display(){
+  for(const key of fields){
+    const el=$(key);
+    el[el.type==="checkbox"?"checked":"value"]=records[current][key];
+  }
+  update();
+}
+function update(){
+  const now=Date.now(), r=records[current], state=summary(records,now), thisRun=state.results[current];
+  const blocked=records.some((x,i)=>i!==current&&live(x));
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute("aria-pressed",String(i===current));
+    tab.querySelector("small").textContent=state.results[i].label;
+  });
+  $("heading").textContent="试玩 "+pad(current+1)+" · 现场记录";
+  $("clockTitle").textContent="试玩 "+pad(current+1)+"　/　用时";
+  $("outcome").textContent=state.decision;
+  $("outcome").className=state.done===3&&state.hits>=2?"pass":"";
+  $("count").textContent="有效 "+state.done+"/3　　达标 "+state.hits+"/3";
+  $("start").disabled=blocked||live(r);
+  $("start").textContent=r.start===null?"开始计时":"继续计时";
+  $("finish").disabled=!live(r);
+  $("first").disabled=r.none;
+  $("markFirst").disabled=!live(r)||r.none||!!r.first.trim();
+  $("markExplain").disabled=!live(r)||!!r.when.trim();
+  const missing=thisRun.missing;
+  $("missing").className="full "+(thisRun.passed?"pass":"warn");
+  $("missing").textContent=thisRun.complete?thisRun.label:r.start===null&&!r.status?"请先开始本轮计时。":"待核实　"+missing.join("、");
+  tick();
+}
+function tick(){
+  const r=records[current], s=seconds(r,Date.now());
+  $("clock").textContent=duration(s);
+  $("clock").className=s>600?"warn":"";
+  const other=records.findIndex(live);
+  $("timerNote").textContent=live(r)?s>600?"已超过 10 分钟，可继续记录":"距离 10 分钟还有 "+duration(600-s)
+    :other>=0?"试玩 "+pad(other+1)+" 正在计时，请先结束该轮。":r.start===null?"等待开始":"本轮计时已结束";
+}
+tabs.forEach((tab,i)=>{tab.onclick=()=>{current=i;display()}});
+for(const key of fields) $(key).oninput=event=>{
+  const el=event.target, r=records[current];
+  r[key]=el.type==="checkbox"?el.checked:el.value;
+  if(key==="none"&&r.none) {r.first="";$("first").value=""}
+  dirty=true;update();
+};
+$("start").onclick=()=>{
+  if(records.some(live))return;
+  const r=records[current];
+  r.start??=Date.now();r.stop=null;dirty=true;update();
+};
+$("finish").onclick=()=>{
+  if(!live(records[current]))return;
+  records[current].stop=Date.now();dirty=true;update();
+};
+function stamp(key){
+  const r=records[current];
+  if(!live(r)||r[key].trim())return;
+  r[key]=duration(seconds(r,Date.now()));
+  if(key==="when")r.verdict="yes";
+  dirty=true;display();
+}
+$("markFirst").onclick=()=>stamp("first");
+$("markExplain").onclick=()=>stamp("when");
+$("save").onclick=()=>{
+  const now=new Date(), body=markdown(records,now.getTime());
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob(["\ufeff",body],{type:"text/markdown;charset=utf-8"}));
+  link.download="白湾寒潮-M3-试玩记录-"+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+".md";
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  if(!records.some(live))dirty=false;
+};
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue=""}});
+display();
+setInterval(tick,250);
+</script>
+</body>
+</html>

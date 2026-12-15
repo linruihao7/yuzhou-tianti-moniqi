@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>远汐来信 · 第二轮试玩观察表</title>
+<style>
+:root{color-scheme:dark;--bg:#081320;--panel:#102135;--line:#294158;--fg:#e7f2fc;--muted:#a7bdd2;--mint:#83e0cf;--gold:#ffca7c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 5% 0,#133249,transparent 42%),var(--bg);color:var(--fg);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1120px;width:94%;margin:26px auto 55px}
+header,.strip,.tools,nav,.pair{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tag{letter-spacing:2px;font-weight:bold}
+h1,h2,h3,p,blockquote{margin:0}h1{font-size:27px}h2{font-size:18px}h3{font-size:15px}
+.tag,small,.muted{color:var(--muted);font-size:13px}
+.tag,.pass,b{color:var(--mint)}.warn{color:var(--gold)}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid #37536d;border-radius:8px;background:#0a1929;padding:8px 11px;min-width:0}
+button{font-weight:600;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--mint)}.primary{background:var(--mint);color:#0b2830;border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.strip{padding:13px 0;margin:15px 0;border-block:1px solid var(--line)}
+#counts{display:grid;grid-template-columns:repeat(4,auto);gap:22px;color:var(--muted);font-size:13px}
+#counts b{display:block;font:600 21px/1.3 Consolas,monospace}
+nav{margin:15px 0;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{text-align:left;background:#12263b}
+nav button[aria-pressed=true]{border-color:var(--mint);background:#163944}
+nav small{display:block;font-weight:400}
+.grid{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2fr);gap:18px;align-items:start}
+aside{position:sticky;top:12px;display:grid;gap:14px}
+.card{padding:20px;border:1px solid var(--line);border-radius:13px;background:var(--panel);min-width:0}
+blockquote{padding-left:14px;border-left:3px solid var(--gold);font-size:17px;margin:14px 0}
+p+p{margin-top:8px}
+.fields,.issue{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;min-width:0}
+input,select,textarea{display:block;width:100%;margin-top:4px}
+textarea{resize:vertical;min-height:64px;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.issue,#missing{border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:11px;background:#0b1b2d;font-size:14px}
+#missing{margin-top:0}
+#message{min-height:1.6em;overflow-wrap:anywhere}
+#upload{display:none}
+@media(max-width:850px){.grid{grid-template-columns:1fr}aside{position:static;grid-template-columns:1fr 1fr}.card{padding:14px}}
+@media(max-width:630px){main{margin-top:14px}h1{font-size:21px}.fields,.issue,aside{grid-template-columns:1fr}.tools,nav{gap:5px}button{font-size:13px;padding:7px}nav small{font-size:11px}#counts{gap:12px;width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="tag">M7　/　T56　　仅供观察员使用</div><h1>远汐来信 · 第二轮试玩观察表</h1></div>
+  <div class="tools">
+    <input type="file" id="upload" accept=".json,application/json" aria-label="载入观察记录">
+    <button id="load">导入 JSON</button><button id="save">保存 JSON</button><button class="primary" id="report">导出观察与修复清单</button>
+  </div>
+</header>
+<div class="strip" aria-live="polite">
+  <div><strong id="verdict" class="warn"></strong><div class="muted">收齐 5 份有效记录后，至少 4 人独立找到来源和结果。</div></div>
+  <div id="counts">
+    <span>有效记录<b id="done"></b></span><span>两项独立<b id="pass"></b></span>
+    <span>独立找回历史<b id="past"></b></span><span>主动对照<b id="compareCount"></b></span>
+  </div>
+</div>
+<div class="muted" id="message" role="status">记录仅保留在当前页面。请用 JSON 保存进度，重新打开时导入。导出的 Markdown 清单可直接阅读。</div>
+<nav aria-label="切换试玩者"></nav>
+<div class="grid">
+<aside>
+  <section class="card">
+    <h2>仅向试玩者读出这段任务</h2>
+    <blockquote id="prompt">进入「远汐来信」，找出信号从哪里发来，判断对方有没有回应，再找回一段较早的历史。</blockquote>
+    <p class="muted">每人从同一预设重新开始。不给按钮提示或答案，不主动提及分支对照。若给予提示，按对应项目如实记录。</p>
+  </section>
+  <section class="card">
+    <h2>记录口径</h2>
+    <p>一人一份，用匿名代号区分。记录实际路径和原话。未找到也可完成本轮。</p>
+    <p>同一人独立找到来源并正确判断回应才算达标。找回历史与主动对照另计。此轮不设十分钟限制。</p>
+    <p class="muted">阻断包括崩溃、坏档或关键流程无法完成。严重包括历史失真、重复扣款或关键按钮不可达。两类均须修复并复测。</p>
+    <p id="issueCount" class="warn"></p>
+  </section>
+</aside>
+<section class="card fields" aria-labelledby="heading">
+  <h2 class="full" id="heading"></h2>
+  <label>匿名代号<input id="code" maxlength="16" placeholder="字母、数字、短横线或下划线" autocomplete="off"></label>
+  <label>观察状态<select id="status"></select></label>
+  <label>信号来源<select id="origin"></select></label>
+  <label>是否正确判断对方的回应<select id="result"></select></label>
+  <label>找回较早历史<select id="history"></select></label>
+  <label>打开分支对照<select id="compare"></select></label>
+  <label class="full">试玩者原话与判断依据<textarea id="quote" maxlength="2000" placeholder="分别记录来源与回应。没有说出结论时注明未回答。"></textarea></label>
+  <label class="full">实际查找路径<textarea id="path" maxlength="2000" placeholder="按先后记录操作、找到的历史、停顿位置和提供过的提示。"></textarea></label>
+  <label class="full">其他观察（选填）<textarea id="note" maxlength="2000" placeholder="首个困惑、使用对照的时机或中断原因。请勿填写姓名和联系方式。"></textarea></label>
+  <hr class="full">
+  <div class="full">
+    <div class="pair"><h2>遇到的问题</h2><button id="add">＋ 记录问题</button></div>
+    <small>如未发现问题可留空。相同现象可引用其他匿名代号，保留本次的复现条件。</small>
+    <div id="issues"></div>
+  </div>
+  <div class="full" id="missing" aria-live="polite"></div>
+</section>
+</div>
+</main>
+<script>
+"use strict";
+const schema="白湾寒潮-M7-T56-v1";
+const observation={solo:"独立完成",help:"提示后完成",no:"没有完成"};
+const lists={
+  status:{complete:"已完成独立试玩观察",partial:"中途停止，保留记录"},
+  origin:observation,result:observation,history:observation,
+  compare:{solo:"主动打开",help:"提示后打开",no:"未打开"},
+  severity:{blocker:"阻断",major:"严重",minor:"一般"},
+  progress:{open:"待处理",fixed:"待复测",passed:"复测通过",failed:"复测未通过"}
+};
+const labels={code:"匿名代号",status:"观察状态",origin:"信号来源",result:"回应结果",history:"较早历史",compare:"分支对照",quote:"原话与依据",path:"查找路径",note:"其他观察"};
+const details={severity:"严重程度",progress:"处置状态",impact:"现象与影响",steps:"复现条件和步骤",owner:"负责人或跟进角色",fix:"修复方案及复测记录"};
+const blank=()=>({...Object.fromEntries(Object.keys(labels).map(k=>[k,""])),issues:[]});
+const problem=()=>({severity:"",progress:"open",impact:"",steps:"",owner:"",fix:""});
+const pad=n=>String(n).padStart(2,"0");
+const maxIssues=20;
+const normalized=s=>s.trim().toUpperCase();
+function summarize(rows){
+  const results=rows.map(r=>{
+    const missing=[];
+    if(!/^[A-Za-z0-9_-]{1,16}$/.test(r.code.trim())) missing.push("有效匿名代号");
+    else if(rows.filter(x=>normalized(x.code)===normalized(r.code)).length!==1) missing.push("代号重复");
+    if(r.status!=="complete") missing.push("完成整轮观察");
+    for(const k of ["origin","result","history","compare","quote","path"]) if(!r[k].trim()) missing.push(labels[k]);
+    r.issues.forEach((p,i)=>{
+      const need=Object.keys(details).filter(k=>!(k==="fix"&&p.progress==="open")&&!p[k].trim());
+      if(need.length) missing.push("问题 "+(i+1)+" 缺少"+need.map(k=>details[k]).join("、"));
+    });
+    const done=!missing.length, pass=done&&r.origin==="solo"&&r.result==="solo";
+    const started=r.issues.length||Object.keys(labels).some(k=>r[k]);
+    const label=pass?"两项独立":done?"未达标":r.status==="partial"?"中途停止":started?"待补记录":"未开始";
+    return {done,pass,missing,label};
+  });
+  const valid=rows.filter((r,i)=>results[i].done),done=valid.length, pass=results.filter(x=>x.pass).length;
+  const outstanding=rows.flatMap(r=>r.issues).filter(p=>p.progress!=="passed"&&["blocker","major"].includes(p.severity)).length;
+  return {results,done,pass,outstanding,history:valid.filter(r=>r.history==="solo").length,compare:valid.filter(r=>r.compare==="solo").length,
+    verdict:done<5?"待收齐观察记录":pass>=4?"达到试玩标准":"未达到试玩标准"};
+}
+function decode(text){
+  const data=JSON.parse(text);
+  const shape=(o,keys)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+  const valid=(k,v)=>typeof v==="string"&&v.length<=(k==="code"?16:2000)&&!(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v))&&
+    (!lists[k]||v===""||Object.hasOwn(lists[k],v))&& (k!=="code"||/^[a-zA-Z0-9 _-]*$/.test(v));
+  function check(o,fields){return Object.keys(fields).every(k=>valid(k,o[k]))}
+  if(!shape(data,["schema","rows"])||data.schema!==schema||!Array.isArray(data.rows)||data.rows.length!==5)
+    throw Error("需要 M7 第二轮观察表导出的五人 JSON 文件。");
+  data.rows.forEach((r,i)=>{
+    if(!shape(r,Object.keys(blank()))||!check(r,labels)||!Array.isArray(r.issues)||r.issues.length>maxIssues||
+      r.issues.some(p=>!shape(p,Object.keys(details))||!check(p,details)))
+      throw Error("试玩 "+pad(i+1)+" 的字段或选项无效。");
+  });
+  return data.rows;
+}
+function markdown(rows,task){
+  const t=summarize(rows),out=["# 远汐来信 · 第二轮试玩观察与修复清单","","M7　T56　0.7.0","","## "+t.verdict,"",
+    "有效记录 "+t.done+"/5，独立找到来源和结果 "+t.pass+"/5，独立找回历史 "+t.history+" 人，主动打开分支对照 "+t.compare+" 人。",
+    "尚未复测通过的阻断或严重问题共 "+t.outstanding+" 条。试玩判定与缺陷清零分别核对。","","> "+task,""];
+  function section(obj,fields){
+    for(const [key,label] of Object.entries(fields)){
+      const value=lists[key]?lists[key][obj[key]]:obj[key].trim();
+      out.push("**"+label+"**","",...(value||"未记录").split(/\r\n?|\n/).map(s=>"    "+s),"");
+    }
+  }
+  rows.forEach((r,i)=>{
+    out.push("## 试玩 "+pad(i+1)+" · "+t.results[i].label,"");
+    if(!t.results[i].done) out.push("待核实　"+t.results[i].missing.join("、"),"");
+    section(r,labels);
+  });
+  out.push("## 问题与复测清单","");
+  let count=0;
+  for(const level of ["blocker","major","minor",""]) rows.forEach((r,i)=>r.issues.forEach((p,j)=>{
+    if(level!==p.severity) return;
+    count++;
+    out.push("### 试玩 "+pad(i+1)+" · 问题 "+pad(j+1),"");
+    section(p,details);
+  }));
+  if(!count) out.push("尚未登记问题。");
+  return out.join("\n");
+}
+// 页面操作
+const $=id=>document.getElementById(id);
+let rows=Array.from({length:5},blank),active=0,dirty=false;
+const tabs=rows.map((r,i)=>{
+  const el=document.createElement("button");
+  el.textContent="试玩 "+pad(i+1);
+  el.append(document.createElement("small"));
+  el.onclick=()=>{active=i;display()};
+  document.querySelector("nav").append(el);
+  return el;
+});
+function choices(el,key){
+  el.add(new Option("请选择",""));
+  for(const [value,text] of Object.entries(lists[key])) el.add(new Option(text,value));
+}
+function message(text,warn=false){
+  $("message").textContent=text;
+  $("message").className=warn?"warn":"muted";
+}
+function update(){
+  const t=summarize(rows);
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute("aria-pressed",String(i===active));
+    tab.querySelector("small").textContent=t.results[i].label;
+  });
+  $("verdict").textContent=t.verdict;
+  $("verdict").className=t.done===5&&t.pass>=4?"pass":"warn";
+  $("done").textContent=t.done+"/5";
+  $("pass").textContent=t.pass+"/5";
+  $("past").textContent=t.history+" 人";
+  $("compareCount").textContent=t.compare+" 人";
+  $("issueCount").textContent="待处理或待复测的阻断、严重问题共 "+t.outstanding+" 条。";
+  const s=t.results[active];
+  $("missing").className="full "+(s.pass?"pass":"warn");
+  $("missing").textContent=s.done?"本轮已计入统计　"+s.label:"待核实　"+s.missing.join("、");
+  $("add").disabled=rows[active].issues.length>=maxIssues;
+}
+function changed(){
+  dirty=true;
+  message("有未保存的记录。关闭前请保存 JSON。");
+  update();
+}
+function display(){
+  const r=rows[active];
+  $("heading").textContent="试玩 "+pad(active+1)+" · 现场记录";
+  for(const k of Object.keys(labels)) $(k).value=r[k];
+  $("issues").replaceChildren();
+  r.issues.forEach((p,i)=>{
+    const box=document.createElement("div"),title=document.createElement("h3"),remove=document.createElement("button");
+    box.className="issue";title.textContent="问题 "+pad(i+1);remove.textContent="移除本条";
+    remove.onclick=()=>{if(confirm("移除问题 "+pad(i+1)+" 及复测记录？")){r.issues.splice(i,1);changed();display()}};
+    box.append(title,remove);
+    for(const [k,name] of Object.entries(details)){
+      const label=document.createElement("label"), el=document.createElement(lists[k]?"select":"textarea");
+      label.textContent=name;
+      if(lists[k]) choices(el,k);
+      else{el.maxLength=2000;label.className="full"}
+      el.value=p[k];el.oninput=()=>{p[k]=el.value;changed()};
+      label.append(el);box.append(label);
+    }
+    $("issues").append(box);
+  });
+  update();
+}
+for(const k of Object.keys(labels)){
+  if(lists[k]) choices($(k),k);
+  $(k).oninput=()=>{rows[active][k]=$(k).value;changed()};
+}
+$("add").onclick=()=>{
+  if(rows[active].issues.length>=maxIssues)return;
+  rows[active].issues.push(problem());changed();display();
+};
+function download(body,ext,mime){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([body],{type:mime+";charset=utf-8"}));
+  a.download="远汐来信-M7-观察记录-"+new Date().toISOString().replace(/[:.]/g,"-")+"."+ext;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+$("save").onclick=()=>{
+  const text=JSON.stringify({schema,rows},null,2);
+  try{decode(text)}catch(e){message(e.message+" 请检查匿名代号，仅使用英文字母、数字、短横线和下划线。",true);return}
+  download(text,"json","application/json");dirty=false;
+  message("已请求下载 JSON，请确认文件保存成功。下次可导入继续填写。");
+};
+$("report").onclick=()=>{download("\ufeff"+markdown(rows,$("prompt").textContent),"md","text/markdown")};
+$("load").onclick=()=>$("upload").click();
+$("upload").onchange=async()=>{
+  const file=$("upload").files[0];$("upload").value="";
+  if(!file)return;
+  try{
+    if(file.size>4*1024*1024)throw Error("文件过大，请选择观察表导出的 JSON。");
+    const incoming=decode(await file.text());
+    if((dirty||rows.some(r=>r.issues.length||Object.keys(labels).some(k=>r[k])))&&!confirm("导入将替换当前五份记录。若尚未保存，请取消并先保存 JSON。"))return;
+    rows=incoming;active=0;dirty=false;display();
+    message("已导入，统计由原始记录重新计算。请核对每位试玩者的代号与观察内容。");
+  }catch(e){message("未导入，原记录已保留。"+(e instanceof SyntaxError?"JSON 文件无法解析。":e.message),true)}
+};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+display();
+</script>
+</body>
+</html>

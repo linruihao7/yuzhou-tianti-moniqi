@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文明演化更新规划 · 宇宙天体模拟器</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:74px}body{margin:0;color:#233743;background:#f7f8f5;font:16px/1.86 system-ui,"Microsoft YaHei",sans-serif}main,nav,header,footer{max-width:1080px;padding:0 38px;margin:auto}
+.hero{background:#0c2032;color:#f3fbf6;overflow:hidden}header{position:relative;padding-top:46px;padding-bottom:43px;isolation:isolate}header svg{position:absolute;right:-90px;top:0;height:100%;width:62%;z-index:-1}header small{color:#8cdec5;font-weight:600;letter-spacing:2px}
+h1{font-size:clamp(32px,4.2vw,49px);line-height:1.2;margin:20px 0 8px;letter-spacing:2px}header p{margin:0 0 27px;color:#d0e2ee;font-size:19px}header a{display:inline-block;padding:8px 18px;border-radius:6px;border:1px solid #537181;text-decoration:none;color:#fff;background:#0c2032;margin:0 10px 6px 0;font-size:15px}header a:first-of-type{background:#92e1bf;color:#0d352f;border-color:#92e1bf;font-weight:600}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #dde5df;z-index:2}nav{display:flex;overflow:auto;gap:25px;white-space:nowrap}nav a{padding:14px 0;text-decoration:none;font-weight:600;font-size:15px}
+a{color:#08685e;text-underline-offset:4px}a:hover{color:#be6b29}main{margin-bottom:50px}p{margin:12px 0}h2{margin:42px 0 16px;padding:10px 0;border-bottom:2px solid #afcfc3;font-size:clamp(21px,2.5vw,26px);line-height:1.55;color:#102f40}h3{margin:30px 0 10px;color:#106a5b;font-size:19px;line-height:1.5}h4{font-size:17px;margin:0}strong{color:#0c524b}ul,ol{padding-left:1.6em}li{margin:8px 0}li::marker{color:#0b7a66;font-weight:700}
+.note{background:#e6f1ea;border-left:4px solid #438875;padding:14px 20px;margin:26px 0 8px}.note p{margin:4px 0}.note small,section small,summary small,footer{color:#526b73;font-size:14px}
+.scroll{overflow:auto;margin:18px 0;border:1px solid #d9e4de;border-radius:7px}table{border-spacing:0;width:100%;background:white;font-size:15px;line-height:1.7;min-width:680px}td,th{padding:11px 15px;text-align:left;vertical-align:top}th{background:#173745;color:white;white-space:nowrap;font-weight:500}td{border-top:1px solid #e5ebe6}tbody tr:nth-child(even){background:#eff4f1}td:first-child{min-width:123px;font-weight:600;color:#18584e}#section-2+.scroll td:nth-child(n+4){white-space:nowrap}#section-2+.scroll td:first-child{min-width:175px}tr:hover td{background:#e1efe6}
+details{background:white;border:1px solid #d6e4dc;border-radius:8px;margin:12px 0}summary{padding:15px 20px;cursor:pointer;font-weight:bold}summary span,em{font-size:14px;font-style:normal;font-weight:600;color:#167563;margin:0 16px 0 4px}summary small{float:right;font-weight:400}section{padding:17px 22px;border-top:1px solid #e2ebe5}section small{display:block;margin:4px 0 6px}section p{margin:4px 0;font-size:15px}section b{margin-right:15px;color:#116654}footer{border-top:1px solid #cddbd6;padding:20px 38px 42px}footer a{display:inline-block;margin:0 14px 8px 0}
+@media(max-width:720px){main,nav,header,footer{padding-left:18px;padding-right:18px}nav{gap:18px}header svg{opacity:.4;width:95%;right:-160px}summary small{float:none;display:block;margin-left:19px}summary span{font-size:13px;margin-right:8px}summary{padding:12px;font-size:15px}header small{letter-spacing:0}table{font-size:14px;min-width:570px}td,th{padding:9px}h3{font-size:18px}}
+@media print{.bar,header svg,header a{display:none}header,header small,header p,.hero,th{background:white;color:#173745}main,header,footer{padding:0}main{font-size:11pt}.scroll{overflow:visible}table{min-width:0;font-size:9pt}tr,section{break-inside:avoid}h2,h3{break-after:avoid}details{display:block}details::details-content{display:block;content-visibility:visible}}
+</style>
+<div class="hero"><header id="top">
+<svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="orb" cx=".23" cy=".16" r=".86"><stop stop-color="#9bdcce"/><stop offset=".36" stop-color="#427d8b"/><stop offset=".75" stop-color="#1e455b"/><stop offset="1" stop-color="#0b1d31"/></radialGradient></defs>
+<g transform="rotate(-26 370 185)" fill="none" stroke="#779a9b" stroke-opacity=".38"><ellipse cx="370" cy="185" rx="279" ry="96"/><ellipse cx="370" cy="185" rx="236" ry="79"/><circle cx="370" cy="185" r="128"/><circle cx="370" cy="185" r="150"/><circle cx="134" cy="185" r="7" fill="#dfb877"/></g>
+<circle cx="370" cy="185" r="110" fill="url(#orb)" stroke="#5b929a"/><path d="M91 185a279 96 0 0 0 558 0" transform="rotate(-26 370 185)" stroke="#c3ded2" stroke-opacity=".65" fill="none"/>
+<g fill="#d4efe8"><circle cx="128" cy="52" r="1.2"/><circle cx="253" cy="273" r="1.4"/><circle cx="538" cy="47" r="2"/><circle cx="186" cy="214" r="2"/><circle cx="200" cy="122" r="1"/><circle cx="327" cy="20" r="1.4"/><circle cx="557" cy="197" r="1.6"/></g></svg>
+<small>宇宙天体模拟器　/　扩展提案 01　/　2026.12.13</small>
+<h1>文明演化更新规划</h1><p>从一片林场到另一颗星球</p>
+<a href="#section-3">先看首个试玩版本</a><a href="#tasks">展开 40 项任务</a></header></div>
+<div class="bar"><nav aria-label="章节"><a href="#section-2">七期路线</a><a href="#section-3">生态</a><a href="#section-7">拓荒</a><a href="#section-8">外交与家族</a><a href="#u27u31">贸易</a><a href="#u32u35">灾害</a><a href="#u36u40">星际</a><a href="#section-11">验收</a><a href="#tasks">清单</a></nav></div>
+<main>
+<div class="note"><strong>建议先做《林场的两种结局》</strong><p>从伐木工跟到运木车，看同一片树林在两条历史里怎样变化。第一份试玩约 9–16 人日，计入第一期。</p><small>基于 0.9.11 流畅版　·　7 期共 40 项　·　全部待开发　·　工期为初估</small></div>
+<h2 id="section-1">01　先让玩家记住一个地方</h2>
+<p>你在白湾西侧收藏了一片树林。第一年，伐木工沿林缘工作，一车木材运进了城。几年后，伐木点离公路越来越远，旧场地长出幼树。远处一支队伍沿河找到了新的落脚点。再过几十年，你从轨道降回同一个坐标，发现这里可能是货运港，也可能只剩半截旧路。</p>
+<p><strong>玩家主要做三件事</strong>　选中一个想了解的人或地点，观察下一个变化，偶尔改变自然条件，再回到干涉前比较两条历史。没人下指令时，文明也能继续生产、应变和作出选择。</p>
+<ul>
+<li>保留壮阔星球开场、点击降落、滚轮缩放、点击跟随和空格暂停。首次落地可看到正在发生的一件事，不强制进入教程。</li>
+<li>选中对象时优先回答「发生了什么」「为什么」「接下来可能怎样」。库存、分数和技术细节放进展开页。例句可用「近处的树快采完了。镇上正在比较休养和迁场。」</li>
+<li>收藏地点后，可快进到下一次停工、迁出或复兴。默认只提示关注对象的重要变化，同一原因引起的停产合并显示，玩家可随时退回原镜头。</li>
+<li>每期都要留一条可以不干涉地看完的故事。文明可以放弃项目，居民可以迁走，结局不预设。历史中区分已发生的事实、文明掌握的信息和未来预测。</li>
+</ul>
+<h2 id="section-2">02　七期顺序</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>玩家能看到什么</th>
+<th>交付标准</th>
+<th>任务</th>
+<th style="text-align: right;">估算人日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一 · 资源与生态</td>
+<td>亲眼看见林线退后，也能看见休养后的新林。</td>
+<td>林场、矿脉、流域和近海都有可核对的余量。</td>
+<td>U01–U09</td>
+<td style="text-align: right;">21–38</td>
+</tr>
+<tr>
+<td>二 · 拓荒与城市兴衰</td>
+<td>跟着拓荒队，看一座矿镇兴起、转型或消失。</td>
+<td>聚落从选址到废弃都能追溯人口和物资。</td>
+<td>U10–U16</td>
+<td style="text-align: right;">19–35</td>
+</tr>
+<tr>
+<td>三 · 多文明与外交</td>
+<td>观察四个文明争用河谷，决定通行、互助和自治。</td>
+<td>能解释谁作了承诺、谁获得物资、谁继承旧约。</td>
+<td>U17–U21</td>
+<td style="text-align: right;">20–36</td>
+</tr>
+<tr>
+<td>四 · 居民与家族</td>
+<td>收藏一个家庭，三代之后仍能找到后人或故居。</td>
+<td>人物不会随镜头重建而丢失，也不会重复计算人口。</td>
+<td>U22–U26</td>
+<td style="text-align: right;">15–28</td>
+</tr>
+<tr>
+<td>五 · 产业与贸易</td>
+<td>跟着一批缺货的工具，找出上游断供的原因。</td>
+<td>三座城之间的订单、转运和替代路线都能对账。</td>
+<td>U27–U31</td>
+<td style="text-align: right;">18–34</td>
+</tr>
+<tr>
+<td>六 · 灾害与自救</td>
+<td>在洪水退去后，看居民重建旧街还是迁往高地。</td>
+<td>撤离、救助和重建由实际人力与物资支撑。</td>
+<td>U32–U35</td>
+<td style="text-align: right;">15–28</td>
+</tr>
+<tr>
+<td>七 · 从发射到殖民</td>
+<td>从地表一路跟随发射，在另一颗星球看到第一盏灯。</td>
+<td>先在同一恒星系完成迁移，再验证远航与延迟通信。</td>
+<td>U36–U40</td>
+<td style="text-align: right;">22–43</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议先交付 U01–U05，约 9–16 人日。</strong> 这是第一期的一部分。前两期共 40–73 人日，形成「资源变化影响城市命运」的可玩版本。七期粗估 130–242 人日，包含开发、表现和自动化复核。估算按单人投入相加，不能直接推算上线日期。第三期以后依赖前期实测，尤其要在扩容前重估。候选内容、返工和持续观察的等待时间另计。</p>
+<p>原规划第 20 章列出多条扩展方向。本轮按你对地表观察的偏好，先深化地表，再扩展文明数量和宇宙尺度。保留原来的小世界和<a href="M8-%E9%AA%8C%E6%94%B6%E5%8F%98%E6%9B%B4.md">验收约定</a>。下文的阶段、数量与估时均属于本轮设计建议。</p>
+<h2 id="section-3">03　第一期 · 资源与生态</h2>
+<h3 id="section-4">第一份可玩更新　林场的两种结局</h3>
+<p>先做一块真实可采的林地、现有林场、运木车和收货城镇。优先从白湾双城选择有生产盈余的起点。若默认开局没有合适的供需条件，提供由正常模拟推进得到的演示存档，写明种子和起始年。不得为了演示强制触发停产。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>试玩时间</th>
+<th>玩家操作</th>
+<th>画面和模拟应当同步发生的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–1 分钟</td>
+<td>点击星球，选中林场</td>
+<td>在一片可辨认的林缘看到作业。点伐木工能看到工号、岗位和当前批次。</td>
+</tr>
+<tr>
+<td>1–2 分钟</td>
+<td>跟随装满木材的车</td>
+<td>完工时可采量减少，装车时场存转到车上，到城卸货时才记录送达。</td>
+</tr>
+<tr>
+<td>2–3 分钟</td>
+<td>加速并收藏这片林地</td>
+<td>已采区出现树桩与幼林，作业点移向剩余林木。点击可看开采、恢复及停工原因。</td>
+</tr>
+<tr>
+<td>3–4 分钟</td>
+<td>从同一快照分出两条历史</td>
+<td>一条保持通行，另一条封路直到满仓再复通。运输暂停时仍允许有条件的生产，满仓后才停。</td>
+</tr>
+<tr>
+<td>4–5 分钟</td>
+<td>回到同一日期、同一镜头</td>
+<td>对照林木余量、满仓天数、在途木材与进城数量，点开第一次分歧。记录哪条历史更快恢复及其代价。</td>
+</tr>
+</tbody>
+</table></div>
+<p>时间是试玩节奏建议，可用加速与快照。两条历史采用相同的规则和自然条件，每条都能独立重演。首段只用现有封路操作来隔离变量，日常观察无需玩家管理林场。</p>
+<h3 id="section-5">首段的计算边界</h3>
+<ol>
+<li><strong>资源留在土地上。</strong> 同一星球、地区内的同一林地只有一份储量。多个采伐点先提交需求，再按可用量统一分配，余份按稳定编号分配。未开采配额到期返还。例子中共有 10 份、两场各要 8 份且优先级相同，各获 5 份。</li>
+<li><strong>按批次完工扣资源。</strong> 先按现有粮食盈余、出勤、供电和场存上限算潜在产量，再受可采配额限制。只有提交到模拟时钟的新增产量才扣林木。预测、鼠标悬停、反复开面板和切镜头都不扣账。</li>
+<li><strong>让变化发生在地图上。</strong> 每块林地保存剩余成熟量和分期恢复量，恢复受季节、水分及承载上限约束。首段按林地记账，按稳定位置显示树桩、幼树与成林。工人站在可达的作业边缘，避让道路与水面。树木数量反映地块状态，绘制本身不改变产量。</li>
+<li><strong>保留两本可检查的账。</strong> 首段统一用一份可采木材作为单位。期初可采量＋本期成熟量＝本期实际采伐＋期末可采量。期初场存＋期初车载＋本期产出＝期末场存＋期末车载＋本期送达。送达沿用原材料结算，不重复增加文明库存。</li>
+<li><strong>把原因说清。</strong> 分别标明「没有可采林木」「场内已满」「道路封闭」「人手不足」。资源用尽后允许把剩余货物送完。封路、满仓、再生、跨年与恢复通行前后都要能存读档。</li>
+</ol>
+<h3 id="section-6">接着扩展的三类资源</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>看得见的变化</th>
+<th>对文明选择的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>矿脉</td>
+<td>按山体和矿层位置分段开挖，露天坑与岩壁矿道分别表现。停采后保留坑口与废轨。</td>
+<td>矿量有限，耗尽后清运旧货，可转业、改用其他矿点或向外采购。新建矿场不能刷新旧矿。</td>
+</tr>
+<tr>
+<td>河流、农田与草场</td>
+<td>雨雪、旱季、取水和回补改变水位及草场覆盖。渠井的供水范围可见。</td>
+<td>有限水量先按流域分配，再修正区域收成，最后按原规则分粮。运输与年结不能重复扣减。</td>
+</tr>
+<tr>
+<td>近海渔场</td>
+<td>鱼群在可达水域迁移，停捕后逐步恢复。新增渔获沿岸卸货。</td>
+<td>捕捞量受共享鱼群限制，渔获从卸货进入食物账。先沿用现有码头，不要求提前引入完整海运市场。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-7">04　第二期 · 拓荒与城市兴衰</h2>
+<p><strong>核心问题是「为什么他们会离开这里」。</strong> 原版已有缺粮迁徙和遗迹。本期让有余力的聚落也会为水源、就业和长远生计主动开拓。先沿用一个恒星系、三颗行星、每星 12 区和双文明。每个文明在同一地区先保留一处主聚落，小营地归母城管理。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>过程</th>
+<th>文明在考虑什么</th>
+<th>玩家能追踪什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>勘察</td>
+<td>在已知、可达且尚有承载余量的地点中比较水源、原料、路程和风险。没有合适地点就留守。</td>
+<td>勘察队足迹、首选与落选地点、返程理由。</td>
+</tr>
+<tr>
+<td>出发</td>
+<td>先解决温饱。拓荒与避荒共用迁出额度和落点容量，竞争同一地点时统一分配。</td>
+<td>人员、口粮、工具从母城转入队伍，队员有原籍及目的地。</td>
+</tr>
+<tr>
+<td>营地</td>
+<td>缺补给时等待、求助或折返，有水、有食物且能维持时逐步建设。</td>
+<td>帐篷、临时仓库、取水点、道路和第一批常住住房依次出现。</td>
+</tr>
+<tr>
+<td>建城</td>
+<td>定居后按现有年度边界初始化新城。首次生产从下一年开始。</td>
+<td>看到哪批人留下、母城还剩多少人、第一批货送到了哪里。</td>
+</tr>
+<tr>
+<td>成熟</td>
+<td>根据多年就业、资源和出货结构发展。避免单年丰歉频繁切换城市定位。</td>
+<td>农镇扩仓渠、矿镇扩货场、港镇扩栈桥。混合城镇保留多类街区。</td>
+</tr>
+<tr>
+<td>衰退与复兴</td>
+<td>比较转业、引入补给、外迁和放弃。有人回到旧址时再判断是否适合定居。</td>
+<td>停工、空置、拆旧利用、遗迹和重新点亮的街灯。点旧址能查上一座城的命运。</td>
+</tr>
+</tbody>
+</table></div>
+<p>主动拓荒复用原规划第 6 章的行动比较原则。首轮仍按生存优先、每年一项主要发展决策、期初人口 30% 的迁出上限处理。新加入的跨年队伍在途中单列，抵达前不在两地就业。世界人口核对包含途中人口，迁出与迁入不得重复计数。</p>
+<p><strong>第二期验收故事《矿镇的第二次选择》</strong>　从一份矿脉将尽的存档出发。观察一条自然历史，再在另一条历史中改变一项水源或通行条件。在两个分支都关注同一座母城，若有队伍出发就跟随它，记录首次决策差异、两地人口、存粮和后续产业。选择确有不同结果的起点用于展示，另留一次没有改变决定的对照，验证没有写死结局。</p>
+<h2 id="section-8">05　第三至第七期 · 把同一段历史延伸下去</h2>
+<h3 id="u17u21">第三期　多文明与外交　U17–U21</h3>
+<p><strong>观察场景</strong>　四个文明共享一条河。上游歉收后，两方同时向下游请求粮食，另一方提出借道。几十年后，一处远离母城的聚落要求自治。</p>
+<ul>
+<li>先将固定的双边关系改为以稳定文明编号索引的关系表。沿用援粮、信任、承诺与知识交流，引入接触范围、边界、借道和多方协商。通行与救助优先于复杂政治系统。</li>
+<li>分立和合并必须处理人口、库存、通行权、债务与在途消息。文化和地名可以留存，灭亡文明的编号不能被新文明继承。</li>
+<li><strong>验收</strong>　从双文明扩到四文明试验。三方争同一份粮时不超发，交换处理顺序不改变分配。未接触的文明看不到对方库存。每一份旧约都能查到归属。</li>
+</ul>
+<h3 id="u22u26">第四期　居民与家族　U22–U26</h3>
+<p><strong>观察场景</strong>　关注一名伐木工，看到他转行、迁居和成家。几十年后，能从一座废弃林场找到他的后代，也能从后人回看这家人为什么离开。</p>
+<ul>
+<li>连接已有工号、技能和出勤，把人物身份与画面上的临时形象分开。少量代表人物有可追踪履历，其他居民按家庭或群体结算。关注只影响查阅，不增减人口或改变人生。</li>
+<li>姓名、亲属、岗位和家庭去向保存在模拟中。人物死亡后可切换到后代、故居或最后工作地点。没有后人时保留生平。</li>
+<li><strong>验收</strong>　追踪一个家庭三代，跨岗位、迁徙、死亡和读档核对身份。相同种子下，跟随与不跟随两条历史的出生、死亡、人口和产量相同。</li>
+</ul>
+<h3 id="u27u31">第五期　产业与贸易　U27–U31</h3>
+<p><strong>观察场景</strong>　矿镇断供后，港城有船却缺工具。商队改道采购，运价上涨，内陆小镇因替代路线兴起。</p>
+<ul>
+<li>先拆分现有木、矿合并材料账。逐步跑通木材到建材、矿石到工具、粮食到口粮。再引入订单、报价、库存预留、加工损耗和交付。逐户工资和独立货币留给后续试验。</li>
+<li>跨城货物从卖方库存转入承运，抵达后进入买方仓库。贸易与援助分账。按技术和地形逐步引入商队、列车、商船、航空货运。商业、科研与行政中心可随实际职能出现。</li>
+<li><strong>验收</strong>　三城之间制造一次断供，跟踪一批原料经过两次转运。改道、跨年、取消订单和复通都不能复制货物。点一列货车能看到来源、去向和货物用途。</li>
+</ul>
+<h3 id="u32u35">第六期　灾害与自救　U32–U35</h3>
+<p><strong>观察场景</strong>　洪水淹没旧街，居民先转移，再由邻镇送来粮食。水退后，聚落根据旧址风险和现有材料，选择修堤、重建或迁址。</p>
+<ul>
+<li>首批做山火和洪水，复用第一期的植被、旱情与水位。灾情根据环境条件扩散和消退，沿用医疗、运输与人力系统。灾后救援会挤占正常生产。</li>
+<li>玩家可改变自然条件并观察后果。受灾道路、人工封路与其他停工原因分别保存。灾情消退不会解除玩家的封路。</li>
+<li><strong>验收</strong>　同一地点保留有防护与无防护两条历史，核对伤病、疏散、安置、生计和重建成本。地震、火山与小行星撞击列入后续候选，待首批救援流程稳定再估算。</li>
+</ul>
+<h3 id="u36u40">第七期　从发射到殖民　U36–U40</h3>
+<p><strong>观察场景</strong>　点击母城的第一艘载人飞船，从发射场跟到近轨，再到另一颗行星的着陆点。多年后，从轨道上看到新城灯光，点亮处能回到原来的营地。</p>
+<ul>
+<li>沿用中继工程、延迟通信与回信。让地表发射、轨道任务、探测、空间站补给和登陆共用一次任务记录。灯光位置逐步对应真实聚落，首个太空港由实际发射需求支撑。</li>
+<li>先完成同一恒星系两颗行星之间的载人载货任务。核对同号地区、出发扣账、在途消耗、失联、到达和新城补给。再做两恒星间的远航，最后按原规划第 20 章尝试三恒星系、六文明的独立实验。</li>
+<li><strong>验收</strong>　飞行中存档、切回母星、关闭跟随，再读回抵达时刻，乘客和货物只入账一次。消息按抵达时刻生效，接收方不会提前行动。扩大规模的性能结果独立记录。</li>
+</ul>
+<h2 id="section-9">06　开发顺序与共同约束</h2>
+<h3 id="section-10">先保护已有成果</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>当前基础</th>
+<th>建议接入点</th>
+<th>要避免的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>班组和车辆已有批次、工分、场存和在途</td>
+<td>Core/WorkYard.cs、Industry.cs、IndustryView.cs</td>
+<td>读取预览时扣资源，或把完工与送达各计一次收入。</td>
+</tr>
+<tr>
+<td>已有迁移、援助、年末决策和遗迹</td>
+<td>Core/Survival.cs、DevelopmentHistory.cs、DiplomacyPlan.cs</td>
+<td>同一人既拓荒又避荒。同年新城抢先产粮。</td>
+</tr>
+<tr>
+<td>地表生成负责选址、遮挡、路网和树木表现</td>
+<td>Client/VistaLand.Parcels.cs、VistaLand.Earthworks.cs、VistaVillage.Freight.cs</td>
+<td>从屏幕上有几棵树推算产量。画面缓存覆盖模拟状态。</td>
+</tr>
+<tr>
+<td>部分索引依赖两个文明和固定地区号</td>
+<td>Core/Evolution.cs、RouteOrders.cs、WorkYard.cs 和客户端分配表</td>
+<td>扩容时关系串线，跨行星同号地块共用仓库，旧城编号被回收。</td>
+</tr>
+<tr>
+<td>旧档可重演，历史有因果关系</td>
+<td>Core/World.cs、WorldSnapshot.cs、SaveCodec.cs、HistoryDigest.cs</td>
+<td>新规则被倒套到旧历史，干涉后重复扣账，读档后任务执行两次。</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>为星球、地区、资源地块、聚落、人物和航行任务保留稳定身份。自然储量跟土地，工人和库存跟主体。第一期定义地块身份时就包含星球，后续扩容逐步替换旧的组合索引。</li>
+<li>规则改变时单独标注规则版本，新增持久字段时明确存档格式。按旧规则验证 M7.2、格式 4 的存档副本，能完整衔接时才从明确的模拟时刻另存新分支，记录新增资源的初始值和来源。无法验证时保留原件、0.9.11 入口和原因说明。</li>
+<li>每期更新都保留旧包、测试起点、干涉前快照、变更清单和一对可比较的历史。记录实际投入及性能开销，对照估算后再排下一期。</li>
+<li>遇到性能压力，先查重复计算、缓存失效、绘制批次和内存分配。若仍不足，缩小新增试验的规模，暂缓增加文明数量。所有 36 区采用一致结算精度。远景、后台与加速不跳过有效事件。</li>
+</ul>
+<h3 id="section-11">怎样判定可以交付</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>方法与判断标准</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原规则回归</td>
+<td>保留流畅版 89 组测试与原始预设。新规则另列预期差异，同一版本内按日、加速、切镜头跑 100 年，逐年摘要一致。</td>
+<td>基线结果、新规则差异说明、百年摘要</td>
+</tr>
+<tr>
+<td>资源与人口</td>
+<td>两个采集点争用同一资源，封路跨年、迁出、消亡再建、异地卸货。无负库存，物资和人口去向可核对。</td>
+<td>按批次、按年和跨聚落的核对表</td>
+</tr>
+<tr>
+<td>存读与恢复</td>
+<td>在相关事件前后至少 10 个时刻读回，核对编号、下一事件和最终摘要。故障恢复用隔离副本，保留原件。</td>
+<td>样档、重演日志与失败说明</td>
+</tr>
+<tr>
+<td>画面与交互</td>
+<td>720p、1080p，100% 和 125% 字号。逐期补固定机位、昼夜、远近、跟随与遮挡测试。有意改动区域给前后图，其余区域检查异常。</td>
+<td>地表实机片段、截图及点选记录</td>
+</tr>
+<tr>
+<td>加速性能</td>
+<td>按 QA05 用 1080p 双文明连续 10 分钟，循环 1、4、12 倍速，反复缩放与暂停。95% 帧耗时不超过 33 毫秒，暂停反馈低于 200 毫秒。另列首次降落、首次年结、最长帧及扩容结果。</td>
+<td>帧间隔、暂停记录、相同模拟秒的独立重演</td>
+</tr>
+<tr>
+<td>历史和长跑</td>
+<td>涉及历史扩容时复测 10 万条记录，单档 5 秒内、双分支 10 秒内。候选发行包单跑 QA07，24 小时无崩溃，末小时较第 2 小时内存中位数增幅低于 10%。</td>
+<td>读档测时、内存曲线和异常日志</td>
+</tr>
+</tbody>
+</table></div>
+<p>当前流畅版在本机 QA05 的 P95 为 18.853 毫秒，最慢暂停反馈 19.704 毫秒。首次落地短测最长 154.483 毫秒。前两项已达标，落地停顿仍需跟踪。这些是旧版实测，新版要重新测量。</p>
+<p>所有开发测试保持后台静音。数值验证用无画面模式，实机验证用私有隐藏桌面、独立存档和游戏自身视口。按既有约定保留用户亲自试玩验收，不新增外部试玩人数要求。</p>
+<h2 id="section-12">07　接续与范围控制</h2>
+<ol>
+<li>本次只交付规划。后续确认启动时先读项目 AGENTS.md，运行 Tools/Resume.ps1，再对照本文、清单和最新用户意见。先做 U01，第一份可玩更新在 U05 核对体验和证据。</li>
+<li>任务表使用 U01–U40，独立于原制作任务 T01–T64。开工时从清单副本记录状态、实际人日和证据，保留提案原件。按任务编号、依赖与验收方法恢复工作。</li>
+<li>每次接续记录当前任务、已交付包、已验证结论及未解决问题。原 M8 的 QA07 与本人验收继续单列。第一期若需缩小范围，先延期渔业和草场扩展，标为待补并保留依赖，保留林场、矿脉、基本水源以及对账、读档与性能验证。</li>
+<li>首批不铺开全星系、全人口逐秒生活、复杂货币体系或全套灾害。天体编辑、多元宇宙等方向仍在原规划候选池中，待地表与星际往返稳定后再评估。</li>
+</ol>
+
+<h2 id="tasks">08　任务与验收清单</h2>
+<p>点击各期标题可展开或收起。前置任务按编号列出，每项均为未开始。<a href="文明演化更新清单.csv">打开 CSV 清单</a></p>
+<details open><summary><span>U01–U09</span>第一期 · 资源与生态<small>21–38 人日</small></summary><section id="U01"><h4><em>U01</em>保留小世界基准</h4><small>前置　无　　 估算　1–2 人日</small><p><b>交付</b>白湾、远汐和部落起点各一份，另存对照脚本</p><p><b>验收</b>用流畅版复现种子 20261212，核对三种起点、旧档校验值和原物流账</p></section>
+<section id="U02"><h4><em>U02</em>林地储量与规则分支</h4><small>前置　U01　　 估算　2–4 人日</small><p><b>交付</b>共享林地、采伐上限、再生记录、新规则存档样例</p><p><b>验收</b>两座林场共用十份木材，各申请八份，合计最多十份。反复预览不改变余量，旧档原件不变</p></section>
+<section id="U03"><h4><em>U03</em>让伐木、装车与送达对账</h4><small>前置　U02　　 估算　2–3 人日</small><p><b>交付</b>完工扣林、场存、在途及送达记录</p><p><b>验收</b>实际完工才扣林。满仓停产，跨年复通后只入一次库，场内与车载旧货能清空</p></section>
+<section id="U04"><h4><em>U04</em>把采伐与恢复画在现场</h4><small>前置　U03　　 估算　2–4 人日</small><p><b>交付</b>林缘、树桩、幼林、工人和车辆的连贯画面</p><p><b>验收</b>同机位能看出采伐位置，运木路线不穿水面或岩壁，镜头移开后林地仍照常变化</p></section>
+<section id="U05"><h4><em>U05</em>首段试玩《林场的两种结局》</h4><small>前置　U04　　 估算　2–3 人日</small><p><b>交付</b>干涉前存档、两条历史、五分钟实机片段及验证表</p><p><b>验收</b>同一起点分别保持通行与封路到满仓再复通，记录峰值积压、停工时段和林地余量，分支各自可重演</p></section>
+<section id="U06"><h4><em>U06</em>有限矿脉与停采清运</h4><small>前置　U05　　 估算　3–5 人日</small><p><b>交付</b>矿层余量、坑口分期开挖与停采遗迹</p><p><b>验收</b>采完后不再出矿，旧货仍能运完，停工、迁出再返回和读档均不刷新矿量</p></section>
+<section id="U07"><h4><em>U07</em>水源、草场与季节</h4><small>前置　U05　　 估算　4–7 人日</small><p><b>交付</b>河段水位、渠井限水、草场退化与恢复</p><p><b>验收</b>枯水年上下游合计取水不超过供给，同区收成只受一次修正，恢复期地表同步变化</p></section>
+<section id="U08"><h4><em>U08</em>沿岸渔获与休养</h4><small>前置　U07　　 估算　3–6 人日</small><p><b>交付</b>鱼群迁移、捕捞、补充与靠岸卸货</p><p><b>验收</b>两港共享渔场不超捕，离岸鱼群不会越陆，未卸货的鱼不进粮仓</p></section>
+<section id="U09"><h4><em>U09</em>资源版验收</h4><small>前置　U06、U08　　 估算　2–4 人日</small><p><b>交付</b>独立试玩包、资源守恒表、读档及性能报告</p><p><b>验收</b>枯竭、恢复、跨年和争用均有成对样例，执行共用验收并留存证据</p></section></details>
+<details ><summary><span>U10–U16</span>第二期 · 拓荒与城市兴衰<small>19–35 人日</small></summary><section id="U10"><h4><em>U10</em>为聚落和营地分配稳定身份</h4><small>前置　U09　　 估算　2–4 人日</small><p><b>交付</b>聚落、母城、营地与旧址登记表</p><p><b>验收</b>同地区重建产生新聚落编号，保留原资源余量，旧岗位、封路和库存不串到新城</p></section>
+<section id="U11"><h4><em>U11</em>勘察并比较候选落点</h4><small>前置　U10　　 估算　3–5 人日</small><p><b>交付</b>可用淡水、通路、资源、承载与风险评估</p><p><b>验收</b>无可达落点时允许留守。互换资源或文化偏好后选择能改变，列出保留与放弃的理由</p></section>
+<section id="U12"><h4><em>U12</em>派出拓荒队并扣除补给</h4><small>前置　U11　　 估算　3–6 人日</small><p><b>交付</b>意向分配、启程、行程、折返和抵达事件</p><p><b>验收</b>拓荒和避荒共用人口及名额上限，途中人口与补给只记一次，跨年恢复不重复出发</p></section>
+<section id="U13"><h4><em>U13</em>营地长成聚落</h4><small>前置　U12　　 估算　3–5 人日</small><p><b>交付</b>帐篷、道路、工地、住房和正式建城</p><p><b>验收</b>营地不重复生成全套设施，首次抵达不立刻产粮，缺水或缺粮时允许撤退</p></section>
+<section id="U14"><h4><em>U14</em>让城市靠真实产业形成特色</h4><small>前置　U13　　 估算　3–5 人日</small><p><b>交付</b>农镇、矿镇、港镇与混合聚落的生长规则</p><p><b>验收</b>相同年代的三种城镇在货流、占地和建筑轮廓上有别，断供后能转型，短期波动不频繁改名</p></section>
+<section id="U15"><h4><em>U15</em>转业、外迁、旧址与复兴</h4><small>前置　U14　　 估算　3–6 人日</small><p><b>交付</b>停工街区、搬迁、废弃设施、可查遗迹与再利用</p><p><b>验收</b>核对每批外迁人口及剩余物资去向，点击旧址可回看停产原因和历次居民</p></section>
+<section id="U16"><h4><em>U16</em>拓荒版验收</h4><small>前置　U15　　 估算　2–4 人日</small><p><b>交付</b>同源双历史、百年地图对照、独立试玩包</p><p><b>验收</b>一条历史呈现建城，另一条呈现留守、转型或衰退。核对人口和资源，无预定胜负</p></section></details>
+<details ><summary><span>U17–U21</span>第三期 · 多文明与外交<small>20–36 人日</small></summary><section id="U17"><h4><em>U17</em>解除固定双文明假设</h4><small>前置　U16　　 估算　5–9 人日</small><p><b>交付</b>稳定文明编号、关系表、按需分配的城址与设施</p><p><b>验收</b>清查双边捷径、固定槽和界面索引，两文明迁移基准通过，第三方关系不串线</p></section>
+<section id="U18"><h4><em>U18</em>四方接触与边界</h4><small>前置　U17　　 估算　4–7 人日</small><p><b>交付</b>第三、第四文明的探索、相遇、边界和通行</p><p><b>验收</b>相遇前不读对方库存。两方共用道路时，通行决定与地表表现一致</p></section>
+<section id="U19"><h4><em>U19</em>多方承诺与争用</h4><small>前置　U18　　 估算　4–7 人日</small><p><b>交付</b>援助请求、互助、知识交流和失约记录</p><p><b>验收</b>三方同时请求一批粮食不会超发，调换容器遍历顺序后结果一致</p></section>
+<section id="U20"><h4><em>U20</em>自治、分立和合并</h4><small>前置　U19　　 估算　5–9 人日</small><p><b>交付</b>聚落归属、文化继承与承诺转交规则</p><p><b>验收</b>分合前后人口和库存可核对，旧约、在途消息和遗迹能追溯到原文明</p></section>
+<section id="U21"><h4><em>U21</em>外交版验收</h4><small>前置　U20　　 估算　2–4 人日</small><p><b>交付</b>四文明百年试验、双文明复测与性能差异表</p><p><b>验收</b>四文明试验独立达标后才提高默认规模，双文明基准继续保留</p></section></details>
+<details ><summary><span>U22–U26</span>第四期 · 居民与家族<small>15–28 人日</small></summary><section id="U22"><h4><em>U22</em>持续追踪人物</h4><small>前置　U21　　 估算　3–6 人日</small><p><b>交付</b>人物身份、工号对应关系和收藏簿</p><p><b>验收</b>跟随、取消跟随、迁居、换岗及读档后身份可查，关注与否不影响模拟</p></section>
+<section id="U23"><h4><em>U23</em>家庭与代际更替</h4><small>前置　U22　　 估算　4–7 人日</small><p><b>交付</b>出生、成长、成家、死亡及亲属记录</p><p><b>验收</b>每次出生和死亡都能在地区人口账找到，亲属无循环，角色不重复占用人口</p></section>
+<section id="U24"><h4><em>U24</em>学习、职业与迁居</h4><small>前置　U23　　 估算　3–6 人日</small><p><b>交付</b>技能、性格偏好、转行与家庭迁徙</p><p><b>验收</b>失业、调岗、病休及返回有履历，岗位贡献只入一次账，不凭关注获得加成</p></section>
+<section id="U25"><h4><em>U25</em>跨代记忆与人物接续</h4><small>前置　U24　　 估算　3–5 人日</small><p><b>交付</b>家谱、代表性贡献、后代和故居入口</p><p><b>验收</b>人物去世后可追踪后人或查看故居，无后代时保留生平，不凭空生成继承人</p></section>
+<section id="U26"><h4><em>U26</em>家族版验收</h4><small>前置　U25　　 估算　2–4 人日</small><p><b>交付</b>三代样本、人物与聚落核对表、独立试玩包</p><p><b>验收</b>从一名工人追到第三代，读档后亲属和事件编号一致，未跟随分支有相同结果</p></section></details>
+<details ><summary><span>U27–U31</span>第五期 · 产业与贸易<small>18–34 人日</small></summary><section id="U27"><h4><em>U27</em>拆分品类与库存</h4><small>前置　U26　　 估算　4–7 人日</small><p><b>交付</b>木、矿、制品、口粮的计量及旧材料转接</p><p><b>验收</b>原材料与分类库存不重复记账，旧库存来源无法确定时单列结转</p></section>
+<section id="U28"><h4><em>U28</em>原料加工与城市需求</h4><small>前置　U27　　 估算　4–7 人日</small><p><b>交付</b>木材到建材、矿石到工具、粮食到口粮的配方与工序</p><p><b>验收</b>断料、缺工和停电会限制产出。投入、在制品、成品与损耗逐批可查</p></section>
+<section id="U29"><h4><em>U29</em>跨城订单与价格</h4><small>前置　U28　　 估算　4–8 人日</small><p><b>交付</b>报价、预留、成交、送达和违约流程</p><p><b>验收</b>同一份货不能同时承诺给两个买方，援粮与贸易独立结算，取消订单释放预留</p></section>
+<section id="U30"><h4><em>U30</em>按时代组织运输</h4><small>前置　U29　　 估算　4–8 人日</small><p><b>交付</b>商队、货运列车、商船及航空运输的装卸与转运</p><p><b>验收</b>换乘、封路、折返与跨年读档后不丢货、不重复交付，每班运输有真实任务</p></section>
+<section id="U31"><h4><em>U31</em>贸易版验收</h4><small>前置　U30　　 估算　2–4 人日</small><p><b>交付</b>三城断供及改道场景、逐单核算和试玩包</p><p><b>验收</b>断供影响下游生产，替代路线的运费和到货时间可解释，供给恢复后积压能消化</p></section></details>
+<details ><summary><span>U32–U35</span>第六期 · 灾害与自救<small>15–28 人日</small></summary><section id="U32"><h4><em>U32</em>山火与洪水</h4><small>前置　U31　　 估算　4–8 人日</small><p><b>交付</b>气候驱动的起灾、扩散、消退和地表变化</p><p><b>验收</b>同一气候下风险受植被、水位和防护影响。干涉可重演，灾情边界随地形变化</p></section>
+<section id="U33"><h4><em>U33</em>疏散、救援与安置</h4><small>前置　U32　　 估算　4–8 人日</small><p><b>交付</b>撤离路线、临时营地、救援班次和诊疗物资</p><p><b>验收</b>在家、途中和安置人口守恒，救援占用真实人力，灾情解除仍保留玩家封路</p></section>
+<section id="U34"><h4><em>U34</em>重建与长期适应</h4><small>前置　U33　　 估算　4–7 人日</small><p><b>交付</b>堤坝、防火隔离带、重建与异地迁移选择</p><p><b>验收</b>重建消耗真实材料和工时，重复受灾后可选择迁址，防护对后续灾情有可测作用</p></section>
+<section id="U35"><h4><em>U35</em>灾害版验收</h4><small>前置　U34　　 估算　3–5 人日</small><p><b>交付</b>灾前、撤离、安置及复兴实机记录和对照包</p><p><b>验收</b>同起点对照保护与无保护情况，核对损失、避难者去向、物资与跨年恢复</p></section></details>
+<details ><summary><span>U36–U40</span>第七期 · 从发射到殖民<small>22–43 人日</small></summary><section id="U36"><h4><em>U36</em>跨行星地址与航线</h4><small>前置　U35　　 估算　4–7 人日</small><p><b>交付</b>星系、星球、地区、聚落和航行编号</p><p><b>验收</b>同文明在两颗星球的同号地区同时装货，人员、库存和封路互不串线</p></section>
+<section id="U37"><h4><em>U37</em>跟随一次真实发射</h4><small>前置　U36　　 估算　4–8 人日</small><p><b>交付</b>地表发射、近轨交会、空间站与探测任务</p><p><b>验收</b>发射占用材料、人员与发射窗口。升空、切镜和重演保持同一任务编号</p></section>
+<section id="U38"><h4><em>U38</em>同一恒星系内建立殖民地</h4><small>前置　U37　　 估算　5–10 人日</small><p><b>交付</b>载人载货航行、着陆、首批设施和补给航线</p><p><b>验收</b>中途读档只抵达一次，殖民人口从母星转出，失去补给后兑现当地资源约束</p></section>
+<section id="U39"><h4><em>U39</em>远航与延迟外交试验</h4><small>前置　U38　　 估算　6–12 人日</small><p><b>交付</b>跨恒星通信、自治与远航小规模试验</p><p><b>验收</b>先核对两星之间的在途状态，再尝试三恒星系六文明，接受方只能使用已收到的信息</p></section>
+<section id="U40"><h4><em>U40</em>远航版验收</h4><small>前置　U39　　 估算　3–6 人日</small><p><b>交付</b>从故乡到殖民地的完整回放、性能与兼容报告</p><p><b>验收</b>两端切镜、长期离线和读档均不会改写历史，扩大规模单列结论，保留小世界基准</p></section></details>
+</main><footer><a href="#top">返回页首</a><a href="文明演化更新规划.md">规划原文</a><a href="宇宙天体模拟器制作规划书.md">首轮规划</a><a href="流畅版-模拟规则与已知限制.txt">现有规则</a><a href="../Reports/流畅版-验证.md">流畅版实测</a></footer>
+</html>

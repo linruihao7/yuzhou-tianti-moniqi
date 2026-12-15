@@ -1,0 +1,13 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Cosmos.Core.csproj" />
+    <EmbeddedResource Include="*.spa" LogicalName="SpaceArt.%(Filename)" />
+    <EmbeddedResource Include="*.sbf" LogicalName="Surface.%(Filename)" />
+  </ItemGroup>
+</Project>

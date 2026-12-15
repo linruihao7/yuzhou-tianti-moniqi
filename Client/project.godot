@@ -1,0 +1,30 @@
+config_version=5
+
+[application]
+
+config/name="白湾寒潮"
+config/description="宇宙天体模拟器 · 岁灯恒星系"
+config/version="0.16.0"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.5", "C#", "GL Compatibility")
+boot_splash/bg_color=Color(0.025, 0.048, 0.089, 1)
+boot_splash/show_image=false
+run/max_fps=0
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/dpi/allow_hidpi=true
+
+[dotnet]
+
+project/assembly_name="Cosmos"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.025, 0.048, 0.089, 1)
